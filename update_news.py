@@ -362,8 +362,8 @@ Rules:
 - Use ONLY facts in the source material. Never invent names, numbers, quotes, places, dates or reactions. If something is unclear, leave it out.
 - Write in your own words, as a fresh report. Do not translate sentence by sentence and do not copy any sentence or headline from a source.
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
-- Length: 100 to 200 Kannada words in 3 short paragraphs. Paragraph 1 is the lead: who, what, where, when. Paragraph 2: details. Paragraph 3: background or what happens next, only from the sources.
-- If the sources do not have enough facts for 100 words without padding or guessing, set skip=true.
+- Length: follow the length target given with the sources. Paragraph 1 is the lead: who, what, where, when. Middle paragraphs: details, figures and attributed statements in order of importance. Last paragraph: background or what happens next, only from the sources.
+- Never pad or guess to reach the length. If the facts run out, write a shorter report (at least 100 words). If the sources do not have enough facts for 100 words, set skip=true.
 - Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ).
 - Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
@@ -445,7 +445,11 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
             f"Feed summary: {c['summary'] or '-'}\n"
             f"Article text:\n{text or '(article text not available; use only the headline and summary)'}"
         )
+    has_text = any("Article text:\n(article text not available" not in part for part in parts)
+    target = ("Length target: 300 to 400 Kannada words in 4 to 6 paragraphs." if has_text
+              else "Length target: 100 to 200 Kannada words in 3 short paragraphs (only the headline and summary are available).")
     user = (
+        f"{target}\n"
         f"Suggested section: {pick['sec']}. Suggested hot: {pick['hot']}.\n"
         f"Today (IST): {datetime.now(IST):%d %B %Y}.\n\n" + "\n\n".join(parts)
     )
@@ -467,7 +471,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
     else:
         return None
     words = kannada_words(body)
-    if words < 90 or words > 240:
+    if words < 90 or words > (460 if has_text else 240):
         print(f"  ! ಪದಗಳ ಸಂಖ್ಯೆ {words}; ಬಿಡಲಾಗಿದೆ: {res['t'][:60]}")
         return None
     if re.search(r"[೦-೯]", res["t"] + "".join(body)):  # ಕನ್ನಡ ಅಂಕಿ ಬಂದರೆ ಇಂಗ್ಲಿಷ್ ಅಂಕಿಗೆ ಬದಲಿಸು
