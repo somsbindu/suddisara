@@ -39,7 +39,7 @@ jobs:
           SUDDI_PROVIDER: openai
           SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
           SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
-          SUDDI_MODEL: ${{ inputs.model || 'google/gemma-4-31b-it' }}
+          SUDDI_MODEL: ${{ inputs.model || 'deepseek/deepseek-v4-pro' }}
           # Claude ಎಪಿಐ ಬಳಸಬೇಕಿದ್ದರೆ: SUDDI_PROVIDER ಅನ್ನು anthropic ಮಾಡಿ,
           # SUDDI_MODEL ಅನ್ನು claude-opus-5-5 ಮಾಡಿ, ANTHROPIC_API_KEY ರಹಸ್ಯ ಸೇರಿಸಿ.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

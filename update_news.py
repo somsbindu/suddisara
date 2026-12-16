@@ -38,7 +38,7 @@ RUN_FILE = ROOT / "state" / "last_run.json"  # ಕೊನೆಯ ಓಟದ ವರ�
 # SUDDI_PROVIDER: "anthropic" (Claude ಎಪಿಐ) ಅಥವಾ "openai" (TensorFactory ನಂತಹ OpenAI ಮಾದರಿಯ ಎಪಿಐ)
 PROVIDER = os.environ.get("SUDDI_PROVIDER", "anthropic").strip().lower()
 BASE_URL = os.environ.get("SUDDI_BASE_URL", "https://api.tensorfactory.ai/v1").rstrip("/")
-DEFAULT_MODEL = "claude-opus-5-5" if PROVIDER == "anthropic" else "google/gemma-4-31b-it"
+DEFAULT_MODEL = "claude-opus-5-5" if PROVIDER == "anthropic" else "deepseek/deepseek-v4-pro"
 MODEL = os.environ.get("SUDDI_MODEL") or DEFAULT_MODEL
 EFFORT = os.environ.get("SUDDI_EFFORT", "medium")          # low | medium | high (Claude ಗೆ)
 REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐಗೆ reasoning_effort (ಖಾಲಿ = ಕಳುಹಿಸುವುದಿಲ್ಲ)
