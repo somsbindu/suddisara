@@ -152,7 +152,7 @@ _schema_ok = True  # ಮಾದರಿ json_schema ಒಪ್ಪದಿದ್ದರ�
 def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
     """OpenAI ಮಾದರಿಯ /chat/completions ಎಪಿಐಗೆ (ಉದಾ: TensorFactory) ಒಂದು ಕರೆ."""
     global _schema_ok
-    key = os.environ.get("SUDDI_API_KEY", "")
+    key = os.environ.get("SUDDI_API_KEY", "").strip()  # ಅಂಟಿಸುವಾಗ ಬಂದ ಖಾಲಿ ಜಾಗ ತೆಗೆಯಿರಿ
     user_msg = (
         user
         + "\n\nReply with ONE JSON object only, no other text, matching this JSON schema:\n"
