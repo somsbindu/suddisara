@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent
 FEEDS_FILE = ROOT / "feeds.json"
 NEWS_FILE = ROOT / "docs" / "news.json"
 SEEN_FILE = ROOT / "state" / "seen.json"
+RUN_FILE = ROOT / "state" / "last_run.json"  # ಕೊನೆಯ ಓಟದ ವರದಿ (ದೋಷಗಳು, ಖರ್ಚು)
 
 # ---- ಸೆಟ್ಟಿಂಗ್‌ಗಳು (GitHub workflow ನಲ್ಲಿ ಬದಲಿಸಬಹುದು) ----
 # SUDDI_PROVIDER: "anthropic" (Claude ಎಪಿಐ) ಅಥವಾ "openai" (TensorFactory ನಂತಹ OpenAI ಮಾದರಿಯ ಎಪಿಐ)
@@ -74,6 +75,19 @@ def claude_client():
         _client = anthropic.Anthropic()  # ANTHROPIC_API_KEY ಅನ್ನು ತಾನಾಗಿಯೇ ಓದುತ್ತದೆ
     return _client
 usage_total = {"in": 0, "out": 0, "cache_read": 0}
+run_errors: list[str] = []  # ಈ ಓಟದ ಎಪಿಐ ದೋಷಗಳು; state/last_run.json ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ
+
+
+def note_error(msg: str) -> None:
+    """ದೋಷವನ್ನು ತೋರಿಸಿ, ಓಟದ ವರದಿಗೂ ಸೇರಿಸುತ್ತದೆ (ಕೀ ಇದ್ದರೆ ಮರೆಮಾಡಿ)."""
+    for k in ("SUDDI_API_KEY", "ANTHROPIC_API_KEY"):
+        v = os.environ.get(k)
+        if v and len(v) > 6:
+            msg = msg.replace(v, "***")
+    msg = re.sub(r"(?i)bearer\s+\S+", "Bearer ***", msg)
+    print(msg, file=sys.stderr)
+    if len(run_errors) < 20:
+        run_errors.append(msg.strip()[:400])
 
 
 # ---------------------------------------------------------------- ಸಹಾಯಕಗಳು
@@ -164,19 +178,19 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
                 timeout=300,
             )
         except requests.RequestException as e:
-            print(f"  ! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: {e}", file=sys.stderr)
+            note_error(f"  ! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: {e}")
             time.sleep(5)
             continue
         if r.status_code == 400 and _schema_ok and ("response_format" in r.text or "json_schema" in r.text):
-            print("  ! ಈ ಮಾದರಿ json_schema ಒಪ್ಪುವುದಿಲ್ಲ; ಸಾಮಾನ್ಯ JSON ಸೂಚನೆಯೊಂದಿಗೆ ಮುಂದುವರಿಸಲಾಗುತ್ತದೆ.", file=sys.stderr)
+            note_error("  ! ಈ ಮಾದರಿ json_schema ಒಪ್ಪುವುದಿಲ್ಲ; ಸಾಮಾನ್ಯ JSON ಸೂಚನೆಯೊಂದಿಗೆ ಮುಂದುವರಿಸಲಾಗುತ್ತದೆ.")
             _schema_ok = False
             continue
         if r.status_code in (429, 500, 502, 503, 504):
-            print(f"  ! ಎಪಿಐ {r.status_code}; ಸ್ವಲ್ಪ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನ.", file=sys.stderr)
+            note_error(f"  ! ಎಪಿಐ {r.status_code}; ಸ್ವಲ್ಪ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನ.")
             time.sleep(10 * (attempt + 1))
             continue
         if r.status_code != 200:
-            print(f"  ! ಎಪಿಐ ದೋಷ {r.status_code}: {r.text[:300]}", file=sys.stderr)
+            note_error(f"  ! ಎಪಿಐ ದೋಷ {r.status_code}: {r.text[:300]}")
             return None
         data = r.json()
         u = data.get("usage") or {}
@@ -184,11 +198,11 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
         usage_total["out"] += u.get("completion_tokens", 0) or 0
         choice = (data.get("choices") or [{}])[0]
         if choice.get("finish_reason") == "length":
-            print("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+            note_error("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.")
             return None
         result = parse_json_text((choice.get("message") or {}).get("content") or "")
         if result is None:
-            print("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+            note_error("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.")
         return result
     return None
 
@@ -215,23 +229,23 @@ def ask_claude(system: str, user: str, schema: dict, max_tokens: int = 8000) -> 
                 betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs
             )
     except anthropic.APIStatusError as e:
-        print(f"  ! Claude ದೋಷ {e.status_code}: {e.message}", file=sys.stderr)
+        note_error(f"  ! Claude ದೋಷ {e.status_code}: {e.message}")
         return None
     except anthropic.APIConnectionError as e:
-        print(f"  ! Claude ಸಂಪರ್ಕ ದೋಷ: {e}", file=sys.stderr)
+        note_error(f"  ! Claude ಸಂಪರ್ಕ ದೋಷ: {e}")
         return None
     track_usage(resp)
     if resp.stop_reason == "refusal":
-        print("  ! Claude ಈ ಸುದ್ದಿ ಬರೆಯಲು ನಿರಾಕರಿಸಿತು; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        note_error("  ! Claude ಈ ಸುದ್ದಿ ಬರೆಯಲು ನಿರಾಕರಿಸಿತು; ಬಿಡಲಾಗಿದೆ.")
         return None
     if resp.stop_reason == "max_tokens":
-        print("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        note_error("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.")
         return None
     text = next((b.text for b in resp.content if b.type == "text"), "")
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        print("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        note_error("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.")
         return None
 
 
@@ -309,7 +323,7 @@ PICK_SCHEMA = {
 }
 
 
-def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict]:
+def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict] | None:
     lines = [
         f"[{i}] ({c['source']}; hint={c['sec_hint']}{'; ' + c['category'] if c['category'] else ''}) {c['title']}"
         + (f" — {c['summary'][:160]}" if c["summary"] and c["summary"] != c["title"] else "")
@@ -321,7 +335,9 @@ def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict]:
         + "\n\nFresh items:\n" + "\n".join(lines)
     )
     res = ask_claude(PICK_SYSTEM, user, PICK_SCHEMA, max_tokens=6000)
-    picks = (res or {}).get("picks", [])[:MAX_NEW]
+    if res is None:
+        return None  # ಎಪಿಐ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ: ತಲೆಬರಹಗಳನ್ನು 'ನೋಡಿದ' ಎಂದು ಗುರುತಿಸಬಾರದು
+    picks = (res.get("picks") or [])[:MAX_NEW]
     return [p for p in picks if p["items"] and all(0 <= i < len(cands) for i in p["items"])]
 
 
@@ -426,8 +442,10 @@ def main() -> int:
     new_stories = []
     if cands:
         picks = pick_stories(cands, [s["t"] for s in news["stories"]])
-        print(f"ಆರಿಸಿದ ಸುದ್ದಿಗಳು: {len(picks)}")
-        for p in picks:
+        if picks is None:
+            note_error("ಸುದ್ದಿ ಆರಿಸುವ ಕರೆ ವಿಫಲ; ತಲೆಬರಹಗಳನ್ನು ಮುಂದಿನ ಓಟಕ್ಕೆ ಉಳಿಸಲಾಗಿದೆ.")
+        print(f"ಆರಿಸಿದ ಸುದ್ದಿಗಳು: {len(picks or [])}")
+        for p in picks or []:
             group = [cands[i] for i in p["items"]]
             story = write_story(group, p)
             if story:
@@ -435,7 +453,7 @@ def main() -> int:
                 print(f"  ✓ [{story['sec']}] {story['t']} ({kannada_words(story['body'])} ಪದಗಳು)")
             time.sleep(1)
         now_iso = datetime.now(timezone.utc).isoformat()
-        for c in cands:  # ನೋಡಿದ ಎಲ್ಲ ಐಟಂಗಳನ್ನು ಗುರುತಿಸಿ, ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಕಳುಹಿಸುವುದಿಲ್ಲ
+        for c in (cands if picks is not None else []):  # ನೋಡಿದ ಎಲ್ಲ ಐಟಂಗಳನ್ನು ಗುರುತಿಸಿ, ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಕಳುಹಿಸುವುದಿಲ್ಲ
             seen[c["key"]] = now_iso
 
     # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
@@ -451,6 +469,14 @@ def main() -> int:
 
     pin, pout = PRICES.get(MODEL, (0.0, 0.0))
     cost = (usage_total["in"] * pin + usage_total["cache_read"] * pin * 0.1 + usage_total["out"] * pout) / 1e6
+    save_json(RUN_FILE, {
+        "at": datetime.now(IST).isoformat(timespec="seconds"),
+        "provider": PROVIDER, "model": MODEL,
+        "headlines": len(cands), "new_stories": len(new_stories),
+        "tokens_in": usage_total["in"], "tokens_out": usage_total["out"],
+        "cost_usd_estimate": round(cost, 4),
+        "errors": run_errors,
+    })
     print(
         f"ಹೊಸ ಸುದ್ದಿ: {len(new_stories)} | ಟೋಕನ್: in {usage_total['in']}, cache {usage_total['cache_read']}, "
         f"out {usage_total['out']} | ಈ ಓಟದ ಅಂದಾಜು ಖರ್ಚು: ${cost:.3f}"
