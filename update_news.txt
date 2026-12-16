@@ -1,0 +1,462 @@
+"""ಸುದ್ದಿಸಾರ: RSS ಮೂಲಗಳಿಂದ ಸುದ್ದಿ ತರಿಸಿ, Claude ಎಪಿಐ ಮೂಲಕ ಕನ್ನಡ ವರದಿ ಬರೆದು docs/news.json ಗೆ ಸೇರಿಸುತ್ತದೆ.
+
+ಪ್ರತಿ ಓಟ (run):
+  1. feeds.json ನ ಎಲ್ಲ RSS ಮೂಲಗಳಿಂದ ಕಳೆದ ಕೆಲವು ಗಂಟೆಗಳ ಸುದ್ದಿ ತಲೆಬರಹಗಳನ್ನು ತರಿಸುತ್ತದೆ.
+  2. ಹಿಂದೆ ನೋಡಿದ ಲಿಂಕ್‌ಗಳನ್ನು ಬಿಡುತ್ತದೆ (state/seen.json).
+  3. ಒಂದು Claude ಕರೆ: ಒಂದೇ ಘಟನೆಯ ಸುದ್ದಿಗಳನ್ನು ಗುಂಪು ಮಾಡಿ, ಮುಖ್ಯವಾದ ಕೆಲವನ್ನು ಆರಿಸುತ್ತದೆ.
+  4. ಆರಿಸಿದ ಪ್ರತಿ ಸುದ್ದಿಗೆ ಮೂಲ ಲೇಖನದ ಪಠ್ಯ ತರಿಸಿ, Claude ಹೊಸದಾಗಿ 100–200 ಪದಗಳ ಕನ್ನಡ ವರದಿ ಬರೆಯುತ್ತದೆ.
+  5. ಹೊಸ ವರದಿಗಳನ್ನು docs/news.json ಮೇಲ್ಭಾಗಕ್ಕೆ ಸೇರಿಸಿ, ಗರಿಷ್ಠ 150 ಸುದ್ದಿ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ.
+
+ಬೇಕಾದದ್ದು: ANTHROPIC_API_KEY (GitHub Secrets ನಲ್ಲಿ). ಇತರ ಐಚ್ಛಿಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಕೆಳಗೆ (env).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+import anthropic
+import feedparser
+import requests
+import trafilatura
+
+ROOT = Path(__file__).resolve().parent
+FEEDS_FILE = ROOT / "feeds.json"
+NEWS_FILE = ROOT / "docs" / "news.json"
+SEEN_FILE = ROOT / "state" / "seen.json"
+
+# ---- ಸೆಟ್ಟಿಂಗ್‌ಗಳು (GitHub workflow ನಲ್ಲಿ ಬದಲಿಸಬಹುದು) ----
+# SUDDI_PROVIDER: "anthropic" (Claude ಎಪಿಐ) ಅಥವಾ "openai" (TensorFactory ನಂತಹ OpenAI ಮಾದರಿಯ ಎಪಿಐ)
+PROVIDER = os.environ.get("SUDDI_PROVIDER", "anthropic").strip().lower()
+BASE_URL = os.environ.get("SUDDI_BASE_URL", "https://api.tensorfactory.ai/v1").rstrip("/")
+DEFAULT_MODEL = "claude-opus-5-5" if PROVIDER == "anthropic" else "google/gemma-4-31b-it"
+MODEL = os.environ.get("SUDDI_MODEL") or DEFAULT_MODEL
+EFFORT = os.environ.get("SUDDI_EFFORT", "medium")          # low | medium | high (Claude ಗೆ)
+REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐಗೆ reasoning_effort (ಖಾಲಿ = ಕಳುಹಿಸುವುದಿಲ್ಲ)
+MAX_NEW = int(os.environ.get("SUDDI_MAX_STORIES", "6"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಗರಿಷ್ಠ ಹೊಸ ಸುದ್ದಿ
+MAX_AGE_HOURS = float(os.environ.get("SUDDI_MAX_AGE_HOURS", "6"))
+KEEP_STORIES = int(os.environ.get("SUDDI_KEEP", "150"))
+MAX_CANDIDATES = 90
+
+IST = timezone(timedelta(hours=5, minutes=30))
+SECTIONS = ["karnataka", "desha", "videsha", "vanijya", "kride", "vijnana", "cinema", "arogya", "vishesha"]
+KN_MONTH_SHORT = ["ಜ", "ಫೆ", "ಮಾ", "ಏ", "ಮೇ", "ಜೂ", "ಜು", "ಆ", "ಸೆ", "ಅ", "ನ", "ಡಿ"]
+UA = "Mozilla/5.0 (compatible; SuddisaraBot/1.0; personal non-commercial news reader)"
+
+# ಅಂದಾಜು ದರ (USD, 10 ಲಕ್ಷ ಟೋಕನ್‌ಗೆ). ಖರ್ಚಿನ ಲೆಕ್ಕ ತೋರಿಸಲು ಮಾತ್ರ.
+PRICES = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    # TensorFactory ದರಗಳು (ಅವರ docs ಪುಟದಿಂದ, 17 ಡಿಸೆಂಬರ್ 2026). ಬದಲಾಗಬಹುದು.
+    "deepseek/deepseek-v4-pro": (0.825, 3.125),
+    "z-ai/glm-5.3": (0.75, 1.375),
+    "google/gemma-4-31b-it": (0.138, 0.413),
+    "moonshotai/kimi-k3": (0.563, 12.0),
+    "qwen/qwen3.8-27b": (0.06, 0.42),
+    "deepseek/deepseek-v4.1-flash": (0.125, 0.75),
+}
+
+_client = None  # Claude client, ಬೇಕಾದಾಗ ಮಾತ್ರ ಮಾಡಲಾಗುತ್ತದೆ
+
+
+def claude_client():
+    global _client
+    if _client is None:
+        _client = anthropic.Anthropic()  # ANTHROPIC_API_KEY ಅನ್ನು ತಾನಾಗಿಯೇ ಓದುತ್ತದೆ
+    return _client
+usage_total = {"in": 0, "out": 0, "cache_read": 0}
+
+
+# ---------------------------------------------------------------- ಸಹಾಯಕಗಳು
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+    tmp.replace(path)
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def link_key(url: str) -> str:
+    p = urlparse(url)
+    return hashlib.sha1(f"{p.netloc}{p.path}".lower().encode()).hexdigest()[:16]
+
+
+def entry_time(e) -> datetime | None:
+    for k in ("published_parsed", "updated_parsed"):
+        t = e.get(k)
+        if t:
+            return datetime(*t[:6], tzinfo=timezone.utc)
+    return None
+
+
+def track_usage(resp) -> None:
+    u = resp.usage
+    usage_total["in"] += (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0)
+    usage_total["cache_read"] += getattr(u, "cache_read_input_tokens", 0) or 0
+    usage_total["out"] += u.output_tokens or 0
+
+
+def parse_json_text(text: str) -> dict | None:
+    """ಉತ್ತರದ ಪಠ್ಯದಿಂದ JSON ವಸ್ತುವನ್ನು ಹೊರತೆಗೆಯುತ್ತದೆ (```json ಬೇಲಿ ಇದ್ದರೂ)."""
+    text = (text or "").strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    a, b = text.find("{"), text.rfind("}")
+    if a != -1 and b > a:
+        try:
+            return json.loads(text[a : b + 1])
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
+_schema_ok = True  # ಮಾದರಿ json_schema ಒಪ್ಪದಿದ್ದರೆ False ಆಗುತ್ತದೆ
+
+
+def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
+    """OpenAI ಮಾದರಿಯ /chat/completions ಎಪಿಐಗೆ (ಉದಾ: TensorFactory) ಒಂದು ಕರೆ."""
+    global _schema_ok
+    key = os.environ.get("SUDDI_API_KEY", "")
+    user_msg = (
+        user
+        + "\n\nReply with ONE JSON object only, no other text, matching this JSON schema:\n"
+        + json.dumps(schema, ensure_ascii=False)
+    )
+    body = {
+        "model": MODEL,
+        "max_tokens": max_tokens,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_msg}],
+    }
+    if REASONING:
+        body["reasoning_effort"] = REASONING
+    for attempt in range(3):
+        if _schema_ok:
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "result", "schema": schema}}
+        else:
+            body.pop("response_format", None)
+        try:
+            r = requests.post(
+                f"{BASE_URL}/chat/completions",
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json=body,
+                timeout=300,
+            )
+        except requests.RequestException as e:
+            print(f"  ! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: {e}", file=sys.stderr)
+            time.sleep(5)
+            continue
+        if r.status_code == 400 and _schema_ok and ("response_format" in r.text or "json_schema" in r.text):
+            print("  ! ಈ ಮಾದರಿ json_schema ಒಪ್ಪುವುದಿಲ್ಲ; ಸಾಮಾನ್ಯ JSON ಸೂಚನೆಯೊಂದಿಗೆ ಮುಂದುವರಿಸಲಾಗುತ್ತದೆ.", file=sys.stderr)
+            _schema_ok = False
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            print(f"  ! ಎಪಿಐ {r.status_code}; ಸ್ವಲ್ಪ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನ.", file=sys.stderr)
+            time.sleep(10 * (attempt + 1))
+            continue
+        if r.status_code != 200:
+            print(f"  ! ಎಪಿಐ ದೋಷ {r.status_code}: {r.text[:300]}", file=sys.stderr)
+            return None
+        data = r.json()
+        u = data.get("usage") or {}
+        usage_total["in"] += u.get("prompt_tokens", 0) or 0
+        usage_total["out"] += u.get("completion_tokens", 0) or 0
+        choice = (data.get("choices") or [{}])[0]
+        if choice.get("finish_reason") == "length":
+            print("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+            return None
+        result = parse_json_text((choice.get("message") or {}).get("content") or "")
+        if result is None:
+            print("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        return result
+    return None
+
+
+def ask_claude(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
+    """ಮಾದರಿಗೆ ಒಂದು ಕರೆ; JSON ಉತ್ತರ ಹಿಂದಿರುಗಿಸುತ್ತದೆ. ನಿರಾಕರಣೆ/ದೋಷವಾದರೆ None."""
+    if PROVIDER != "anthropic":
+        return ask_openai_compat(system, user, schema, max_tokens)
+    client = claude_client()
+    kwargs = dict(
+        model=MODEL,
+        max_tokens=max_tokens,
+        system=system,
+        cache_control={"type": "ephemeral"},
+        output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": schema}},
+        messages=[{"role": "user", "content": user}],
+    )
+    try:
+        if MODEL.startswith("claude-haiku"):
+            resp = client.messages.create(**kwargs)
+        else:
+            # ಸುರಕ್ಷತಾ ನಿರಾಕರಣೆಯಾದರೆ Anthropic ಸೂಚಿಸುವ ಬದಲಿ ಮಾದರಿಯಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನ
+            resp = client.beta.messages.create(
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs
+            )
+    except anthropic.APIStatusError as e:
+        print(f"  ! Claude ದೋಷ {e.status_code}: {e.message}", file=sys.stderr)
+        return None
+    except anthropic.APIConnectionError as e:
+        print(f"  ! Claude ಸಂಪರ್ಕ ದೋಷ: {e}", file=sys.stderr)
+        return None
+    track_usage(resp)
+    if resp.stop_reason == "refusal":
+        print("  ! Claude ಈ ಸುದ್ದಿ ಬರೆಯಲು ನಿರಾಕರಿಸಿತು; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        return None
+    if resp.stop_reason == "max_tokens":
+        print("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        return None
+    text = next((b.text for b in resp.content if b.type == "text"), "")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        print("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.", file=sys.stderr)
+        return None
+
+
+# ---------------------------------------------------------------- 1. RSS ತರಿಸುವುದು
+def fetch_candidates(cfg: dict, seen: dict) -> list[dict]:
+    blocked = set(cfg.get("blocked_domains", []))
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
+    out, keys = [], set()
+    for f in cfg["feeds"]:
+        try:
+            r = requests.get(f["url"], headers={"User-Agent": UA}, timeout=25)
+            r.raise_for_status()
+            parsed = feedparser.parse(r.content)
+        except Exception as e:  # ಒಂದು ಮೂಲ ಕೆಲಸ ಮಾಡದಿದ್ದರೂ ಉಳಿದವು ಮುಂದುವರಿಯುತ್ತವೆ
+            print(f"  - {f['name']} ({f['url']}): ತರಿಸಲಾಗಲಿಲ್ಲ ({e})")
+            continue
+        n = 0
+        for e in parsed.entries:
+            link = e.get("link", "")
+            title = clean(e.get("title", ""))
+            if not link or not title:
+                continue
+            host = urlparse(link).netloc.lower()
+            if any(host.endswith(b) for b in blocked):
+                continue
+            if f.get("link_contains") and not any(s in link.lower() for s in f["link_contains"]):
+                continue
+            t = entry_time(e)
+            if t and t < cutoff:
+                continue
+            k = link_key(link)
+            if k in seen or k in keys:
+                continue
+            keys.add(k)
+            cats = [c.get("term", "") for c in e.get("tags", [])] if e.get("tags") else []
+            out.append({
+                "key": k, "source": f["name"], "link": link, "title": title,
+                "summary": clean(e.get("summary", ""))[:400], "sec_hint": f.get("sec", "auto"),
+                "category": ", ".join(c for c in cats if c)[:60],
+                "time": (t or datetime.now(timezone.utc)).isoformat(),
+            })
+            n += 1
+        print(f"  + {f['name']}: {n} ಹೊಸ ಐಟಂ")
+    out.sort(key=lambda c: c["time"], reverse=True)
+    return out[:MAX_CANDIDATES]
+
+
+# ---------------------------------------------------------------- 2. ಆಯ್ಕೆ ಮತ್ತು ಗುಂಪು
+PICK_SYSTEM = """You are the night editor of ಸುದ್ದಿಸಾರ, a Kannada-language news agency site (style: a wire service like IANS) run for one journalist's personal, non-commercial use.
+You get a numbered list of fresh English headlines from Indian newspapers' RSS feeds, and the headlines the site already carries.
+Pick the most newsworthy distinct events for a Kannada reader. Group items that report the same event. Never pick an event the site already covers unless there is a clear new development.
+Priority: Karnataka and Bengaluru first, then national, international, business, sports, science/technology, health, cinema. Skip opinion pieces, editorials, live blogs, quizzes, horoscopes, photo galleries and promotional content.
+Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), vishesha (features).
+Mark hot=true only for major breaking news."""
+
+PICK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "picks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "items": {"type": "array", "items": {"type": "integer"}},
+                    "sec": {"type": "string", "enum": SECTIONS},
+                    "hot": {"type": "boolean"},
+                },
+                "required": ["items", "sec", "hot"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["picks"],
+    "additionalProperties": False,
+}
+
+
+def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict]:
+    lines = [
+        f"[{i}] ({c['source']}; hint={c['sec_hint']}{'; ' + c['category'] if c['category'] else ''}) {c['title']}"
+        + (f" — {c['summary'][:160]}" if c["summary"] and c["summary"] != c["title"] else "")
+        for i, c in enumerate(cands)
+    ]
+    user = (
+        f"Pick up to {MAX_NEW} events.\n\nHeadlines already on the site (Kannada):\n"
+        + "\n".join(f"- {t}" for t in existing_titles[:40])
+        + "\n\nFresh items:\n" + "\n".join(lines)
+    )
+    res = ask_claude(PICK_SYSTEM, user, PICK_SCHEMA, max_tokens=6000)
+    picks = (res or {}).get("picks", [])[:MAX_NEW]
+    return [p for p in picks if p["items"] and all(0 <= i < len(cands) for i in p["items"])]
+
+
+# ---------------------------------------------------------------- 3. ಲೇಖನದ ಪಠ್ಯ
+def article_text(url: str) -> str:
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=25)
+        if r.status_code != 200:
+            return ""
+        return (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "")[:7000]
+    except Exception:
+        return ""
+
+
+# ---------------------------------------------------------------- 4. ಕನ್ನಡ ವರದಿ
+WRITE_SYSTEM = """ನೀವು ಸುದ್ದಿಸಾರ ಕನ್ನಡ ಸುದ್ದಿ ಸಂಸ್ಥೆಯ ಹಿರಿಯ ವರದಿಗಾರ. (You are a senior reporter at ಸುದ್ದಿಸಾರ, a Kannada news agency.)
+Write ONE original Kannada wire report from the English source material you are given.
+
+Rules:
+- Use ONLY facts in the source material. Never invent names, numbers, quotes, places, dates or reactions. If something is unclear, leave it out.
+- Write in your own words, as a fresh report. Do not translate sentence by sentence and do not copy any sentence or headline from a source.
+- Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
+- Length: 100 to 200 Kannada words in 3 short paragraphs. Paragraph 1 is the lead: who, what, where, when. Paragraph 2: details. Paragraph 3: background or what happens next, only from the sources.
+- If the sources do not have enough facts for 100 words without padding or guessing, set skip=true.
+- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ).
+- Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
+- place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
+- sec: the best section. hot: true only for major breaking news.
+- Opinion pieces and editorials are not news: set skip=true."""
+
+WRITE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "skip": {"type": "boolean"},
+        "t": {"type": "string"},
+        "place": {"type": "string"},
+        "sec": {"type": "string", "enum": SECTIONS},
+        "hot": {"type": "boolean"},
+        "body": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["skip", "t", "place", "sec", "hot", "body"],
+    "additionalProperties": False,
+}
+
+
+def kannada_words(body: list[str]) -> int:
+    return len(" ".join(body).split())
+
+
+def write_story(group: list[dict], pick: dict) -> dict | None:
+    parts = []
+    for i, c in enumerate(group[:3]):
+        text = article_text(c["link"]) if i < 2 else ""
+        parts.append(
+            f"### Source {i + 1}: {c['source']}\nHeadline: {c['title']}\nPublished: {c['time']}\n"
+            f"Feed summary: {c['summary'] or '-'}\n"
+            f"Article text:\n{text or '(article text not available; use only the headline and summary)'}"
+        )
+    user = (
+        f"Suggested section: {pick['sec']}. Suggested hot: {pick['hot']}.\n"
+        f"Today (IST): {datetime.now(IST):%d %B %Y}.\n\n" + "\n\n".join(parts)
+    )
+    res = ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=8000)
+    if not res or res.get("skip"):
+        return None
+    body = [p.strip() for p in res["body"] if p.strip()]
+    words = kannada_words(body)
+    if words < 90 or words > 240:
+        print(f"  ! ಪದಗಳ ಸಂಖ್ಯೆ {words}; ಬಿಡಲಾಗಿದೆ: {res['t'][:60]}")
+        return None
+    if re.search(r"[೦-೯]", res["t"] + "".join(body)):  # ಕನ್ನಡ ಅಂಕಿ ಬಂದರೆ ಇಂಗ್ಲಿಷ್ ಅಂಕಿಗೆ ಬದಲಿಸು
+        tr = str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")
+        res["t"] = res["t"].translate(tr)
+        body = [p.translate(tr) for p in body]
+    now = datetime.now(IST)
+    return {
+        "id": f"{now:%Y%m%d-%H%M}-{link_key(group[0]['link'])[:6]}",
+        "sec": res["sec"],
+        **({"hot": True} if res["hot"] else {}),
+        "at": now.isoformat(timespec="seconds"),
+        "dl": f"{res['place'].strip()}, {KN_MONTH_SHORT[now.month - 1]}.{now.day}",
+        "t": res["t"].strip(),
+        "body": body,
+        "src": sorted({c["source"] for c in group}),
+    }
+
+
+# ---------------------------------------------------------------- ಮುಖ್ಯ
+def main() -> int:
+    key_name = "ANTHROPIC_API_KEY" if PROVIDER == "anthropic" else "SUDDI_API_KEY"
+    if not os.environ.get(key_name):
+        print(f"{key_name} ಇಲ್ಲ. GitHub → Settings → Secrets ನಲ್ಲಿ ಕೀ ಸೇರಿಸಿ.", file=sys.stderr)
+        return 1
+    cfg = load_json(FEEDS_FILE, {"feeds": []})
+    news = load_json(NEWS_FILE, {"updated": None, "stories": []})
+    state = load_json(SEEN_FILE, {"seen": {}})
+    seen: dict = state.get("seen", {})
+
+    print(f"ಎಪಿಐ: {PROVIDER} | ಮಾದರಿ: {MODEL} | ಗರಿಷ್ಠ {MAX_NEW} ಸುದ್ದಿ")
+    cands = fetch_candidates(cfg, seen)
+    print(f"ಒಟ್ಟು ಹೊಸ ತಲೆಬರಹಗಳು: {len(cands)}")
+    new_stories = []
+    if cands:
+        picks = pick_stories(cands, [s["t"] for s in news["stories"]])
+        print(f"ಆರಿಸಿದ ಸುದ್ದಿಗಳು: {len(picks)}")
+        for p in picks:
+            group = [cands[i] for i in p["items"]]
+            story = write_story(group, p)
+            if story:
+                new_stories.append(story)
+                print(f"  ✓ [{story['sec']}] {story['t']} ({kannada_words(story['body'])} ಪದಗಳು)")
+            time.sleep(1)
+        now_iso = datetime.now(timezone.utc).isoformat()
+        for c in cands:  # ನೋಡಿದ ಎಲ್ಲ ಐಟಂಗಳನ್ನು ಗುರುತಿಸಿ, ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಕಳುಹಿಸುವುದಿಲ್ಲ
+            seen[c["key"]] = now_iso
+
+    # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
+    old = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
+    state["seen"] = {k: v for k, v in seen.items() if v >= old}
+    save_json(SEEN_FILE, state)
+
+    if new_stories:
+        stories = new_stories + news["stories"]
+        stories.sort(key=lambda s: s["at"], reverse=True)
+        news = {"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": stories[:KEEP_STORIES]}
+        save_json(NEWS_FILE, news)
+
+    pin, pout = PRICES.get(MODEL, (0.0, 0.0))
+    cost = (usage_total["in"] * pin + usage_total["cache_read"] * pin * 0.1 + usage_total["out"] * pout) / 1e6
+    print(
+        f"ಹೊಸ ಸುದ್ದಿ: {len(new_stories)} | ಟೋಕನ್: in {usage_total['in']}, cache {usage_total['cache_read']}, "
+        f"out {usage_total['out']} | ಈ ಓಟದ ಅಂದಾಜು ಖರ್ಚು: ${cost:.3f}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
