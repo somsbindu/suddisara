@@ -178,7 +178,8 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
                 timeout=300,
             )
         except requests.RequestException as e:
-            note_error(f"  ! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: {e}")
+            # ದೋಷ ಸಂದೇಶದಲ್ಲಿ ಕೀ ಬರಬಹುದು, ಹಾಗಾಗಿ ಅದರ ಪ್ರಕಾರ ಮಾತ್ರ ದಾಖಲಿಸಿ
+            note_error(f"  ! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ ({type(e).__name__})")
             time.sleep(5)
             continue
         if r.status_code == 400 and _schema_ok and ("response_format" in r.text or "json_schema" in r.text):
@@ -431,6 +432,12 @@ def main() -> int:
     if not os.environ.get(key_name):
         print(f"{key_name} ಇಲ್ಲ. GitHub → Settings → Secrets ನಲ್ಲಿ ಕೀ ಸೇರಿಸಿ.", file=sys.stderr)
         return 1
+    if re.search(r"\s", os.environ[key_name].strip()):
+        # ರಹಸ್ಯದಲ್ಲಿ ಕೀ ಜೊತೆ ಬೇರೆ ಪಠ್ಯವೂ ಇದೆ (ಉದಾ: ಉದಾಹರಣೆ curl ಆಜ್ಞೆ). ಕರೆ ಮಾಡದೆ ನಿಲ್ಲಿಸಿ.
+        note_error("ರಹಸ್ಯದಲ್ಲಿ ಕೀ ಮಾತ್ರ ಇರಬೇಕು; ಅದರಲ್ಲಿ ಖಾಲಿ ಜಾಗ ಅಥವಾ ಬೇರೆ ಸಾಲುಗಳಿವೆ. ಕೀಯನ್ನು ಮಾತ್ರ ಮತ್ತೆ ಅಂಟಿಸಿ.")
+        save_json(RUN_FILE, {"at": datetime.now(IST).isoformat(timespec="seconds"), "provider": PROVIDER,
+                             "model": MODEL, "headlines": 0, "new_stories": 0, "errors": run_errors})
+        return 0
     cfg = load_json(FEEDS_FILE, {"feeds": []})
     news = load_json(NEWS_FILE, {"updated": None, "stories": []})
     state = load_json(SEEN_FILE, {"seen": {}})
