@@ -1,0 +1,32 @@
+{
+  "_note": "ಸುದ್ದಿ ಮೂಲಗಳ ಪಟ್ಟಿ. sec = ಸೈಟಿನ ವಿಭಾಗದ ಸೂಚನೆ (Claude ಬದಲಿಸಬಹುದು). Sunday Guardian ಸೇರಿಸಬೇಡಿ.",
+  "feeds": [
+    {"name": "Deccan Herald", "url": "https://prod-qt-images.s3.amazonaws.com/production/deccanherald/feed.xml", "sec": "auto"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/news/cities/feeder/default.rss", "sec": "karnataka", "link_contains": ["bangalore", "bengaluru", "mangalore", "mysuru", "karnataka"]},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "sec": "desha"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/news/international/feeder/default.rss", "sec": "videsha"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/business/feeder/default.rss", "sec": "vanijya"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/sport/feeder/default.rss", "sec": "kride"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/sci-tech/science/feeder/default.rss", "sec": "vijnana"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/sci-tech/health/feeder/default.rss", "sec": "arogya"},
+    {"name": "The Hindu", "url": "https://www.thehindu.com/entertainment/movies/feeder/default.rss", "sec": "cinema"},
+    {"name": "The Indian Express", "url": "https://indianexpress.com/section/india/feed/", "sec": "desha"},
+    {"name": "The Indian Express", "url": "https://indianexpress.com/section/world/feed/", "sec": "videsha"},
+    {"name": "The Indian Express", "url": "https://indianexpress.com/section/business/feed/", "sec": "vanijya"},
+    {"name": "The Indian Express", "url": "https://indianexpress.com/section/sports/feed/", "sec": "kride"},
+    {"name": "The Indian Express", "url": "https://indianexpress.com/section/technology/feed", "sec": "vijnana"},
+    {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms", "sec": "desha"},
+    {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms", "sec": "videsha"},
+    {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms", "sec": "vanijya"},
+    {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/4719148.cms", "sec": "kride"},
+    {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128672765.cms", "sec": "vijnana"},
+    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvnews-top-stories", "sec": "auto"},
+    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvnews-south", "sec": "auto"},
+    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvsports-latest", "sec": "kride"},
+    {"name": "News18", "url": "https://www.news18.com/rss/india.xml", "sec": "desha"},
+    {"name": "News18", "url": "https://www.news18.com/rss/world.xml", "sec": "videsha"},
+    {"name": "News18", "url": "https://www.news18.com/rss/business.xml", "sec": "vanijya"},
+    {"name": "News18", "url": "https://www.news18.com/rss/sports.xml", "sec": "kride"}
+  ],
+  "blocked_domains": ["sundayguardianlive.com"]
+}

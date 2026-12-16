@@ -1,0 +1,61 @@
+name: ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್
+
+on:
+  # ನೀವು ಒಪ್ಪಿದ ನಂತರ ಮಾತ್ರ ಈ 2 ಸಾಲುಗಳ # ತೆಗೆದು ವೇಳಾಪಟ್ಟಿ ಶುರು ಮಾಡಬೇಕು
+  # schedule:
+  #   - cron: "15 */2 * * *"   # ಪ್ರತಿ 2 ಗಂಟೆಗೊಮ್ಮೆ (UTC ಸಮಯ; IST ಯಲ್ಲಿ :45 ಕ್ಕೆ)
+  workflow_dispatch:          # Actions ಪುಟದಲ್ಲಿ "Run workflow" ಒತ್ತಿ ಕೈಯಾರೆ ಓಡಿಸಲು
+    inputs:
+      model:
+        description: "ಪರೀಕ್ಷೆಗೆ ಬೇರೆ ಮಾದರಿ (ಖಾಲಿ ಬಿಟ್ಟರೆ ಸಾಮಾನ್ಯ ಮಾದರಿ)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: suddi-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ಅಗತ್ಯ ತಂತ್ರಾಂಶ
+        run: pip install -r requirements.txt
+
+      - name: ಸುದ್ದಿ ತರಿಸಿ ಕನ್ನಡ ವರದಿ ಬರೆಯಿರಿ
+        env:
+          # TensorFactory ಕೀ ಬಳಸಲು (ಈಗಿನ ಆಯ್ಕೆ):
+          SUDDI_PROVIDER: openai
+          SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
+          SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
+          SUDDI_MODEL: ${{ inputs.model || 'google/gemma-4-31b-it' }}
+          # Claude ಎಪಿಐ ಬಳಸಬೇಕಿದ್ದರೆ: SUDDI_PROVIDER ಅನ್ನು anthropic ಮಾಡಿ,
+          # SUDDI_MODEL ಅನ್ನು claude-opus-5-5 ಮಾಡಿ, ANTHROPIC_API_KEY ರಹಸ್ಯ ಸೇರಿಸಿ.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUDDI_EFFORT: medium
+          SUDDI_MAX_STORIES: "6"
+        run: python update_news.py
+
+      - name: ಹೊಸ ಸುದ್ದಿಗಳನ್ನು ಉಳಿಸಿ
+        run: |
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/news.json state/seen.json
+          if git diff --cached --quiet; then
+            echo "ಬದಲಾವಣೆ ಇಲ್ಲ"
+          else
+            git commit -m "ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"
+            git pull --rebase
+            git push
+          fi
