@@ -358,6 +358,7 @@ WRITE_SYSTEM = """ನೀವು ಸುದ್ದಿಸಾರ ಕನ್ನಡ ಸ�
 Write ONE original Kannada wire report from the English source material you are given.
 
 Rules:
+- Write ONLY in Kannada script. Never use letters from Malayalam, Gujarati, Telugu, Tamil, Korean, Ethiopic or any other script, and never mix English letters into a Kannada word. Put an English name, if needed, in parentheses after the Kannada one.
 - Use ONLY facts in the source material. Never invent names, numbers, quotes, places, dates or reactions. If something is unclear, leave it out.
 - Write in your own words, as a fresh report. Do not translate sentence by sentence and do not copy any sentence or headline from a source.
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
@@ -388,6 +389,22 @@ def kannada_words(body: list[str]) -> int:
     return len(" ".join(body).split())
 
 
+def script_problem(text: str) -> str | None:
+    """ಕನ್ನಡ ವರದಿಯಲ್ಲಿ ಬೇರೆ ಲಿಪಿಯ ಅಕ್ಷರ ಅಥವಾ ಸೇರಿಕೊಂಡ ಇಂಗ್ಲಿಷ್ ಪದಗಳಿದ್ದರೆ ಕಾರಣ ಹಿಂದಿರುಗಿಸುತ್ತದೆ."""
+    for ch in text:
+        o = ord(ch)
+        if 0x0C80 <= o <= 0x0CFF or o < 0x80 or ch in "₹–—‘’“”…•·×°\u200c\u200d\u00a0":
+            continue
+        return f"ಬೇರೆ ಲಿಪಿಯ ಅಕ್ಷರ: {ch!r}"
+    if re.search(r"[\u0C80-\u0CFF][A-Za-z]|[A-Za-z][\u0C80-\u0CFF]", text):
+        return "ಕನ್ನಡ ಪದದೊಳಗೆ ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ"
+    outside = re.sub(r"\([^)]*\)", " ", text)  # ಆವರಣದೊಳಗಿನ ಇಂಗ್ಲಿಷ್ ಹೆಸರುಗಳು ಸರಿ
+    m = re.search(r"\b[a-z]{2,}\b", outside)
+    if m:
+        return f"ಕನ್ನಡ ವಾಕ್ಯದಲ್ಲಿ ಇಂಗ್ಲಿಷ್ ಪದ: {m.group(0)}"
+    return None
+
+
 def write_story(group: list[dict], pick: dict) -> dict | None:
     parts = []
     for i, c in enumerate(group[:3]):
@@ -401,10 +418,17 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         f"Suggested section: {pick['sec']}. Suggested hot: {pick['hot']}.\n"
         f"Today (IST): {datetime.now(IST):%d %B %Y}.\n\n" + "\n\n".join(parts)
     )
-    res = ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=8000)
-    if not res or res.get("skip"):
+    for attempt in range(2):  # ಭಾಷೆ ಕೆಟ್ಟಿದ್ದರೆ ಒಮ್ಮೆ ಮತ್ತೆ ಬರೆಸಿ
+        res = ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=8000)
+        if not res or res.get("skip"):
+            return None
+        body = [p.strip() for p in res["body"] if p.strip()]
+        problem = script_problem(res["t"] + " " + " ".join(body))
+        if not problem:
+            break
+        print(f"  ! ಭಾಷಾ ದೋಷ ({problem}); {'ಮತ್ತೆ ಬರೆಸಲಾಗುತ್ತಿದೆ' if attempt == 0 else 'ಬಿಡಲಾಗಿದೆ'}: {res['t'][:60]}")
+    else:
         return None
-    body = [p.strip() for p in res["body"] if p.strip()]
     words = kannada_words(body)
     if words < 90 or words > 240:
         print(f"  ! ಪದಗಳ ಸಂಖ್ಯೆ {words}; ಬಿಡಲಾಗಿದೆ: {res['t'][:60]}")
