@@ -367,6 +367,9 @@ Rules:
 - Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ).
 - Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
+- If it happened in a small town or village, use the well-known city or state as the dateline (e.g. ಗೋವಾ, ಮೈಸೂರು) and name the small place in the body.
+- place_en: the same city in English, spelled exactly as it appears in the source material.
+- When a Kannada case ending follows a word that ends in ್ (an English name like ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them so the letters do not merge: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ, ಸಿದ್ಧಾರ್ಥ್‌ಗೆ.
 - sec: the best section. hot: true only for major breaking news.
 - Opinion pieces and editorials are not news: set skip=true."""
 
@@ -376,11 +379,12 @@ WRITE_SCHEMA = {
         "skip": {"type": "boolean"},
         "t": {"type": "string"},
         "place": {"type": "string"},
+        "place_en": {"type": "string"},
         "sec": {"type": "string", "enum": SECTIONS},
         "hot": {"type": "boolean"},
         "body": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["skip", "t", "place", "sec", "hot", "body"],
+    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body"],
     "additionalProperties": False,
 }
 
@@ -405,6 +409,33 @@ def script_problem(text: str) -> str | None:
     return None
 
 
+# ಪದದ ಕೊನೆಯ ್ ಮತ್ತು ವಿಭಕ್ತಿ ಪ್ರತ್ಯಯ ಒತ್ತಕ್ಷರವಾಗಿ ಸೇರಿಕೊಳ್ಳದಂತೆ ZWNJ (ಕೀವ್ನಲ್ಲಿ -> ಕೀವ್‌ನಲ್ಲಿ)
+_SUFFIX = r"(?:ನಲ್ಲಿ|ನಿಂದ|ನ್ನು|ನಂತಹ|ನಂತೆ|ನವರು|ಗೆ|ಗಳು|ಗಳ|ಗಳನ್ನು|ಗಳಲ್ಲಿ|ಗಳಿಗೆ|ಗಳಿಂದ|ರಂತಹ|ರಂತೆ|ನ)"
+_ZWNJ_RE = re.compile(r"([\u0C95-\u0CB9])\u0CCD(?=(" + _SUFFIX + r")(?![\u0C80-\u0CFF\u200c]))")
+_KEEP_WORDS = {"ನಿರ್ಗಳ"}
+_NO_BARE_NA = set("ತಪಗಘಮಶಷಹ")  # ರತ್ನ, ಸ್ವಪ್ನ, ಲಗ್ನ, ವಿಘ್ನ, ನಿಮ್ನ ಇಂಥ ಪದಗಳನ್ನು ಮುಟ್ಟಬೇಡ
+
+
+def fix_zwnj(text: str) -> str:
+    def word_fix(w: str) -> str:
+        if w in _KEEP_WORDS:
+            return w
+        def rep(m):
+            prev, suf = m.group(1), m.group(2)
+            if suf[0] == prev:  # ಡಬಲ್ ಅಕ್ಷರ (ಅಕ್ಕ, ಅಣ್ಣ) ಹಾಗೆಯೇ
+                return m.group(0)
+            if suf == "ನ" and prev in _NO_BARE_NA:
+                return m.group(0)
+            return prev + "\u0CCD\u200c"
+        return _ZWNJ_RE.sub(rep, w)
+    return re.sub(r"[\u0C80-\u0CFF\u200c]+", lambda m: word_fix(m.group(0)), text)
+
+
+def place_ok(place_en: str, user: str) -> bool:
+    p = place_en.strip().lower()
+    return bool(p) and p in user.lower()
+
+
 def write_story(group: list[dict], pick: dict) -> dict | None:
     parts = []
     for i, c in enumerate(group[:3]):
@@ -424,6 +455,12 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
             return None
         body = [p.strip() for p in res["body"] if p.strip()]
         problem = script_problem(res["t"] + " " + " ".join(body))
+        if not problem and not place_ok(res.get("place_en", ""), user):
+            problem = f"ಊರಿನ ಹೆಸರು ಮೂಲದಲ್ಲಿ ಇಲ್ಲ: {res.get('place_en', '')!r}"
+            if attempt == 1:  # ಎರಡನೇ ಬಾರಿಯೂ ಊರು ಸಿಗದಿದ್ದರೆ ವರದಿ ಇರಲಿ, ಡೇಟ್‌ಲೈನ್‌ನಲ್ಲಿ ಊರು ಬೇಡ
+                res["place"] = ""
+                print(f"  ! {problem}; ಡೇಟ್‌ಲೈನ್‌ನಲ್ಲಿ ಊರು ಬಿಡಲಾಗಿದೆ: {res['t'][:60]}")
+                break
         if not problem:
             break
         print(f"  ! ಭಾಷಾ ದೋಷ ({problem}); {'ಮತ್ತೆ ಬರೆಸಲಾಗುತ್ತಿದೆ' if attempt == 0 else 'ಬಿಡಲಾಗಿದೆ'}: {res['t'][:60]}")
@@ -437,13 +474,17 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         tr = str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")
         res["t"] = res["t"].translate(tr)
         body = [p.translate(tr) for p in body]
+    res["t"] = fix_zwnj(res["t"])
+    body = [fix_zwnj(p) for p in body]
+    place = fix_zwnj(res["place"].strip())
     now = datetime.now(IST)
+    date = f"{KN_MONTH_SHORT[now.month - 1]}.{now.day}"
     return {
         "id": f"{now:%Y%m%d-%H%M}-{link_key(group[0]['link'])[:6]}",
         "sec": res["sec"],
         **({"hot": True} if res["hot"] else {}),
         "at": now.isoformat(timespec="seconds"),
-        "dl": f"{res['place'].strip()}, {KN_MONTH_SHORT[now.month - 1]}.{now.day}",
+        "dl": f"{place}, {date}" if place else date,
         "t": res["t"].strip(),
         "body": body,
         "src": sorted({c["source"] for c in group}),
