@@ -1,3 +1,11 @@
 {
-"note": "ಮುಂದಿನ ಓಟದ ವರದಿ ಇಲ್ಲಿ ಬರುತ್ತದೆ"
+"at": "2026-12-17T03:07:03+05:30",
+"provider": "openai",
+"model": "google/gemma-4-31b-it",
+"headlines": 90,
+"new_stories": 5,
+"tokens_in": 15007,
+"tokens_out": 2560,
+"cost_usd_estimate": 0.0031,
+"errors": []
 }
