@@ -1,5 +1,5 @@
 {
-"at": "2026-12-17T02:54:38+05:30",
+"at": "2026-12-17T03:00:05+05:30",
 "provider": "openai",
 "model": "google/gemma-4-31b-it",
 "headlines": 90,
@@ -8,7 +8,9 @@
 "tokens_out": 0,
 "cost_usd_estimate": 0.0,
 "errors": [
-"! ಎಪಿಐ ದೋಷ 401: {\"error\":{\"type\":\"unauthenticated\",\"message\":\"That API key is not valid.\",\"field\":null,\"retry_after_s\":null}}",
+"! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer *** https://api.tensorfactory.ai/v1/chat/completions \\\\\\n  -H \"Authorization: Bearer *** \\\\\\n  -H \"Content-Type: application/json\" \\\\\\n  -d \\'{\"model\": \"google/gemma-4-31b-it\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}\\''",
+"! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer *** https://api.tensorfactory.ai/v1/chat/completions \\\\\\n  -H \"Authorization: Bearer *** \\\\\\n  -H \"Content-Type: application/json\" \\\\\\n  -d \\'{\"model\": \"google/gemma-4-31b-it\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}\\''",
+"! ಎಪಿಐ ಸಂಪರ್ಕ ದೋಷ: Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer *** https://api.tensorfactory.ai/v1/chat/completions \\\\\\n  -H \"Authorization: Bearer *** \\\\\\n  -H \"Content-Type: application/json\" \\\\\\n  -d \\'{\"model\": \"google/gemma-4-31b-it\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}\\''",
 "ಸುದ್ದಿ ಆರಿಸುವ ಕರೆ ವಿಫಲ; ತಲೆಬರಹಗಳನ್ನು ಮುಂದಿನ ಓಟಕ್ಕೆ ಉಳಿಸಲಾಗಿದೆ."
 ]
 }
