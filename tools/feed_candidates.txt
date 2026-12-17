@@ -1,2 +1,4 @@
-# ANI news sitemap (robots.txt)
-https://www.aninews.in/google-news-sitemap.xml
+# ಪರೀಕ್ಷಿಸಬೇಕಾದ RSS ವಿಳಾಸಗಳು, ಒಂದು ಸಾಲಿಗೆ ಒಂದು. ನಂತರ Actions ನಲ್ಲಿ "ಮೂಲಗಳ ಪರೀಕ್ಷೆ" ಓಡಿಸಿ (ಉಚಿತ).
+# 17 ಡಿಸೆಂಬರ್ 2026: ANI RSS ಸಿಗುತ್ತದೆ ಆದರೆ 24 ನವೆಂಬರ್ ನಂತರ ಹೊಸ ಸುದ್ದಿ ಇಲ್ಲ. ANI ಮುಖಪುಟ, ಸೈಟ್‌ಮ್ಯಾಪ್, ಲೇಖನಗಳು
+# "ನೀವು ಮನುಷ್ಯರೇ" ಪರೀಕ್ಷೆ ತೋರಿಸಿ ಸ್ವಯಂ ಓದುವಿಕೆಯನ್ನು ತಡೆಯುತ್ತವೆ. PTI ಮತ್ತು IANS ಸುದ್ದಿ RSS ಇಲ್ಲ.
+https://aninews.in/rss/feed/category/national.xml
