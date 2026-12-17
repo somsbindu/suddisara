@@ -1,0 +1,51 @@
+name: ಸುದ್ದಿ ಸಮಗ್ರ
+
+# ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿಗಳ ಸಮಗ್ರ ಪ್ಯಾಕೇಜ್. ಸದ್ಯ ಕೈಯಾರೆ ಮಾತ್ರ (Actions → ಸುದ್ದಿ ಸಮಗ್ರ → Run workflow).
+# ವೇಳಾಪಟ್ಟಿ ಆನ್ ಮಾಡಿದಾಗ ಇಲ್ಲಿ schedule ಸೇರುತ್ತದೆ.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "ಎಷ್ಟು ಪ್ಯಾಕೇಜ್ (ಒಂದಕ್ಕೆ ಸುಮಾರು 4-5 ಸೆಂಟ್)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: suddi-update
+  cancel-in-progress: false
+
+jobs:
+  samagra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ಅಗತ್ಯ ತಂತ್ರಾಂಶ
+        run: pip install -r requirements.txt
+      - name: ಸಮಗ್ರ ಪ್ಯಾಕೇಜ್ ಬರೆಯಿರಿ
+        env:
+          SUDDI_PROVIDER: openai
+          SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
+          SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
+          SUDDI_MODEL: deepseek/deepseek-v4-pro
+          SAMAGRA_COUNT: ${{ inputs.count || '1' }}
+        run: python samagra.py
+      - name: ಉಳಿಸಿ
+        run: |
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in docs/samagra.json state/samagra_run.json; do [ -f "$f" ] && git add "$f"; done
+          if git diff --cached --quiet; then
+            echo "ಬದಲಾವಣೆ ಇಲ್ಲ"
+          else
+            git commit -m "ಸುದ್ದಿ ಸಮಗ್ರ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"
+            git pull --rebase
+            git push
+          fi

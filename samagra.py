@@ -1,0 +1,221 @@
+"""ಸುದ್ದಿ ಸಮಗ್ರ: ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿಗಳನ್ನು ಹಲವು ಮೂಲಗಳಿಂದ ಸೇರಿಸಿ, ಪ್ಯಾಕೇಜ್ ರೂಪದಲ್ಲಿ ಬರೆಯುತ್ತದೆ.
+
+ಪ್ರತಿ ಪ್ಯಾಕೇಜ್: ತಲೆಬರಹ, ಸಾರಾಂಶ, ಏನಾಗಿದೆ, ಮುಖ್ಯಾಂಶಗಳು, ಘಟನಾವಳಿ, ಯಾರು ಏನು ಹೇಳಿದರು,
+ಹಿನ್ನೆಲೆ, ಏಕೆ ಮುಖ್ಯ, ಮುಂದೇನು. ಎಲ್ಲ ಮಾಹಿತಿ ಮೂಲ ಲೇಖನಗಳಿಂದ ಮಾತ್ರ.
+
+ಓಡಿಸುವುದು: GitHub → Actions → "ಸುದ್ದಿ ಸಮಗ್ರ" → Run workflow (ಎಷ್ಟು ಪ್ಯಾಕೇಜ್ ಎಂದು ಬರೆಯಿರಿ).
+ಫಲಿತಾಂಶ docs/samagra.json ಗೆ ಹೋಗುತ್ತದೆ; ಸೈಟಿನ "ಸುದ್ದಿ ಸಮಗ್ರ" ವಿಭಾಗದಲ್ಲಿ ಕಾಣುತ್ತದೆ.
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+import update_news as u
+
+PKG_FILE = u.ROOT / "docs" / "samagra.json"
+RUN_FILE = u.ROOT / "state" / "samagra_run.json"
+COUNT = int(os.environ.get("SAMAGRA_COUNT", "1"))
+KEEP = 60
+
+PICK_SYSTEM = """You are the editor of ಸುದ್ದಿ ಸಮಗ್ರ (news explained), the in-depth section of ಸುದ್ದಿಸಾರ, a Kannada news site run for one journalist's personal, non-commercial use.
+From a numbered list of today's English headlines from Indian newspapers, choose the biggest stories of the day that deserve a full explainer package for a Kannada reader: major national or international events of wide importance (treaties and trade deals, big government or court decisions, elections, wars, disasters, major economic news), then big Karnataka stories.
+For each choice, list ALL item numbers that report the same story (from different newspapers, or different angles of the same story), because the package is built from several sources. Prefer stories reported by at least 2 newspapers. Skip opinion pieces, live blogs, quizzes and promotional content.
+Never choose a story that already has a package (list given), unless there is a major new development.
+Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), vishesha (features)."""
+
+PICK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "picks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "items": {"type": "array", "items": {"type": "integer"}},
+                    "sec": {"type": "string", "enum": u.SECTIONS},
+                },
+                "required": ["items", "sec"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["picks"],
+    "additionalProperties": False,
+}
+
+WRITE_SYSTEM = """ನೀವು ಸುದ್ದಿಸಾರದ "ಸುದ್ದಿ ಸಮಗ್ರ" ವಿಭಾಗದ ಹಿರಿಯ ಸಂಪಾದಕ. (You are the senior editor of ಸುದ್ದಿ ಸಮಗ್ರ, the explainer section of the Kannada news site ಸುದ್ದಿಸಾರ.)
+From the English source articles you are given (several newspapers on one story), write ONE complete Kannada explainer package that tells a reader everything important about the story in one place.
+
+Parts (all in Kannada):
+- t: headline, crisp, no full stop, no quotation marks around the whole headline.
+- sub: 1 or 2 sentences that sum up the story and why it matters.
+- what (ಏನಾಗಿದೆ): 2 or 3 paragraphs on what happened: who, what, where, when, key figures.
+- keys (ಮುಖ್ಯಾಂಶಗಳು): 4 to 6 short, factual points a reader must know (one sentence each).
+- timeline (ಘಟನಾವಳಿ): dated steps of the story, oldest first, ONLY dates and events stated in the sources (d = date as written, e.g. "2007", "ಜನವರಿ 2026", "ಡಿಸೆಂಬರ್ 16"). Empty list if the sources give no dates.
+- voices (ಯಾರು ಏನು ಹೇಳಿದರು): 2 to 4 statements by named people or bodies in the sources, in your own Kannada words, with who said it.
+- background (ಹಿನ್ನೆಲೆ): 1 or 2 paragraphs of background, ONLY from the sources.
+- why (ಏಕೆ ಮುಖ್ಯ): 1 or 2 paragraphs on the significance, based on facts and attributed statements in the sources (what officials, experts or the newspapers report). No opinion of your own.
+- next (ಮುಂದೇನು): 1 paragraph on the next steps the sources mention. If the sources say nothing about next steps, return an empty list.
+
+Rules:
+- Write ONLY in Kannada script. Never use letters from Malayalam, Gujarati, Telugu, Tamil, Korean or any other script, and never mix English letters into a Kannada word. Put an English name, if needed, in parentheses after the Kannada one.
+- Use ONLY facts in the source articles. Never invent names, numbers, quotes, dates, places, reactions or background from your own memory. If a part has no material in the sources, keep it short or empty.
+- Write in your own words. Do not translate sentence by sentence and do not copy sentences from a source.
+- Attribute claims ("... ಎಂದು ಸರ್ಕಾರ ತಿಳಿಸಿದೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone.
+- Total length about 700 to 1000 Kannada words across all parts. Do not repeat the same fact in several parts.
+- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees. Standard Kannada newspaper spellings (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಐರೋಪ್ಯ ಒಕ್ಕೂಟ).
+- When a Kannada case ending follows a word that ends in ್ (ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ.
+- place: the dateline city in Kannada; place_en: the same city in English, spelled as in the sources.
+- If the sources are opinion pieces or have too few facts for a package, set skip=true."""
+
+WRITE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "skip": {"type": "boolean"},
+        "t": {"type": "string"},
+        "sub": {"type": "string"},
+        "place": {"type": "string"},
+        "place_en": {"type": "string"},
+        "sec": {"type": "string", "enum": u.SECTIONS},
+        "what": {"type": "array", "items": {"type": "string"}},
+        "keys": {"type": "array", "items": {"type": "string"}},
+        "timeline": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"d": {"type": "string"}, "e": {"type": "string"}},
+                "required": ["d", "e"],
+                "additionalProperties": False,
+            },
+        },
+        "voices": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"who": {"type": "string"}, "said": {"type": "string"}},
+                "required": ["who", "said"],
+                "additionalProperties": False,
+            },
+        },
+        "background": {"type": "array", "items": {"type": "string"}},
+        "why": {"type": "array", "items": {"type": "string"}},
+        "next": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next"],
+    "additionalProperties": False,
+}
+
+TR = str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")
+
+
+def tidy(s: str) -> str:
+    return u.fix_zwnj(s.strip().translate(TR))
+
+
+def all_text(p: dict) -> str:
+    parts = [p["t"], p["sub"], *p["what"], *p["keys"], *p["background"], *p["why"], *p["next"]]
+    parts += [x["d"] + " " + x["e"] for x in p["timeline"]] + [x["who"] + " " + x["said"] for x in p["voices"]]
+    return " ".join(parts)
+
+
+def pick(cands: list[dict], done: list[str]) -> list[dict] | None:
+    lines = [f"[{i}] ({c['source']}) {c['title']}" + (f" — {c['summary'][:140]}" if c["summary"] and c["summary"] != c["title"] else "")
+             for i, c in enumerate(cands)]
+    user = (f"Choose up to {COUNT} stories.\n\nPackages already published (last 3 days):\n"
+            + ("\n".join(f"- {t}" for t in done) or "- none")
+            + "\n\nToday's headlines:\n" + "\n".join(lines))
+    res = u.ask_claude(PICK_SYSTEM, user, PICK_SCHEMA, max_tokens=6000)
+    if res is None:
+        return None
+    return [p for p in (res.get("picks") or [])[:COUNT] if p["items"] and all(0 <= i < len(cands) for i in p["items"])]
+
+
+def write(group: list[dict], sec: str) -> dict | None:
+    parts, with_text = [], 0
+    for i, c in enumerate(group[:5]):
+        text = u.article_text(c["link"]) if i < 4 else ""
+        if text:
+            with_text += 1
+        parts.append(f"### Source {i + 1}: {c['source']}\nHeadline: {c['title']}\nPublished: {c['time']}\n"
+                     f"Feed summary: {c['summary'] or '-'}\nArticle text:\n{text or '(not available)'}")
+    if with_text == 0:
+        print(f"  - ಲೇಖನದ ಪಠ್ಯ ಸಿಗಲಿಲ್ಲ, ಬಿಡಲಾಗಿದೆ: {group[0]['title']}")
+        return None
+    user = (f"Suggested section: {sec}.\nToday (IST): {datetime.now(u.IST):%d %B %Y}.\n\n" + "\n\n".join(parts))
+    for attempt in range(2):
+        res = u.ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=14000)
+        if not res or res.get("skip"):
+            return None
+        for k in ("what", "keys", "background", "why", "next"):
+            res[k] = [tidy(x) for x in res[k] if x.strip()]
+        res["timeline"] = [{"d": tidy(x["d"]), "e": tidy(x["e"])} for x in res["timeline"] if x["e"].strip()]
+        res["voices"] = [{"who": tidy(x["who"]), "said": tidy(x["said"])} for x in res["voices"] if x["said"].strip()]
+        res["t"], res["sub"] = tidy(res["t"]), tidy(res["sub"])
+        problem = u.script_problem(all_text(res))
+        if not problem and len(res["what"]) == 0:
+            problem = "ಏನಾಗಿದೆ ಭಾಗ ಖಾಲಿ"
+        if not problem:
+            break
+        print(f"  ! ದೋಷ ({problem}); {'ಮತ್ತೆ ಬರೆಸಲಾಗುತ್ತಿದೆ' if attempt == 0 else 'ಬಿಡಲಾಗಿದೆ'}: {res['t'][:60]}")
+    else:
+        return None
+    place = tidy(res["place"]) if u.place_ok(res.get("place_en", ""), user) else ""
+    now = datetime.now(u.IST)
+    date = f"{u.KN_MONTH_SHORT[now.month - 1]}.{now.day}"
+    words = len(all_text(res).split())
+    return {
+        "id": f"s{now:%Y%m%d-%H%M}-{u.link_key(group[0]['link'])[:6]}",
+        "sec": res["sec"], "at": now.isoformat(timespec="seconds"),
+        "dl": f"{place}, {date}" if place else date,
+        "t": res["t"], "sub": res["sub"], "what": res["what"], "keys": res["keys"],
+        "timeline": res["timeline"], "voices": res["voices"], "background": res["background"],
+        "why": res["why"], "next": res["next"],
+        "src": sorted({c["source"] for c in group}), "en": [c["title"] for c in group][:6], "words": words,
+    }
+
+
+def main() -> int:
+    if not os.environ.get("SUDDI_API_KEY") and u.PROVIDER != "anthropic":
+        print("SUDDI_API_KEY ಇಲ್ಲ.", file=sys.stderr)
+        return 1
+    u.MAX_AGE_HOURS = 24
+    u.MAX_CANDIDATES = 160
+    data = u.load_json(PKG_FILE, {"updated": None, "packages": []})
+    cfg = u.load_json(u.FEEDS_FILE, {"feeds": []})
+    cands = u.fetch_candidates(cfg, {})  # ಸಮಗ್ರಕ್ಕೆ ಎಲ್ಲ ತಲೆಬರಹಗಳೂ ಬೇಕು ('ನೋಡಿದ' ಗುರುತು ಬಳಸುವುದಿಲ್ಲ)
+    print(f"ತಲೆಬರಹಗಳು: {len(cands)} | ಮಾದರಿ: {u.MODEL} | ಗರಿಷ್ಠ {COUNT} ಪ್ಯಾಕೇಜ್")
+    since = (datetime.now(u.IST) - timedelta(days=3)).isoformat()
+    done = [f"{p['t']} ({p['en'][0]})" for p in data["packages"] if p["at"] >= since and p.get("en")]
+    new = []
+    picks = pick(cands, done) if cands else []
+    if picks is None:
+        u.note_error("ಸಮಗ್ರ ಆಯ್ಕೆ ಕರೆ ವಿಫಲ.")
+    for p in picks or []:
+        group = [cands[i] for i in p["items"]]
+        if u.already_covered(group, data["packages"]):
+            print(f"  - ಈಗಾಗಲೇ ಪ್ಯಾಕೇಜ್ ಇದೆ: {group[0]['title']}")
+            continue
+        pkg = write(group, p["sec"])
+        if pkg:
+            new.append(pkg)
+            print(f"  ✓ {pkg['t']} ({pkg['words']} ಪದಗಳು, {len(pkg['src'])} ಮೂಲ)")
+        time.sleep(1)
+    if new:
+        pk = sorted(new + data["packages"], key=lambda x: x["at"], reverse=True)[:KEEP]
+        u.save_json(PKG_FILE, {"updated": datetime.now(u.IST).isoformat(timespec="seconds"), "packages": pk})
+    pin, pout = u.PRICES.get(u.MODEL, (0.0, 0.0))
+    cost = (u.usage_total["in"] * pin + u.usage_total["out"] * pout) / 1e6
+    u.save_json(RUN_FILE, {"at": datetime.now(u.IST).isoformat(timespec="seconds"), "model": u.MODEL,
+                           "headlines": len(cands), "packages": len(new),
+                           "tokens_in": u.usage_total["in"], "tokens_out": u.usage_total["out"],
+                           "cost_usd_estimate": round(cost, 4), "errors": u.run_errors})
+    print(f"ಹೊಸ ಪ್ಯಾಕೇಜ್: {len(new)} | ಅಂದಾಜು ಖರ್ಚು: ${cost:.3f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
