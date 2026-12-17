@@ -1,158 +1,63 @@
 {
- "at": "2026-12-17T09:06:21.348993+00:00",
+ "at": "2026-12-17T09:08:05.349543+00:00",
  "results": [
   {
    "url": "https://aninews.in/rss/feed/category/national.xml",
    "status": 200,
    "type": "application/xml; charset=utf-8",
    "items": 20,
+   "raw_head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:image=\"http://purl.org/rss/1.0/modules/image/\"><channel><title>National</title><link>http://www.aninews.in/</link><description/><atom:link href=\"http://www.aninews.in/rss/feed/category/national.xml\" rel=\"self\"/><language>en-us</language><category>National</category><lastBuildDate>Thu, 17 Dec 2026 09:08:04 +0000</lastBuildDate><item><title>SC dismisses CBI challenge to acquittal of retired Major General Anand Kumar Kapur in disproportionate assets case</title><link>http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/</link><description>&lt;p&gt;The CBI had challenged the Delhi High Court&amp;rsquo;s July 1, 2026, judgment allowing two criminal appeals filed by Kapur and setting aside his conviction, sentence and confiscation order passed by the Special Judge, CBI, at Patiala House Courts.&lt;/p&gt;</description><dc:creator xmlns:dc=\"http://purl.org/dc/elements/1.1/\">ANI</dc:creator><guid>http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/</guid><category>National</category><image><url>media/details/__sized__/ANI-20261124060043-thumbnail-320x180-70.jpeg</url><title>SC dismisses CBI challenge to acquittal of retire",
    "first_title": "SC dismisses CBI challenge to acquittal of retired Major General Anand Kumar Kapur in disproportionate assets case",
    "first_link": "http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/",
+   "summary_words": 38,
+   "summary_sample": "<p>The CBI had challenged the Delhi High Court&rsquo;s July 1, 2026, judgment allowing two criminal appeals filed by Kapur and setting aside his conviction, sentence and confiscation order passed by the Special Judge, CBI, at Patiala House Courts.</p>",
+   "entry_keys": [
+    "author",
+    "author_detail",
+    "authors",
+    "guidislink",
+    "href",
+    "id",
+    "link",
+    "links",
+    "summary",
+    "summary_detail",
+    "tags",
+    "title",
+    "title_detail"
+   ],
    "newest": null,
    "article_status": 403,
    "article_words": 6
-  },
-  {
-   "url": "https://aninews.in/rss/feed/category/national/politics.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "Priyank Kharge takes dig at BJP ahead of Rajnath Singh’s Kalaburagi visit",
-   "first_link": "http://www.aninews.in/news/priyank-kharge-takes-dig-at-bjp-ahead-of-rajnath-singh8217s-kalaburagi-visit20261124113555/",
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
-  },
-  {
-   "url": "https://aninews.in/rss/feed/category/national/general-news.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 0
   },
   {
    "url": "https://aninews.in/rss/feed/category/world.xml",
    "status": 200,
    "type": "application/xml; charset=utf-8",
    "items": 20,
+   "raw_head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:image=\"http://purl.org/rss/1.0/modules/image/\"><channel><title>World</title><link>http://www.aninews.in/</link><description/><atom:link href=\"http://www.aninews.in/rss/feed/category/world.xml\" rel=\"self\"/><language>en-us</language><category>World</category><lastBuildDate>Thu, 17 Dec 2026 09:08:05 +0000</lastBuildDate><item><title>India \"stepped up to the plate\" with Rs 15,000 crore relief package for Nepal: Former envoy Manjeev Singh Puri on Balen Shah's visit</title><link>http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/</link><description>Puri also highlighted India’s swift humanitarian response following recent climate-driven floods in Nepal, noting that New Delhi's reconstruction assistance mirrors its role after the 2015 earthquake and reinforces deep civilizational bonds.</description><dc:creator xmlns:dc=\"http://purl.org/dc/elements/1.1/\">ANI</dc:creator><guid>http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/</guid><category>World</category><image><url>media/details/__sized__/ANI-20261124060429-thumbnail-320x180-70.jpg</url><title>India \"stepped up to the plate\" with Rs 15,0",
    "first_title": "India \"stepped up to the plate\" with Rs 15,000 crore relief package for Nepal: Former envoy Manjeev Singh Puri on Balen ",
    "first_link": "http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/",
+   "summary_words": 31,
+   "summary_sample": "Puri also highlighted India’s swift humanitarian response following recent climate-driven floods in Nepal, noting that New Delhi's reconstruction assistance mirrors its role after the 2015 earthquake and reinforces deep civilizational bonds.",
+   "entry_keys": [
+    "author",
+    "author_detail",
+    "authors",
+    "guidislink",
+    "href",
+    "id",
+    "link",
+    "links",
+    "summary",
+    "summary_detail",
+    "tags",
+    "title",
+    "title_detail"
+   ],
    "newest": null,
    "article_status": 403,
    "article_words": 6
-  },
-  {
-   "url": "https://aninews.in/rss/feed/category/business.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "US recession fears rise as falling household wealth and market turmoil point to 25% risk: Report",
-   "first_link": "http://www.aninews.in/news/us-recession-fears-rise-as-falling-household-wealth-and-market-turmoil-point-to-25-risk-report20261124114047/",
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
-  },
-  {
-   "url": "https://aninews.in/rss/feed/category/sports.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "SMAT 2026: Priyansh Arya breaks KL Rahul's record for highest score in T20s by an Indian; posts second-highest individua",
-   "first_link": "http://www.aninews.in/news/smat-2026-priyansh-arya-breaks-kl-rahuls-record-for-highest-score-in-t20s-by-an-indian-posts-second-highest-individual-score-in-format20261124110631/",
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
-  },
-  {
-   "url": "https://aninews.in/rss/feed/category/health.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "Vitamin B12 may be more important for healthy ageing than we thought: Study",
-   "first_link": "http://www.aninews.in/news/vitamin-b12-may-be-more-important-for-healthy-ageing-than-we-thought-study20261130225921/",
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
-  },
-  {
-   "url": "https://aninews.in/rss/feed/category/entertainment.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "Mayor-elect Nithya Raman joins Arnold Schwarzenegger for his 35-year Thanksgiving turkey giveaway tradition in LA",
-   "first_link": "http://www.aninews.in/news/mayor-elect-nithya-raman-joins-arnold-schwarzenegger-for-his-35-year-thanksgiving-turkey-giveaway-tradition-in-la20261124111403/",
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
-  },
-  {
-   "url": "https://www.aninews.in/rss/ani-all-news.xml",
-   "status": 403,
-   "type": "text/html; charset=UTF-8",
-   "items": 0
-  },
-  {
-   "url": "https://www.ptinews.com/rss/allnews.xml",
-   "status": 200,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://www.ptinews.com/rss/business.xml",
-   "status": 200,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://www.ptinews.com/rss/pti.xml",
-   "status": 200,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://www.ptinews.com/feed/",
-   "status": 200,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://ianslive.in/rss",
-   "status": 404,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://ianslive.in/feed",
-   "status": 404,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://ianslive.in/rss.xml",
-   "status": 404,
-   "type": "text/html",
-   "items": 0
-  },
-  {
-   "url": "https://ianslive.in/jiofeed-shorts.rss",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "Kanika Mann Reacts To Love Gill's Viral Mirror Incident: “I Haven't Watched That Clip”",
-   "first_link": "https://ianslive.in/shortvideos/kanikamann-lovegill-viralcontroversy-exclusiveinterview-entertainmentnews-17122026133935",
-   "newest": "2026-12-17T08:09:13Z",
-   "article_status": 200,
-   "article_words": 0
-  },
-  {
-   "url": "https://ianslive.in/jiofeed-videos.rss",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "first_title": "Akhilesh Yadav के Ayodhya दौरे पर सवाल, लालू की सुरक्षा पर चर्चा... Pappu Yadav के बयानों से गरमाई सियासत!",
-   "first_link": "https://ianslive.in/video/pappuyadav-akhileshyadav-ayodhyavisit-rammandir-laluprasadyadav-zplussecurity-08122026112752",
-   "newest": "2026-12-08T05:58:00Z",
-   "article_status": 200,
-   "article_words": 96
   }
  ]
 }
