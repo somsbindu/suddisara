@@ -1,14 +1,18 @@
 name: ಸುದ್ದಿ ಸಮಗ್ರ
 
-# ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿಗಳ ಸಮಗ್ರ ಪ್ಯಾಕೇಜ್. ಸದ್ಯ ಕೈಯಾರೆ ಮಾತ್ರ (Actions → ಸುದ್ದಿ ಸಮಗ್ರ → Run workflow).
-# ವೇಳಾಪಟ್ಟಿ ಆನ್ ಮಾಡಿದಾಗ ಇಲ್ಲಿ schedule ಸೇರುತ್ತದೆ.
+# ಸಮಗ್ರ ಪ್ಯಾಕೇಜ್, ಬೇಕಾದಾಗ ಮಾತ್ರ (ಸಂಪಾದಕರ ಆಯ್ಕೆ). ವೇಳಾಪಟ್ಟಿ ಇಲ್ಲ.
+# Actions → ಸುದ್ದಿ ಸಮಗ್ರ → Run workflow; topic ಖಾಲಿ ಬಿಟ್ಟರೆ ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿ.
 on:
   workflow_dispatch:
     inputs:
       count:
-        description: "ಎಷ್ಟು ಪ್ಯಾಕೇಜ್ (ಒಂದಕ್ಕೆ ಸುಮಾರು 4-5 ಸೆಂಟ್)"
+        description: "ಎಷ್ಟು ಪ್ಯಾಕೇಜ್ (ಒಂದಕ್ಕೆ ಸುಮಾರು 2-3 ಸೆಂಟ್)"
         required: false
         default: "1"
+      topic:
+        description: "ಯಾವ ಸುದ್ದಿ? (ಖಾಲಿ ಬಿಟ್ಟರೆ ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿ)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -36,6 +40,7 @@ jobs:
           SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
           SUDDI_MODEL: deepseek/deepseek-v4-pro
           SAMAGRA_COUNT: ${{ inputs.count || '1' }}
+          SAMAGRA_TOPIC: ${{ inputs.topic }}
         run: python samagra.py
       - name: ಉಳಿಸಿ
         run: |

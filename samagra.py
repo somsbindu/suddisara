@@ -19,6 +19,7 @@ import update_news as u
 PKG_FILE = u.ROOT / "docs" / "samagra.json"
 RUN_FILE = u.ROOT / "state" / "samagra_run.json"
 COUNT = int(os.environ.get("SAMAGRA_COUNT", "1"))
+TOPIC = os.environ.get("SAMAGRA_TOPIC", "").strip()[:200]  # ಸಂಪಾದಕರು ಹೆಸರಿಸಿದ ಸುದ್ದಿ (ಐಚ್ಛಿಕ)
 KEEP = 60
 
 PICK_SYSTEM = """You are the editor of ಸುದ್ದಿ ಸಮಗ್ರ (news explained), the in-depth section of ಸುದ್ದಿಸಾರ, a Kannada news site run for one journalist's personal, non-commercial use.
@@ -125,7 +126,11 @@ def all_text(p: dict) -> str:
 def pick(cands: list[dict], done: list[str]) -> list[dict] | None:
     lines = [f"[{i}] ({c['source']}) {c['title']}" + (f" — {c['summary'][:140]}" if c["summary"] and c["summary"] != c["title"] else "")
              for i, c in enumerate(cands)]
-    user = (f"Choose up to {COUNT} stories.\n\nPackages already published (last 3 days):\n"
+    ask = (f"The editor asked for a package on this story only: {TOPIC}\n"
+           "Pick only headlines about that story (it may be written in Kannada or English). "
+           "It may already have a package; a fresh one with the latest news is wanted. "
+           "If no headline is about it, return an empty picks list.\n\n") if TOPIC else ""
+    user = (ask + f"Choose up to {COUNT} stories.\n\nPackages already published (last 3 days):\n"
             + ("\n".join(f"- {t}" for t in done) or "- none")
             + "\n\nToday's headlines:\n" + "\n".join(lines))
     res = u.ask_claude(PICK_SYSTEM, user, PICK_SCHEMA, max_tokens=6000)
@@ -196,7 +201,7 @@ def main() -> int:
         u.note_error("ಸಮಗ್ರ ಆಯ್ಕೆ ಕರೆ ವಿಫಲ.")
     for p in picks or []:
         group = [cands[i] for i in p["items"]]
-        if u.already_covered(group, data["packages"]):
+        if not TOPIC and u.already_covered(group, data["packages"]):
             print(f"  - ಈಗಾಗಲೇ ಪ್ಯಾಕೇಜ್ ಇದೆ: {group[0]['title']}")
             continue
         pkg = write(group, p["sec"])
