@@ -1,12 +1,15 @@
 {
- "at": "2026-12-17T09:08:05.349543+00:00",
+ "at": "2026-12-17T09:09:52.750280+00:00",
  "results": [
   {
    "url": "https://aninews.in/rss/feed/category/national.xml",
    "status": 200,
    "type": "application/xml; charset=utf-8",
    "items": 20,
-   "raw_head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:image=\"http://purl.org/rss/1.0/modules/image/\"><channel><title>National</title><link>http://www.aninews.in/</link><description/><atom:link href=\"http://www.aninews.in/rss/feed/category/national.xml\" rel=\"self\"/><language>en-us</language><category>National</category><lastBuildDate>Thu, 17 Dec 2026 09:08:04 +0000</lastBuildDate><item><title>SC dismisses CBI challenge to acquittal of retired Major General Anand Kumar Kapur in disproportionate assets case</title><link>http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/</link><description>&lt;p&gt;The CBI had challenged the Delhi High Court&amp;rsquo;s July 1, 2026, judgment allowing two criminal appeals filed by Kapur and setting aside his conviction, sentence and confiscation order passed by the Special Judge, CBI, at Patiala House Courts.&lt;/p&gt;</description><dc:creator xmlns:dc=\"http://purl.org/dc/elements/1.1/\">ANI</dc:creator><guid>http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/</guid><category>National</category><image><url>media/details/__sized__/ANI-20261124060043-thumbnail-320x180-70.jpeg</url><title>SC dismisses CBI challenge to acquittal of retire",
+   "link_stamps": [
+    "20261124095242",
+    "20261124114423"
+   ],
    "first_title": "SC dismisses CBI challenge to acquittal of retired Major General Anand Kumar Kapur in disproportionate assets case",
    "first_link": "http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/",
    "summary_words": 38,
@@ -31,15 +34,114 @@
    "article_words": 6
   },
   {
+   "url": "https://aninews.in/rss/feed/category/national/politics.xml",
+   "status": 200,
+   "type": "application/xml; charset=utf-8",
+   "items": 20,
+   "link_stamps": [
+    "20261123223839",
+    "20261124113555"
+   ],
+   "first_title": "Priyank Kharge takes dig at BJP ahead of Rajnath Singh’s Kalaburagi visit",
+   "first_link": "http://www.aninews.in/news/priyank-kharge-takes-dig-at-bjp-ahead-of-rajnath-singh8217s-kalaburagi-visit20261124113555/",
+   "summary_words": 33,
+   "summary_sample": "<p>In a post on X, Kharge said Rajnath Singh was visiting Kalaburagi to speak about democracy, but urged him to address allegations against BJP leaders in connection with the Aland vote deletion case.</p>",
+   "entry_keys": [
+    "author",
+    "author_detail",
+    "authors",
+    "guidislink",
+    "href",
+    "id",
+    "link",
+    "links",
+    "summary",
+    "summary_detail",
+    "tags",
+    "title",
+    "title_detail"
+   ],
+   "newest": null,
+   "article_status": 403,
+   "article_words": 6
+  },
+  {
    "url": "https://aninews.in/rss/feed/category/world.xml",
    "status": 200,
    "type": "application/xml; charset=utf-8",
    "items": 20,
-   "raw_head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:image=\"http://purl.org/rss/1.0/modules/image/\"><channel><title>World</title><link>http://www.aninews.in/</link><description/><atom:link href=\"http://www.aninews.in/rss/feed/category/world.xml\" rel=\"self\"/><language>en-us</language><category>World</category><lastBuildDate>Thu, 17 Dec 2026 09:08:05 +0000</lastBuildDate><item><title>India \"stepped up to the plate\" with Rs 15,000 crore relief package for Nepal: Former envoy Manjeev Singh Puri on Balen Shah's visit</title><link>http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/</link><description>Puri also highlighted India’s swift humanitarian response following recent climate-driven floods in Nepal, noting that New Delhi's reconstruction assistance mirrors its role after the 2015 earthquake and reinforces deep civilizational bonds.</description><dc:creator xmlns:dc=\"http://purl.org/dc/elements/1.1/\">ANI</dc:creator><guid>http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/</guid><category>World</category><image><url>media/details/__sized__/ANI-20261124060429-thumbnail-320x180-70.jpg</url><title>India \"stepped up to the plate\" with Rs 15,0",
+   "link_stamps": [
+    "20261124063704",
+    "20261124114003"
+   ],
    "first_title": "India \"stepped up to the plate\" with Rs 15,000 crore relief package for Nepal: Former envoy Manjeev Singh Puri on Balen ",
    "first_link": "http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/",
    "summary_words": 31,
    "summary_sample": "Puri also highlighted India’s swift humanitarian response following recent climate-driven floods in Nepal, noting that New Delhi's reconstruction assistance mirrors its role after the 2015 earthquake and reinforces deep civilizational bonds.",
+   "entry_keys": [
+    "author",
+    "author_detail",
+    "authors",
+    "guidislink",
+    "href",
+    "id",
+    "link",
+    "links",
+    "summary",
+    "summary_detail",
+    "tags",
+    "title",
+    "title_detail"
+   ],
+   "newest": null,
+   "article_status": 403,
+   "article_words": 6
+  },
+  {
+   "url": "https://aninews.in/rss/feed/category/business.xml",
+   "status": 200,
+   "type": "application/xml; charset=utf-8",
+   "items": 20,
+   "link_stamps": [
+    "20261123194445",
+    "20261124114047"
+   ],
+   "first_title": "US recession fears rise as falling household wealth and market turmoil point to 25% risk: Report",
+   "first_link": "http://www.aninews.in/news/us-recession-fears-rise-as-falling-household-wealth-and-market-turmoil-point-to-25-risk-report20261124114047/",
+   "summary_words": 29,
+   "summary_sample": "Growing concerns over a possible recession in the US are emerging as falling household wealth, weakening housing activity and a sharp stock market correction put pressure on the economy.",
+   "entry_keys": [
+    "author",
+    "author_detail",
+    "authors",
+    "guidislink",
+    "href",
+    "id",
+    "link",
+    "links",
+    "summary",
+    "summary_detail",
+    "tags",
+    "title",
+    "title_detail"
+   ],
+   "newest": null,
+   "article_status": 403,
+   "article_words": 6
+  },
+  {
+   "url": "https://aninews.in/rss/feed/category/sports.xml",
+   "status": 200,
+   "type": "application/xml; charset=utf-8",
+   "items": 20,
+   "link_stamps": [
+    "20261123180302",
+    "20261124110631"
+   ],
+   "first_title": "SMAT 2026: Priyansh Arya breaks KL Rahul's record for highest score in T20s by an Indian; posts second-highest individua",
+   "first_link": "http://www.aninews.in/news/smat-2026-priyansh-arya-breaks-kl-rahuls-record-for-highest-score-in-t20s-by-an-indian-posts-second-highest-individual-score-in-format20261124110631/",
+   "summary_words": 35,
+   "summary_sample": "During the clash between Delhi and Tamil Nadu, Priyansh went on a rampage, slamming 181 in just 68 balls, with seven fours and 19 sixes. His runs came at a staggering strike rate of 266.",
    "entry_keys": [
     "author",
     "author_detail",
