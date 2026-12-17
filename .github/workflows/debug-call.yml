@@ -1,0 +1,20 @@
+name: ಪರೀಕ್ಷಾ ಕರೆ (ದೋಷ ಹುಡುಕಲು)
+on:
+  workflow_dispatch:
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          SUDDI_PROVIDER: openai
+          SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
+          SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
+          SUDDI_MODEL: deepseek/deepseek-v4-pro
+        run: python tools/debug_call.py
