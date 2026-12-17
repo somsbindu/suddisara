@@ -27,7 +27,8 @@ OK_LIC = re.compile(r"^(cc[ -]by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-)"
 BAD_LIC = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
 BAD_FILE = re.compile(r"logo|signature|icon|seal|emblem|coat_of_arms|wordmark|locator|location|blank|flag|map|orthographic|projection|globe|\.svg$|\.gif$|\.tif|diagram|outline", re.I)
 # ದೇಶ, ಖಂಡ, ಸಮುದ್ರ, ಜಿಲ್ಲೆ, ಸಾಮಾನ್ಯ ವಿಷಯಗಳ ಪುಟ ಬೇಡ (ಧ್ವಜ, ನಕ್ಷೆ, ಸಂಬಂಧವಿಲ್ಲದ ಚಿತ್ರ ಬರುತ್ತವೆ)
-BAD_DESC = re.compile(r"country|sovereign|continent|\bsea\b|ocean|river|region|district|province|territory|union territory|state (of|in)|states? of|subcontinent|cryptocurrency|meme|concept|type of|form of|system of|list of|geographic|boundary|peninsula|island", re.I)
+BAD_DESC = re.compile(r"^(country|sovereign|continent|(marginal |inland )?sea\b|ocean|river|region|district|province|territory|union territory|state\b|subcontinent|peninsula|island|list of|concept|type of|form of|geographic)|cryptocurrency|meme coin", re.I)
+CITY_DESC = re.compile(r"^(capital|city|town|village|metropolis|megacity|municipality|neighbourhood|suburb|national capital)", re.I)
 SMALL = {"of", "the", "and", "de", "for", "in", "on", "la", "le", "von", "van", "da", "di", "bin", "al"}
 STOP = {"the", "a", "an", "in", "on", "at", "of", "for", "to", "and", "with", "after", "as", "by", "from", "over",
         "amid", "how", "why", "what", "who", "when", "watch", "live", "updates", "news", "latest", "breaking",
@@ -109,7 +110,8 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
     for p in pages:
         if "disambiguation" in (p.get("pageprops") or {}) or not p.get("pageimage"):
             continue
-        if not good_title(p["title"], hint) or BAD_DESC.search(p.get("description", "")):
+        desc = p.get("description", "")
+        if not good_title(p["title"], hint) or BAD_DESC.search(desc) or (not hint and CITY_DESC.search(desc)):
             continue
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
