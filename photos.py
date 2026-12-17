@@ -118,7 +118,8 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
             continue
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
-        if tw and tw <= (qw | ctx) and (tw & qw):
+        # ಮಾದರಿ ಸೂಚಿಸಿದ ಹೆಸರಾದರೆ ಅರ್ಧಕ್ಕಿಂತ ಹೆಚ್ಚು ಪದ ಹೊಂದಿದರೆ ಸಾಕು
+        if tw and ((tw <= (qw | ctx) and (tw & qw)) or (hint and len(tw & qw) * 2 >= len(qw) >= 2)):
             return p["title"], p["pageimage"]
     return None
 
