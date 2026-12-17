@@ -17,11 +17,15 @@ for u in urls:
         row["type"] = r.headers.get("content-type", "")[:60]
         p = feedparser.parse(r.content)
         row["items"] = len(p.entries)
+        row["raw_head"] = r.text[:1500]
         if p.entries:
             e = p.entries[0]
             row["first_title"] = (e.get("title") or "")[:120]
             row["first_link"] = (e.get("link") or "")[:200]
             ts = e.get("published_parsed") or e.get("updated_parsed")
+            row["summary_words"] = len((e.get("summary") or "").split())
+            row["summary_sample"] = (e.get("summary") or "")[:300]
+            row["entry_keys"] = sorted(e.keys())
             row["newest"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", ts) if ts else None
             if row["first_link"]:
                 try:

@@ -1,21 +1,3 @@
 # ANI
 https://aninews.in/rss/feed/category/national.xml
-https://aninews.in/rss/feed/category/national/politics.xml
-https://aninews.in/rss/feed/category/national/general-news.xml
 https://aninews.in/rss/feed/category/world.xml
-https://aninews.in/rss/feed/category/business.xml
-https://aninews.in/rss/feed/category/sports.xml
-https://aninews.in/rss/feed/category/health.xml
-https://aninews.in/rss/feed/category/entertainment.xml
-https://www.aninews.in/rss/ani-all-news.xml
-# PTI
-https://www.ptinews.com/rss/allnews.xml
-https://www.ptinews.com/rss/business.xml
-https://www.ptinews.com/rss/pti.xml
-https://www.ptinews.com/feed/
-# IANS
-https://ianslive.in/rss
-https://ianslive.in/feed
-https://ianslive.in/rss.xml
-https://ianslive.in/jiofeed-shorts.rss
-https://ianslive.in/jiofeed-videos.rss
