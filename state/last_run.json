@@ -1,11 +1,16 @@
 {
-"at": "2026-12-17T20:21:48+05:30",
+"at": "2026-12-17T21:16:42+05:30",
 "provider": "openai",
 "model": "deepseek/deepseek-v4-pro",
 "headlines": 90,
-"new_stories": 6,
-"tokens_in": 24574,
-"tokens_out": 11251,
-"cost_usd_estimate": 0.0554,
-"errors": []
+"new_stories": 0,
+"tokens_in": 23659,
+"tokens_out": 7538,
+"cost_usd_estimate": 0.0431,
+"errors": [
+"! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.",
+"! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.",
+"! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.",
+"! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ."
+]
 }
