@@ -518,27 +518,34 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
 
 
 # ---------------------------------------------------------------- ಮುಖ್ಯ
-MIN_GAP_MIN = 100  # ವೇಳಾಪಟ್ಟಿಯ ಓಟಗಳ ನಡುವೆ ಕನಿಷ್ಠ ಅಂತರ (ನಿಮಿಷ)
+MIN_GAP_MIN = 50   # ಸ್ವಯಂ ಓಟಗಳ ನಡುವೆ ಕನಿಷ್ಠ ಅಂತರ (ನಿಮಿಷ)
+DAY_START, DAY_END = 8, 22  # ಸ್ವಯಂ ಓಟಗಳು ಬೆಳಗ್ಗೆ 8 ರಿಂದ ರಾತ್ರಿ 10 ರವರೆಗೆ ಮಾತ್ರ (IST)
 
 
-def too_soon() -> bool:
-    """GitHub ವೇಳಾಪಟ್ಟಿ ಕೆಲವು ಓಟಗಳನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ. ಅದಕ್ಕೆ ಪ್ರತಿ 30 ನಿಮಿಷಕ್ಕೆ ಪರೀಕ್ಷಿಸಿ,
-    ಕೊನೆಯ ಓಟ 100 ನಿಮಿಷದೊಳಗೆ ಆಗಿದ್ದರೆ ಎಪಿಐ ಕರೆಯದೆ ನಿಲ್ಲಿಸುತ್ತೇವೆ (ಖರ್ಚು ಇಲ್ಲ)."""
-    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
-        return False
+def skip_reason() -> str | None:
+    """ಸ್ವಯಂ ಓಟ (GitHub ವೇಳಾಪಟ್ಟಿ ಅಥವಾ 'ಲಯ' ಓಟ) ಮಾತ್ರ ಪರೀಕ್ಷೆಗೆ ಒಳಪಡುತ್ತದೆ. ನೀವು ಕೈಯಾರೆ ಓಡಿಸಿದರೆ ಯಾವಾಗಲೂ ಓಡುತ್ತದೆ.
+    ರಾತ್ರಿ ಸಮಯ ಅಥವಾ ಕೊನೆಯ ಓಟ 50 ನಿಮಿಷದೊಳಗೆ ಆಗಿದ್ದರೆ ಎಪಿಐ ಕರೆಯದೆ ನಿಲ್ಲಿಸುತ್ತೇವೆ (ಖರ್ಚು ಇಲ್ಲ)."""
+    auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("SUDDI_AUTO") == "yes"
+    if not auto:
+        return None
+    if not (DAY_START <= datetime.now(IST).hour < DAY_END):
+        return "ರಾತ್ರಿ ಸಮಯ (10 PM - 8 AM); ಅಪ್‌ಡೇಟ್ ಇಲ್ಲ."
     try:
         last = datetime.fromisoformat(load_json(RUN_FILE, {}).get("at", ""))
     except (TypeError, ValueError):
-        return False
-    return datetime.now(IST) - last < timedelta(minutes=MIN_GAP_MIN)
+        return None
+    if datetime.now(IST) - last < timedelta(minutes=MIN_GAP_MIN):
+        return "ಕೊನೆಯ ಓಟ ಇತ್ತೀಚೆಗೆ ಆಗಿದೆ; ಈ ಬಾರಿ ಬಿಡಲಾಗಿದೆ."
+    return None
 
 
 def main() -> int:
-    if too_soon():
+    why = skip_reason()
+    if why:
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
                 fh.write("skipped=true\n")
-        print("ಕೊನೆಯ ಓಟ ಇತ್ತೀಚೆಗೆ ಆಗಿದೆ; ಈ ಬಾರಿ ಬಿಡಲಾಗಿದೆ.")
+        print(why)
         return 0
     key_name = "ANTHROPIC_API_KEY" if PROVIDER == "anthropic" else "SUDDI_API_KEY"
     if not os.environ.get(key_name):

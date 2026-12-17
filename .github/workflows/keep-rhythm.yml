@@ -1,10 +1,17 @@
-name: 2 ಗಂಟೆಯ ಲಯ
+name: ಗಂಟೆಯ ಲಯ
 
-# ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ ಓಟ ಮುಗಿದಾಗ ಇದು ಶುರುವಾಗಿ, ಸುಮಾರು 115 ನಿಮಿಷ ಕಾದು, ಮುಂದಿನ ಅಪ್‌ಡೇಟ್ ಓಟವನ್ನು ಶುರು ಮಾಡುತ್ತದೆ.
+# ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ ಓಟ ಮುಗಿದಾಗ ಇದು ಶುರುವಾಗಿ, ಸುಮಾರು 55 ನಿಮಿಷ ಕಾದು ಮುಂದಿನ ಅಪ್‌ಡೇಟ್ ಓಟವನ್ನು ಶುರು ಮಾಡುತ್ತದೆ.
+# ಆ ಸಮಯ ರಾತ್ರಿ 10 ರಿಂದ ಬೆಳಗ್ಗೆ 8 ರ ನಡುವೆ ಬಿದ್ದರೆ, ಬೆಳಗ್ಗೆ 8 ರವರೆಗೆ ಕಾಯುತ್ತದೆ (ಒಂದು ಓಟ 5.5 ಗಂಟೆಗಿಂತ ಹೆಚ್ಚು
+# ಕಾಯಲಾಗದ ಕಾರಣ, ತನ್ನನ್ನೇ ಮತ್ತೆ ಶುರು ಮಾಡಿ ಕಾಯುವಿಕೆ ಮುಂದುವರಿಸುತ್ತದೆ).
 # ಸಾರ್ವಜನಿಕ ರೆಪೋದಲ್ಲಿ ಈ ಕಾಯುವಿಕೆಗೆ ಹಣ ಇಲ್ಲ. ಒಂದೇ ಸಮಯಕ್ಕೆ ಒಂದೇ ಕಾಯುವ ಓಟ ಇರುತ್ತದೆ (ಹೊಸದು ಬಂದರೆ ಹಳೆಯದು ರದ್ದು).
-# ನಿಲ್ಲಿಸಬೇಕಾದರೆ: Actions ಪುಟದಲ್ಲಿ ಈ workflow ತೆರೆದು "Disable workflow" ಒತ್ತಿ.
+# ನಿಲ್ಲಿಸಬೇಕಾದರೆ: Actions ಪುಟದಲ್ಲಿ ಈ workflow ಮತ್ತು ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ ಎರಡನ್ನೂ "Disable workflow" ಮಾಡಿ.
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "ಮುಂದಿನ ಓಟದ ಸಮಯ (ಸ್ವಯಂ ತುಂಬುತ್ತದೆ; ಖಾಲಿ ಬಿಡಿ)"
+        required: false
+        default: ""
 
 permissions:
   actions: write
@@ -16,11 +23,44 @@ concurrency:
 jobs:
   wait:
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 345
     steps:
-      - name: ಸುಮಾರು 2 ಗಂಟೆ ಕಾಯಿರಿ
-        run: sleep 6900
-      - name: ಮುಂದಿನ ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ ಶುರು ಮಾಡಿ
+      - name: ಮುಂದಿನ ಓಟದ ಸಮಯ ಲೆಕ್ಕ
+        id: plan
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          python3 - <<'PY'
+          import os, time
+          from datetime import datetime, timedelta, timezone
+          IST = timezone(timedelta(hours=5, minutes=30))
+          now = time.time()
+          t = os.environ.get("TARGET", "").strip()
+          if t:
+              target = float(t)
+          else:
+              target = now + 55 * 60
+              d = datetime.fromtimestamp(target, IST)
+              if not (8 <= d.hour < 22):
+                  n = d.replace(hour=8, minute=0, second=0, microsecond=0)
+                  if d.hour >= 22:
+                      n += timedelta(days=1)
+                  target = n.timestamp()
+          wait = max(0, int(target - now))
+          cap = 330 * 60
+          action = "update" if wait <= cap else "keeper"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"sleep={min(wait, cap)}\naction={action}\ntarget={int(target)}\n")
+          print("ಮುಂದಿನ ಓಟ:", datetime.fromtimestamp(target, IST).strftime("%d-%m %H:%M IST"), "|", action)
+          PY
+      - name: ಕಾಯಿರಿ
+        run: sleep ${{ steps.plan.outputs.sleep }}
+      - name: ಮುಂದಿನ ಹಂತ
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/update-news.yml/dispatches" -f ref=main
+        run: |
+          if [ "${{ steps.plan.outputs.action }}" = "update" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/update-news.yml/dispatches" -f ref=main -f "inputs[auto]=yes"
+          else
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/keep-rhythm.yml/dispatches" -f ref=main -f "inputs[target]=${{ steps.plan.outputs.target }}"
+          fi
