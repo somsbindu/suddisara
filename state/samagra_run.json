@@ -1,0 +1,10 @@
+{
+"at": "2026-12-17T17:06:10+05:30",
+"model": "deepseek/deepseek-v4-pro",
+"headlines": 160,
+"packages": 1,
+"tokens_in": 13484,
+"tokens_out": 3919,
+"cost_usd_estimate": 0.0234,
+"errors": []
+}
