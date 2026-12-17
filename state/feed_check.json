@@ -1,165 +1,53 @@
 {
- "at": "2026-12-17T09:09:52.750280+00:00",
+ "at": "2026-12-17T09:30:21.467011+00:00",
  "results": [
   {
-   "url": "https://aninews.in/rss/feed/category/national.xml",
+   "url": "https://www.aninews.in/robots.txt",
    "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "link_stamps": [
-    "20261124095242",
-    "20261124114423"
-   ],
-   "first_title": "SC dismisses CBI challenge to acquittal of retired Major General Anand Kumar Kapur in disproportionate assets case",
-   "first_link": "http://www.aninews.in/news/sc-dismisses-cbi-challenge-to-acquittal-of-retired-major-general-anand-kumar-kapur-in-disproportionate-assets-case20261124114423/",
-   "summary_words": 38,
-   "summary_sample": "<p>The CBI had challenged the Delhi High Court&rsquo;s July 1, 2026, judgment allowing two criminal appeals filed by Kapur and setting aside his conviction, sentence and confiscation order passed by the Special Judge, CBI, at Patiala House Courts.</p>",
-   "entry_keys": [
-    "author",
-    "author_detail",
-    "authors",
-    "guidislink",
-    "href",
-    "id",
-    "link",
-    "links",
-    "summary",
-    "summary_detail",
-    "tags",
-    "title",
-    "title_detail"
-   ],
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
+   "type": "text/plain",
+   "items": 0,
+   "raw_head": "User-Agent: *\nDisallow: /admin\nSitemap: https://www.aninews.in/google-news-sitemap.xml\nSitemap: https://www.aninews.in/sitemap.xml\nUser-Agent: *\nDisallow: /search\nDisallow: /category/alexa/\nDisallow: /news/alexa/",
+   "link_stamps": null
   },
   {
-   "url": "https://aninews.in/rss/feed/category/national/politics.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "link_stamps": [
-    "20261123223839",
-    "20261124113555"
-   ],
-   "first_title": "Priyank Kharge takes dig at BJP ahead of Rajnath Singh’s Kalaburagi visit",
-   "first_link": "http://www.aninews.in/news/priyank-kharge-takes-dig-at-bjp-ahead-of-rajnath-singh8217s-kalaburagi-visit20261124113555/",
-   "summary_words": 33,
-   "summary_sample": "<p>In a post on X, Kharge said Rajnath Singh was visiting Kalaburagi to speak about democracy, but urged him to address allegations against BJP leaders in connection with the Aland vote deletion case.</p>",
-   "entry_keys": [
-    "author",
-    "author_detail",
-    "authors",
-    "guidislink",
-    "href",
-    "id",
-    "link",
-    "links",
-    "summary",
-    "summary_detail",
-    "tags",
-    "title",
-    "title_detail"
-   ],
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
+   "url": "https://www.aninews.in/sitemap.xml",
+   "status": 403,
+   "type": "text/html; charset=UTF-8",
+   "items": 0,
+   "raw_head": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-POmWfVM2jajpvnOcw5Ei2v&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"POmWfVM2jajpvnOcw5Ei2v\">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'Cpcywt_0zZY382I_iA4vdgDrxI-so3VPNNREiKg1OlT8XHwg-DahbgAF8aJCNBzoLwlFYyd45CKP8fTLQTIG5ILAdEjU2b0L91KsZt50yTiWWKAgtjVSc-SBzSZYs7nnpw',cITimeS: '1797499821',cN: 'POmWfVM2jajpvnOcw5Ei2v',cRay: 'a6b4e89b1ba58969',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/sitemap.xml?__cf_chl_tk=CnkrKJB9tbdlkUqo42OByCbhnQr_D8hmgyl5IXPYRguyTrea38UzRVEuIx2vjTkRxBpQnvqzRbXqeWhCXq_H8QfST19IxZz31Or7D4O-IPd0Mf0KtPibkmugodYtVzX0OCigFhMK06if-wCCpp0rpvSXRWVrjcRITnYhge4WzJHl18L-lmHmcJryty_bHq5TjHX8ZbrwQL2LUazpvM8\",cvId: '3',cZone: 'www.aninews.in',fa:\"/sitemap.xml?__cf_chl_f_tk=CnkrKJB9tbdlkUqo42OByCbhnQr_D8hmgyl5IXPYRguyTrea38UzRVEuIx2vjTkRxBpQnvqzRbXqeWhCXq_H8QfST19IxZz31Or7D4O-IPd0Mf0KtPibkmugodYtVzX0OCigFhMK06if-wCCpp0rpvSXRWVrjcRITnYhge4WzJHl18L-lmHmcJryty_bHq5TjHX8ZbrwQL2LUazpvM8\",md: 'CjqOklPupc-GiaY55M3euNGnT-JTBJiM4HNhTfPuvKMIJnWHRCOk4MFXTbjZQYi1nl-cU_HZu1_mfb2Jy-UYe7TwGgOCK4uvBBsyBk5M0wFv82MWYfBeQ17zNUsOdt-FI9kO9HnfYaMkW4xD9KLPlQtIuAicHNc9OW61hAJvdeDshmReE6t8YRw-5mYmpY_I--xqjacigwVn8RHB4FteTOqNX0O84aYe0gSp5w1ANvDHjrTOP2bASTxbSxFiR6ejIPNzfD2Klvj8bVbDc86PBFfD2s7_mdIraraGwg-MRE1vH8Ud2r2-wdQGLb2PsX615mNjxZT61W6fuBOURcBCG0VEPmsUPBWspWY2qhCLT2tTNmCpOTb5KpFlRxkbp1Ah64nsGE1tQEyFqqSyAvNz-1pDjh4__TLHQzXAzhSCIlBBX1P75kTAUeahQ8NPrmOzpFzYR_pxBw9tyxMxP6xIIhbyAacEtUShY2WDzfzc-AePpV5CHM_2cLKrkArTBMF6cM17U2YcVl4o4CCMVEwklFdDpYxTbuCdE2ClLuGI-lZeSh_ArHE1aFDMUh5ae1gcesD01c7S6MBywuVUzuBwW51DneyFqpmKAC8DrIRP1Eb3KFJTXUJNUOX_7xBHKiBaDOxVPUqW5tK1Pw9Inrcn6-WLIb7iyeVBlN0FO28',mdrd: 'CqCYcPZv7yooGADsW92HlLqAlr-DnMG5AHlgMht8Ys4mcDuJ3ZLuCchcCLE8Bfq8Ri6SiW6DrhrREpPfI3rhBKX6KcK5eCtYd5a",
+   "link_stamps": null
   },
   {
-   "url": "https://aninews.in/rss/feed/category/world.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "link_stamps": [
-    "20261124063704",
-    "20261124114003"
-   ],
-   "first_title": "India \"stepped up to the plate\" with Rs 15,000 crore relief package for Nepal: Former envoy Manjeev Singh Puri on Balen ",
-   "first_link": "http://www.aninews.in/news/india-stepped-up-to-the-plate-with-rs-15000-crore-relief-package-for-nepal-former-envoy-manjeev-singh-puri-on-balen-shahs-visit20261124114003/",
-   "summary_words": 31,
-   "summary_sample": "Puri also highlighted India’s swift humanitarian response following recent climate-driven floods in Nepal, noting that New Delhi's reconstruction assistance mirrors its role after the 2015 earthquake and reinforces deep civilizational bonds.",
-   "entry_keys": [
-    "author",
-    "author_detail",
-    "authors",
-    "guidislink",
-    "href",
-    "id",
-    "link",
-    "links",
-    "summary",
-    "summary_detail",
-    "tags",
-    "title",
-    "title_detail"
-   ],
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
+   "url": "https://www.aninews.in/news-sitemap.xml",
+   "status": 403,
+   "type": "text/html; charset=UTF-8",
+   "items": 0,
+   "raw_head": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-eapDr8UMpPwCsOQbrm43R0&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"eapDr8UMpPwCsOQbrm43R0\">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'Ch88NtZ-yAZtbA0s5O0bfPmF4afbqpHwvdSYYwTMLGrXcCYYDkwdiuDjeHHvuhq9ryUhbvmN5CvKtsLIJGaWdZMuGUvBJ8C4mUohwPsrGzx1AjlmT9ktQrgXo09ILgdTmw',cITimeS: '1797499821',cN: 'eapDr8UMpPwCsOQbrm43R0',cRay: 'a6b4e89b5ac0ad76',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/news-sitemap.xml?__cf_chl_tk=CpPd_Xm_oesjuhRCiiyumUQevtAO4ReIT3G6grFZweo2ZmjHqC5lmAQvamLnazaWTyiZa0VTCLqvMh1mJYz8FVL-hMlr-4XIKrMHTfswfv5p2chEAG0hukidwdkFZ2RktxUvE5Ec-2ttLvfPI1_mX0QVdgp56DyKfPZ1L0rpee2rYMiHGWdva9yFgf66jw8IIWGGUDkBPuu1NGq3618\",cvId: '3',cZone: 'www.aninews.in',fa:\"/news-sitemap.xml?__cf_chl_f_tk=CpPd_Xm_oesjuhRCiiyumUQevtAO4ReIT3G6grFZweo2ZmjHqC5lmAQvamLnazaWTyiZa0VTCLqvMh1mJYz8FVL-hMlr-4XIKrMHTfswfv5p2chEAG0hukidwdkFZ2RktxUvE5Ec-2ttLvfPI1_mX0QVdgp56DyKfPZ1L0rpee2rYMiHGWdva9yFgf66jw8IIWGGUDkBPuu1NGq3618\",md: 'CmOM4F1_BFaYK3e9RvlDssp5jXdB-G6LMwe5_Dgj2fd3pn2iNdLwRGhXdjRo7OEglhGlFbQJ2-iivPQgG0CfCndB899kx9TImL-4bLxxjBYqcqv5DaRD57o6HTCm_hwjhT-CIllc1Nh26-N-jbY2JhtAsyvYR8lJSkqPhaIhzr2rfVdeHZvQeytT1EiFYJ2si5b9pJIg2mUfkRFqKKz9zAzFKaZhH3jckRdfi4pDSzX2FENwWaTgppJ9X3VrWJNORsz36qIH28i19RKPvVxPJE3zJDeOem9ldXt0UZA0K7MPLWhi_EF8lETuPKjLzJtHOndYwdZ537yele8SGUEDmkHY-qy5Nd1_qIr2bmY2M_bMz07TWaUI8snX-2KT7ZZdWmGPNQBRuKBNNia0He3ZsTjg0-VguxWfj18-Nk6FUySdvRXCc5XvzIydxCaS7I7NNfOhyZnvwheU1XzZxLfAZEnqqlCRnWUWFPd0nyDOmS6n2X2SQtwXFMNMkNaw58xGFPpTN2uozK-AryD41ZYCxtySCRHUA1HiEN2Sx7Fq7wWaM1DZlJZhqif3xmy5_39YxLjuxhIqIs76L27oVZdqjugAiHryZKt4PZsyZdT0_PVBPRQhlX3lhIEq1B89KpeAnwbjvjX4Yozc6_E4tG6Lokeqm6LI34fURJkOdgOvAJefvg',mdrd: 'ChC-n-P5fEiGsA-O5gl4eP2FFenZ6Nle0KYJsl31ZtPr8Q8QeM3vkfOxfF5ndKGBLtt6CGDmPXXbLzIKwb",
+   "link_stamps": null
   },
   {
-   "url": "https://aninews.in/rss/feed/category/business.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "link_stamps": [
-    "20261123194445",
-    "20261124114047"
-   ],
-   "first_title": "US recession fears rise as falling household wealth and market turmoil point to 25% risk: Report",
-   "first_link": "http://www.aninews.in/news/us-recession-fears-rise-as-falling-household-wealth-and-market-turmoil-point-to-25-risk-report20261124114047/",
-   "summary_words": 29,
-   "summary_sample": "Growing concerns over a possible recession in the US are emerging as falling household wealth, weakening housing activity and a sharp stock market correction put pressure on the economy.",
-   "entry_keys": [
-    "author",
-    "author_detail",
-    "authors",
-    "guidislink",
-    "href",
-    "id",
-    "link",
-    "links",
-    "summary",
-    "summary_detail",
-    "tags",
-    "title",
-    "title_detail"
-   ],
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
+   "url": "https://www.aninews.in/sitemap_index.xml",
+   "status": 403,
+   "type": "text/html; charset=UTF-8",
+   "items": 0,
+   "raw_head": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-KtZfA5hwvCuJfT77LQ5HG1&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"KtZfA5hwvCuJfT77LQ5HG1\">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'Cga7BFiVhoUpMVAuqphp1HC5_6wBp8zqbkgMLbOetCw6_6LivQNwHGHXAplQVLhwmHZ_P6GZGta8pEGHXC5FVxsPI94TZqyFokFBpD7g3ga9agngvzSYC2jQLTkSAFX3Ww',cITimeS: '1797499821',cN: 'KtZfA5hwvCuJfT77LQ5HG1',cRay: 'a6b4e89b9e6cb7b9',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/sitemap_index.xml?__cf_chl_tk=Cj31YEQYgcfGPB_yn97fWGbEddLXskG_EAhT1dlQzODgJrvqP89OmL928MB1a7p5fD7cNhlie21ltv0Kf1-DIA88v6oirmecRD-4k6gBiv8IOln5TpL41QgFZtDM79rWZDiQKazxhR1CQToG-1inNlj2g_W2P7YU1jJw2wXq72UXDJaFYGbW_epjZDwGYftbVpSkFR1k6G3pctMgidg\",cvId: '3',cZone: 'www.aninews.in',fa:\"/sitemap_index.xml?__cf_chl_f_tk=Cj31YEQYgcfGPB_yn97fWGbEddLXskG_EAhT1dlQzODgJrvqP89OmL928MB1a7p5fD7cNhlie21ltv0Kf1-DIA88v6oirmecRD-4k6gBiv8IOln5TpL41QgFZtDM79rWZDiQKazxhR1CQToG-1inNlj2g_W2P7YU1jJw2wXq72UXDJaFYGbW_epjZDwGYftbVpSkFR1k6G3pctMgidg\",md: 'ChPmbMI6-T3y4zHHHmZLQmM52Jxwdxs2tvHv9uWMb6bULJGYndCz_O8ScWJn-AdN_4yTUfBGRhHWo9OGeqRfjUAQ6TlA7ANxmKreVRo1MTEJbAYTtEQ9UYQgDYgYBRCoEQtzcTrddJmcPpNZvkZXmUNimKIEi52E6NddsxdY2dyl60sQJbr3uxKu7MljG9N-A2CIUGts4AMN4jjHghoWp3PMYg_de4WeOLmHM6FkjNUaL9Yfd5QhYH3L772q9iOE3lpXlL8_6C9tlCcAfjD73YSHAwfDLdkuknUz2qpLaBPQzUpRv_BPIgqDA4i6AC4Jjd1gTbR4vvtwamoee4IsuXcECJOK0lY1-Dd-ZRPRJeIAJ8JEvofhL2RtN51RMQIEQDjTNHbiQy-k5MUJLZ_UA_C3AoAUSF98s3TFyLMwKhvjZWG1SOI_ZvBTSDcHuowAgAUTI6FVeaqLs_eBQqhtG1KW7WncHBa6sLyZMDCe31BU3ZoyJUeMFcnknH6ueBjBLoOnoqQKOiOD_hLp_Z4mLp5d68ISF-yIj63FvFLgVMquagXuAkIOVVOQZ3WO1cgn0DqlplE2tSQOsUmcatt1FZVbBLNezc_uepDt7yOYSnuw4oZ2xRzfNJXR4bcmtyUdU4Z5PpYhf7nypQTe-40nnrh4DqRm1Wph2JMIcefAAg0KPA',mdrd: 'CgP5JSqHJYXLpL4-DnuYqayzRodaGlX2H-19uQ4ApOJjYzsN1vvLqCBU3ZYw5Rt08PnEtvLdFC44N5hl",
+   "link_stamps": null
   },
   {
-   "url": "https://aninews.in/rss/feed/category/sports.xml",
-   "status": 200,
-   "type": "application/xml; charset=utf-8",
-   "items": 20,
-   "link_stamps": [
-    "20261123180302",
-    "20261124110631"
-   ],
-   "first_title": "SMAT 2026: Priyansh Arya breaks KL Rahul's record for highest score in T20s by an Indian; posts second-highest individua",
-   "first_link": "http://www.aninews.in/news/smat-2026-priyansh-arya-breaks-kl-rahuls-record-for-highest-score-in-t20s-by-an-indian-posts-second-highest-individual-score-in-format20261124110631/",
-   "summary_words": 35,
-   "summary_sample": "During the clash between Delhi and Tamil Nadu, Priyansh went on a rampage, slamming 181 in just 68 balls, with seven fours and 19 sixes. His runs came at a staggering strike rate of 266.",
-   "entry_keys": [
-    "author",
-    "author_detail",
-    "authors",
-    "guidislink",
-    "href",
-    "id",
-    "link",
-    "links",
-    "summary",
-    "summary_detail",
-    "tags",
-    "title",
-    "title_detail"
-   ],
-   "newest": null,
-   "article_status": 403,
-   "article_words": 6
+   "url": "https://www.aninews.in/",
+   "status": 403,
+   "type": "text/html; charset=UTF-8",
+   "items": 0,
+   "raw_head": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-6y6EvILa2PJKZABNvT0uef&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"6y6EvILa2PJKZABNvT0uef\">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'ClU1nCKwpieHC6VPQ1ahRZg7EnSPAnsLueE5hj9CLZ87gTrwNMy9X6gJZfv4E-77dTZJHiW9FUfiq-6YW12b11cIU0CRXrzrpgFEipyUelfaunHEribYRU0fAmcw15_kZg',cITimeS: '1797499821',cN: '6y6EvILa2PJKZABNvT0uef',cRay: 'a6b4e89bcf5e0c31',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/?__cf_chl_tk=CiJl5zAw3uBoHJCqbfOjYua3Ni9f2_rLpurZJe4cbEVr2hR1oTicrlus62SflRmxshPXdbkDfLzpFXvfj8k3szbq8lyVfZ908_lkE-ND4fn3r1zc_fHJDtmYZLlLKJNpRfpd-npdRXkLsjR2KIr7RUaXVEhfQLnh2phkvw9zE7WLseJIp7nHLD3Tg612ibyVLKT2XVJI66Ha1jAppiI\",cvId: '3',cZone: 'www.aninews.in',fa:\"/?__cf_chl_f_tk=CiJl5zAw3uBoHJCqbfOjYua3Ni9f2_rLpurZJe4cbEVr2hR1oTicrlus62SflRmxshPXdbkDfLzpFXvfj8k3szbq8lyVfZ908_lkE-ND4fn3r1zc_fHJDtmYZLlLKJNpRfpd-npdRXkLsjR2KIr7RUaXVEhfQLnh2phkvw9zE7WLseJIp7nHLD3Tg612ibyVLKT2XVJI66Ha1jAppiI\",md: 'CuM5MH7A9kORofwjj_q9cjDt1UjkExV1kWkkJ1N0oigxLojefquC7lm_7nJ2l9ZqeUQosUSkl3M44U7fhcXEcsGB3QCRjnJmor7J2vRonGbfNZ4mktSMiVrlRXHvmzCC92QF1qMQShKUIhJk-aUmmd3M9SyBlyM32WfJs74rskpMeUM_JUXCGFn_ue18oS7Sqlm2Kh5fCnFaPvjZJwjec4DUxUTljD4dfA41jSREJp7ytDW2E0XFskLLPB0B8iCtI4-eOyEGV3YECs4VuF36Xi9ynoRP1530_OxHIqwjJoYMckOS8aNE4-16YzFGiCmyMOVeZ5bR9vizVluokDbJpwTw4SdIyLtVPne4qrsGIWgYE3QoEuDq0e_aag9SFlLCW4_lhLf8a_Ecdy3KmCWuTxrOfjlWq2FWwRoSraAspWOBnENztqCMRQ9q-iuj3-f63XNr7ds7Fn5Yy-qW__2KoaXwSDc5OHo9LtGCysHONKnaRhYxrpOBW9P4Lm_GNIaMCYitxTv1C7z_plHO7DoVeAo3RW-Vxkx83XcVfcPOC6RKgPH7nPU0j2hqPgee-uQ9yZMphUWxEWvGWEmX-hfQ6X1_eP32tfAssXWIQqB6V_Ji3MFrEsIErORqN4Vy8q7kWExOub4O9W47q77cutGONo8',mdrd: 'CmFYIjIWRjVgLZdTV2A7glIPvIL-oQniVPOoz44j3WEQrHooiittiJ4O7JT1G9vbFUAU5IcJcssUi4vM7xhEaC3KsM3SoIBfbquWo1MncOxiTtpiguIozpQr6wDAGk-iDZ5iKpgZh",
+   "link_stamps": null
+  },
+  {
+   "url": "https://www.aninews.in/rss-feed/",
+   "status": 403,
+   "type": "text/html; charset=UTF-8",
+   "items": 0,
+   "raw_head": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-kJsd2wncocOybyFikV9McF&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"kJsd2wncocOybyFikV9McF\">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'CsgQS_lNStuMUVsUw3riOu4pgqJOIAIaA5I45BwOC-s_5Vu0VWuoStzkUQoE7BCaNsK-DuQd0GW52K2zoeEaFNI9mMWd9eXE5Q9Y0pal_PQJyZrGWh-IeuuBk8Kv12D6Rg',cITimeS: '1797499821',cN: 'kJsd2wncocOybyFikV9McF',cRay: 'a6b4e89c0ccc1d89',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/rss-feed/?__cf_chl_tk=Cs4BtOdPH5dL3QSSgLHvGaSFL22RmkH8H7TPyDA8x3rVAOP0_0vfJizUX-onLphlNUK9YocALbsSU8nPvMl1sZdHRWv2qVGjRZGhgVseDmZhG2P4PFRj6qDM4lvHbGGRhvxsl6DNwyOYWbmGvDPbkDWCXhAx7BS7RVb7sBblh4LICtQ47Q7uklg2lHqoJ1mRpo7IZo5wQPkVlPYwHlQ\",cvId: '3',cZone: 'www.aninews.in',fa:\"/rss-feed/?__cf_chl_f_tk=Cs4BtOdPH5dL3QSSgLHvGaSFL22RmkH8H7TPyDA8x3rVAOP0_0vfJizUX-onLphlNUK9YocALbsSU8nPvMl1sZdHRWv2qVGjRZGhgVseDmZhG2P4PFRj6qDM4lvHbGGRhvxsl6DNwyOYWbmGvDPbkDWCXhAx7BS7RVb7sBblh4LICtQ47Q7uklg2lHqoJ1mRpo7IZo5wQPkVlPYwHlQ\",md: 'Cu6gBeMYJn5QKz5ZTG65p9RubddByXBRBAOd5lhpQnV1RP_-5jO713zYfxcxmjreXVln_dFuh8lc4eKn2aWKKthQBhmAFtegyWGtfptvXYNmXcEZrrY3wEoopjNd_6_AGoDGgMEwEnyS0kAVwgM8olXQBtOGdUtkAX7RYx_j1kEkww0vaFGevPQiEjsQORqYHNK-tCoheHQsE7uUYywQ21WfrCUTH3_ptjplEXLjYm8Oy_DcSWmwGcgvkXoC3hw_uk5mhs_Tatiwn1NXa2A5OzCy1yAxBO-kUkb-AcOYUSl5aq62O-jxPcpkxGoLA_Se3pXffAB9HzoLKu0h0GO2pepM5x2QECDZPSst94AULVLHHByhNN59BLXDlaJttjs8W2tU1yVQxsq3L6ycLC4hcv2-IPlDaUKxazaihiHU2yExg88qjZdhQEu02Bwc7NTHGssl6e3HweabeCCfCDfbRSy0y7X22RTAXJnZoj9PGeD9vf1t-zg4Y-4KHFzoD7iVIGIMlBUoLBmm6S6j-NlIEJId4FWRohtdWIBF2bWbqTKQJVPSAlNcPnGttmXejHJcx2lihHZfT3rOWI9EtzAmEMLclRpwx3dyJs7sezqurGY274jmiOmcYsigeHgsTFQb_CZN_VHRuRlwrWWHJkmQ_b8wtfSyaSMn8j8',mdrd: 'ClwZ58BglomYql16ZAQLLxZV5N1E11I47jTt-y2KV1IV3m7fk9RRrziA8Fo7KOwmJb-m6SSDZWbS3ENjY_o3pIRsQyK3kAAEW4Mipa8JWzT",
+   "link_stamps": null
   }
  ]
 }
