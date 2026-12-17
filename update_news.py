@@ -496,7 +496,25 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
 
 
 # ---------------------------------------------------------------- ಮುಖ್ಯ
+MIN_GAP_MIN = 100  # ವೇಳಾಪಟ್ಟಿಯ ಓಟಗಳ ನಡುವೆ ಕನಿಷ್ಠ ಅಂತರ (ನಿಮಿಷ)
+
+
+def too_soon() -> bool:
+    """GitHub ವೇಳಾಪಟ್ಟಿ ಕೆಲವು ಓಟಗಳನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ. ಅದಕ್ಕೆ ಪ್ರತಿ 30 ನಿಮಿಷಕ್ಕೆ ಪರೀಕ್ಷಿಸಿ,
+    ಕೊನೆಯ ಓಟ 100 ನಿಮಿಷದೊಳಗೆ ಆಗಿದ್ದರೆ ಎಪಿಐ ಕರೆಯದೆ ನಿಲ್ಲಿಸುತ್ತೇವೆ (ಖರ್ಚು ಇಲ್ಲ)."""
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        return False
+    try:
+        last = datetime.fromisoformat(load_json(RUN_FILE, {}).get("at", ""))
+    except (TypeError, ValueError):
+        return False
+    return datetime.now(IST) - last < timedelta(minutes=MIN_GAP_MIN)
+
+
 def main() -> int:
+    if too_soon():
+        print("ಕೊನೆಯ ಓಟ ಇತ್ತೀಚೆಗೆ ಆಗಿದೆ; ಈ ಬಾರಿ ಬಿಡಲಾಗಿದೆ.")
+        return 0
     key_name = "ANTHROPIC_API_KEY" if PROVIDER == "anthropic" else "SUDDI_API_KEY"
     if not os.environ.get(key_name):
         print(f"{key_name} ಇಲ್ಲ. GitHub → Settings → Secrets ನಲ್ಲಿ ಕೀ ಸೇರಿಸಿ.", file=sys.stderr)
