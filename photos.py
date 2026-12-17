@@ -25,7 +25,10 @@ WIKI = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 OK_LIC = re.compile(r"^(cc[ -]by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-)", re.I)
 BAD_LIC = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
-BAD_FILE = re.compile(r"logo|signature|icon|seal_of|emblem_of|coat_of_arms|wordmark|locator|location_map|blank", re.I)
+BAD_FILE = re.compile(r"logo|signature|icon|seal|emblem|coat_of_arms|wordmark|locator|location|blank|flag|map|orthographic|projection|globe|\.svg$|\.gif$|\.tif|diagram|outline", re.I)
+# ದೇಶ, ಖಂಡ, ಸಮುದ್ರ, ಜಿಲ್ಲೆ, ಸಾಮಾನ್ಯ ವಿಷಯಗಳ ಪುಟ ಬೇಡ (ಧ್ವಜ, ನಕ್ಷೆ, ಸಂಬಂಧವಿಲ್ಲದ ಚಿತ್ರ ಬರುತ್ತವೆ)
+BAD_DESC = re.compile(r"country|sovereign|continent|\bsea\b|ocean|river|region|district|province|territory|union territory|state (of|in)|states? of|subcontinent|cryptocurrency|meme|concept|type of|form of|system of|list of|geographic|boundary|peninsula|island", re.I)
+SMALL = {"of", "the", "and", "de", "for", "in", "on", "la", "le", "von", "van", "da", "di", "bin", "al"}
 STOP = {"the", "a", "an", "in", "on", "at", "of", "for", "to", "and", "with", "after", "as", "by", "from", "over",
         "amid", "how", "why", "what", "who", "when", "watch", "live", "updates", "news", "latest", "breaking",
         "exclusive", "explained", "opinion", "video", "photos", "cm", "pm", "mp", "mla", "govt", "minister",
@@ -85,15 +88,28 @@ def candidates(story: dict) -> list[str]:
     return (first + rest)[:5]
 
 
-def wiki_page(q: str, ctx: set[str]) -> tuple[str, str] | None:
+def good_title(title: str, hint: bool) -> bool:
+    """ಸ್ಪಷ್ಟ ವ್ಯಕ್ತಿ, ಸಂಸ್ಥೆ, ಕಟ್ಟಡ, ನಗರದ ಹೆಸರು ಮಾತ್ರ (ಸಾಮಾನ್ಯ ಪದ ಬೇಡ)."""
+    t = re.sub(r"\s*\(.*?\)", "", title).strip()
+    if not re.match(r"[A-Z0-9]", t):
+        return False
+    words = t.split()
+    if any(w[0].islower() and w.lower() not in SMALL for w in words):
+        return False  # "Supreme court", "Free trade agreements of India"
+    return hint or len(words) >= 2  # ಒಂದೇ ಪದದ ಪುಟ ಮಾದರಿ ಸೂಚಿಸಿದರೆ ಮಾತ್ರ
+
+
+def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | None:
     """ಹುಡುಕಾಟದ ಮೊದಲ ವಿಕಿಪೀಡಿಯಾ ಪುಟ ಮತ್ತು ಅದರ ಮುಖ್ಯ ಚಿತ್ರದ ಕಡತ ಹೆಸರು, ಹೆಸರು ಹೊಂದಿದರೆ ಮಾತ್ರ."""
     d = get(WIKI, {"action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": 3,
-                   "prop": "pageimages|pageprops", "piprop": "name", "ppprop": "disambiguation",
+                   "prop": "pageimages|pageprops|description", "piprop": "name", "ppprop": "disambiguation",
                    "redirects": 1})
     pages = sorted((d.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 99))
     qw = norm(q)
     for p in pages:
         if "disambiguation" in (p.get("pageprops") or {}) or not p.get("pageimage"):
+            continue
+        if not good_title(p["title"], hint) or BAD_DESC.search(p.get("description", "")):
             continue
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
@@ -130,8 +146,9 @@ def find_photo(story: dict) -> dict | None:
     if story.get("wiki"):
         ctx |= norm(story["wiki"])
     tried = set()
+    hint = (story.get("wiki") or "").strip()
     for q in candidates(story):
-        hit = wiki_page(q, ctx)
+        hit = wiki_page(q, ctx, hint=bool(hint) and q == hint)
         if not hit or hit[1] in tried:
             continue
         tried.add(hit[1])
@@ -166,9 +183,12 @@ def _run(path: Path, key: str) -> int:
     if not path.exists():
         return 0
     data = json.loads(path.read_text(encoding="utf-8"))
-    if os.environ.get("PHOTOS_REDO", "").lower() in ("yes", "y", "1", "true"):
+    redo = os.environ.get("PHOTOS_REDO", "").lower()
+    if redo in ("yes", "y", "1", "true", "all"):
         for x in data.get(key, []):
             x.pop("img_tried", None)
+            if redo == "all":
+                x.pop("img", None)
     n = add_photos(data.get(key, []))
     if n or any(x.get("img_tried") for x in data.get(key, [])):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
