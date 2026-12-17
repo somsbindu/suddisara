@@ -95,6 +95,8 @@ def good_title(title: str, hint: bool) -> bool:
     if not re.match(r"[A-Z0-9]", t):
         return False
     words = t.split()
+    if words[-1].lower() in {"sea", "ocean", "river", "gulf", "bay", "strait", "mountains", "desert", "lake"}:
+        return False
     if any(w[0].islower() and w.lower() not in SMALL for w in words):
         return False  # "Supreme court", "Free trade agreements of India"
     return hint or len(words) >= 2  # ಒಂದೇ ಪದದ ಪುಟ ಮಾದರಿ ಸೂಚಿಸಿದರೆ ಮಾತ್ರ
