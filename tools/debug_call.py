@@ -19,15 +19,7 @@ print("ಲೇಖನ ಉದ್ದ:", len(text))
 user = (f"Length target: 300 to 400 Kannada words.\nSuggested section: auto. Suggested hot: False.\n"
         f"Today (IST): {datetime.now(u.IST):%d %B %Y}.\n\n### Source 1: {c['source']}\nHeadline: {c['title']}\n"
         f"Published: {c['time']}\nFeed summary: {c['summary'] or '-'}\nArticle text:\n{text or '(none)'}")
-msg = user + "\n\nReply with ONE JSON object only, no other text, matching this JSON schema:\n" + json.dumps(u.WRITE_SCHEMA, ensure_ascii=False)
-key = os.environ["SUDDI_API_KEY"].strip()
-body = {"model": u.MODEL, "max_tokens": 8000,
-        "messages": [{"role": "system", "content": u.WRITE_SYSTEM}, {"role": "user", "content": msg}],
-        "response_format": {"type": "json_schema", "json_schema": {"name": "result", "schema": u.WRITE_SCHEMA}}}
-r = requests.post(f"{u.BASE_URL}/chat/completions", headers={"Authorization": f"Bearer {key}"}, json=body, timeout=300)
-print("status", r.status_code)
-d = r.json(); ch = (d.get("choices") or [{}])[0]; m = ch.get("message") or {}
-print("finish:", ch.get("finish_reason"), "| usage:", d.get("usage"))
-print("refusal:", repr(m.get("refusal")))
-print("content:", repr((m.get("content") or "")[:400]))
-print("article head:", repr(text[:300]))
+res = u.ask_claude(u.WRITE_SYSTEM, user, u.WRITE_SCHEMA, max_tokens=8000)
+print("ಫಲಿತಾಂಶ:", "ಸಿಕ್ಕಿತು" if res else "ಇಲ್ಲ", "| ಪದಗಳು:", u.kannada_words(res["body"]) if res else 0, "| ಕ್ಷೇತ್ರಗಳು:", sorted(res) if res else None)
+if res: print("ತಲೆಬರಹ:", res["t"], "| wiki:", res.get("wiki"))
+print("ಟೋಕನ್:", u.usage_total)

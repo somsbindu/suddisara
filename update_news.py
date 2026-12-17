@@ -146,7 +146,9 @@ def parse_json_text(text: str) -> dict | None:
     return None
 
 
-_schema_ok = True  # ಮಾದರಿ json_schema ಒಪ್ಪದಿದ್ದರೆ False ಆಗುತ್ತದೆ
+# TensorFactory ಯ json_schema ಮೋಡ್ 17-12-2026 ರಾತ್ರಿಯಿಂದ ಉದ್ದದ ಉತ್ತರಗಳನ್ನು ಅರ್ಧಕ್ಕೆ ಕತ್ತರಿಸುತ್ತಿದೆ
+# ("{ \"body\": x" ಮಾತ್ರ ಬರುತ್ತದೆ). ಹಾಗಾಗಿ ಸಾಮಾನ್ಯ JSON ಸೂಚನೆಯೇ ಮೊದಲ ಆಯ್ಕೆ; SUDDI_JSON_SCHEMA=1 ಆದರೆ ಮಾತ್ರ ಆ ಮೋಡ್.
+_schema_ok = os.environ.get("SUDDI_JSON_SCHEMA", "0") == "1"  # ಮಾದರಿ json_schema ಒಪ್ಪದಿದ್ದರೆ False ಆಗುತ್ತದೆ
 
 
 def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
@@ -204,11 +206,15 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
             return None
         content = (choice.get("message") or {}).get("content") or ""
         result = parse_json_text(content)
+        missing = [k for k in schema.get("required", []) if not isinstance(result, dict) or k not in result]
+        if result is not None and missing:
+            print(f"  ! ಉತ್ತರದಲ್ಲಿ ಕ್ಷೇತ್ರಗಳಿಲ್ಲ: {missing}")
+            result = None
         if result is None:
             if attempt < 2 and not json_retried:
                 # ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ ಅರ್ಧ ಅಥವಾ ಖಾಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ; ಒಮ್ಮೆ ಮತ್ತೆ ಕೇಳಿ
                 json_retried = True
-                print(f"  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ ({len(content)} ಅಕ್ಷರ, finish={choice.get('finish_reason')}); ಮತ್ತೆ ಕೇಳಲಾಗುತ್ತಿದೆ.")
+                print(f"  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ ({len(content)} ಅಕ್ಷರ, finish={choice.get('finish_reason')}, ಆರಂಭ={content[:40]!r}); ಮತ್ತೆ ಕೇಳಲಾಗುತ್ತಿದೆ.")
                 continue
             note_error("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.")
         return result
