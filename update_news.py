@@ -165,6 +165,7 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
     }
     if REASONING:
         body["reasoning_effort"] = REASONING
+    json_retried = False
     for attempt in range(3):
         if _schema_ok:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "result", "schema": schema}}
@@ -201,8 +202,14 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
         if choice.get("finish_reason") == "length":
             note_error("  ! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ.")
             return None
-        result = parse_json_text((choice.get("message") or {}).get("content") or "")
+        content = (choice.get("message") or {}).get("content") or ""
+        result = parse_json_text(content)
         if result is None:
+            if attempt < 2 and not json_retried:
+                # ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ ಅರ್ಧ ಅಥವಾ ಖಾಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ; ಒಮ್ಮೆ ಮತ್ತೆ ಕೇಳಿ
+                json_retried = True
+                print(f"  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ ({len(content)} ಅಕ್ಷರ, finish={choice.get('finish_reason')}); ಮತ್ತೆ ಕೇಳಲಾಗುತ್ತಿದೆ.")
+                continue
             note_error("  ! JSON ಓದಲು ಆಗಲಿಲ್ಲ; ಬಿಡಲಾಗಿದೆ.")
         return result
     return None
@@ -578,8 +585,10 @@ def main() -> int:
             group = [cands[i] for i in p["items"]]
             if already_covered(group, news["stories"] + new_stories):
                 print(f"  - ಈಗಾಗಲೇ ಇರುವ ಸುದ್ದಿ, ಬಿಡಲಾಗಿದೆ: {group[0]['title']}")
+                p["_ok"] = True
                 continue
             story = write_story(group, p)
+            p["_ok"] = bool(story)
             if story:
                 new_stories.append(story)
                 print(f"  ✓ [{story['sec']}] {story['t']} ({kannada_words(story['body'])} ಪದಗಳು)")
@@ -587,14 +596,23 @@ def main() -> int:
         now_iso = datetime.now(timezone.utc).isoformat()
         # ಆರಿಸಿದ ಐಟಂಗಳನ್ನು ಮಾತ್ರ 'ನೋಡಿದ' ಎಂದು ಗುರುತಿಸಿ. ಆರಿಸದವು ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಪರಿಗಣನೆಗೆ ಬರುತ್ತವೆ,
         # ಹಾಗಾಗಿ ಒಂದು ಓಟದಲ್ಲಿ ಜಾಗ ಸಿಗದ ದೊಡ್ಡ ಸುದ್ದಿ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ.
+        # ಬರೆಯಲು ವಿಫಲವಾದ ಸುದ್ದಿಯನ್ನು ಮುಂದಿನ ಓಟದಲ್ಲಿ ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ; ಎರಡನೇ ಬಾರಿಯೂ ವಿಫಲವಾದರೆ ಬಿಡಿ.
+        fails = state.setdefault("fails", {})
         for p in picks or []:
-            for i in p["items"]:
-                if 0 <= i < len(cands):
-                    seen[cands[i]["key"]] = now_iso
+            keys = [cands[i]["key"] for i in p["items"] if 0 <= i < len(cands)]
+            if not p.get("_ok") and keys and fails.get(keys[0], 0) < 1:
+                fails[keys[0]] = fails.get(keys[0], 0) + 1
+                print(f"  ~ ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನ: {cands[p['items'][0]]['title'][:60]}")
+                continue
+            for k in keys:
+                seen[k] = now_iso
+                fails.pop(k, None)
 
     # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
     old = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
     state["seen"] = {k: v for k, v in seen.items() if v >= old}
+    if len(state.get("fails", {})) > 200:
+        state["fails"] = dict(list(state["fails"].items())[-200:])
     save_json(SEEN_FILE, state)
 
     if new_stories:
