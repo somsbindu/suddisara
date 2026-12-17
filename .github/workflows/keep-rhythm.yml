@@ -1,0 +1,26 @@
+name: 2 ಗಂಟೆಯ ಲಯ
+
+# ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ ಓಟ ಮುಗಿದಾಗ ಇದು ಶುರುವಾಗಿ, ಸುಮಾರು 115 ನಿಮಿಷ ಕಾದು, ಮುಂದಿನ ಅಪ್‌ಡೇಟ್ ಓಟವನ್ನು ಶುರು ಮಾಡುತ್ತದೆ.
+# ಸಾರ್ವಜನಿಕ ರೆಪೋದಲ್ಲಿ ಈ ಕಾಯುವಿಕೆಗೆ ಹಣ ಇಲ್ಲ. ಒಂದೇ ಸಮಯಕ್ಕೆ ಒಂದೇ ಕಾಯುವ ಓಟ ಇರುತ್ತದೆ (ಹೊಸದು ಬಂದರೆ ಹಳೆಯದು ರದ್ದು).
+# ನಿಲ್ಲಿಸಬೇಕಾದರೆ: Actions ಪುಟದಲ್ಲಿ ಈ workflow ತೆರೆದು "Disable workflow" ಒತ್ತಿ.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: keep-rhythm
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - name: ಸುಮಾರು 2 ಗಂಟೆ ಕಾಯಿರಿ
+        run: sleep 6900
+      - name: ಮುಂದಿನ ಸುದ್ದಿ ಅಪ್‌ಡೇಟ್ ಶುರು ಮಾಡಿ
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/update-news.yml/dispatches" -f ref=main

@@ -43,7 +43,7 @@ MODEL = os.environ.get("SUDDI_MODEL") or DEFAULT_MODEL
 EFFORT = os.environ.get("SUDDI_EFFORT", "medium")          # low | medium | high (Claude ಗೆ)
 REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐಗೆ reasoning_effort (ಖಾಲಿ = ಕಳುಹಿಸುವುದಿಲ್ಲ)
 MAX_NEW = int(os.environ.get("SUDDI_MAX_STORIES", "6"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಗರಿಷ್ಠ ಹೊಸ ಸುದ್ದಿ
-MAX_AGE_HOURS = float(os.environ.get("SUDDI_MAX_AGE_HOURS", "6"))
+MAX_AGE_HOURS = float(os.environ.get("SUDDI_MAX_AGE_HOURS", "12"))
 KEEP_STORIES = int(os.environ.get("SUDDI_KEEP", "150"))
 MAX_CANDIDATES = 90
 
@@ -298,7 +298,7 @@ def fetch_candidates(cfg: dict, seen: dict) -> list[dict]:
 PICK_SYSTEM = """You are the night editor of ಸುದ್ದಿಸಾರ, a Kannada-language news agency site (style: a wire service like IANS) run for one journalist's personal, non-commercial use.
 You get a numbered list of fresh English headlines from Indian newspapers' RSS feeds, and the headlines the site already carries.
 Pick the most newsworthy distinct events for a Kannada reader. Group items that report the same event. Never pick an event the site already covers unless there is a clear new development.
-Priority: Karnataka and Bengaluru first, then national, international, business, sports, science/technology, health, cinema. Skip opinion pieces, editorials, live blogs, quizzes, horoscopes, photo galleries and promotional content.
+Priority: first, every major national or international event of wide importance (treaties and trade agreements, big government or Supreme Court decisions, elections, wars, major disasters, big economic news); always pick these and mark them hot=true. Then Karnataka and Bengaluru, then other national, international, business, sports, science/technology, health and cinema news. Skip opinion pieces, editorials, live blogs, quizzes, horoscopes, photo galleries and promotional content.
 Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), vishesha (features).
 Mark hot=true only for major breaking news."""
 
@@ -515,6 +515,9 @@ def too_soon() -> bool:
 
 def main() -> int:
     if too_soon():
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+                fh.write("skipped=true\n")
         print("ಕೊನೆಯ ಓಟ ಇತ್ತೀಚೆಗೆ ಆಗಿದೆ; ಈ ಬಾರಿ ಬಿಡಲಾಗಿದೆ.")
         return 0
     key_name = "ANTHROPIC_API_KEY" if PROVIDER == "anthropic" else "SUDDI_API_KEY"
@@ -549,8 +552,12 @@ def main() -> int:
                 print(f"  ✓ [{story['sec']}] {story['t']} ({kannada_words(story['body'])} ಪದಗಳು)")
             time.sleep(1)
         now_iso = datetime.now(timezone.utc).isoformat()
-        for c in (cands if picks is not None else []):  # ನೋಡಿದ ಎಲ್ಲ ಐಟಂಗಳನ್ನು ಗುರುತಿಸಿ, ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಕಳುಹಿಸುವುದಿಲ್ಲ
-            seen[c["key"]] = now_iso
+        # ಆರಿಸಿದ ಐಟಂಗಳನ್ನು ಮಾತ್ರ 'ನೋಡಿದ' ಎಂದು ಗುರುತಿಸಿ. ಆರಿಸದವು ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಪರಿಗಣನೆಗೆ ಬರುತ್ತವೆ,
+        # ಹಾಗಾಗಿ ಒಂದು ಓಟದಲ್ಲಿ ಜಾಗ ಸಿಗದ ದೊಡ್ಡ ಸುದ್ದಿ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ.
+        for p in picks or []:
+            for i in p["items"]:
+                if 0 <= i < len(cands):
+                    seen[cands[i]["key"]] = now_iso
 
     # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
     old = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()

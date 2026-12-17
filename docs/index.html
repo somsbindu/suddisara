@@ -75,6 +75,7 @@ main{min-height:60vh;padding-block:26px 50px}
 .hot{background:var(--red);color:#fff;border:0}
 .meta{font-size:13.5px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hero .meta{color:#b9b0a7}
+.top{margin-top:26px}.top h3{font-size:20px;border-bottom:3px solid var(--red);padding-bottom:6px}
 .latest h3{font-size:20px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
 .latest ol{list-style:none;margin:0;padding:0}
 .latest li{border-bottom:1px solid var(--line)}
@@ -158,10 +159,13 @@ function home(){
   const all=sorted();if(!all.length)return `<p class="empty">ಸುದ್ದಿಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</p>`;
   const lead=all.find(s=>s.hot)||all[0];
   const latest=all.filter(s=>s!==lead).slice(0,7);
+  const day=Date.now()-24*3600e3;
+  const top=all.filter(s=>s.hot&&s!==lead&&T(s)>=day).slice(0,8);
+  const topHtml=top.length?`<section class="blk top"><h3>ಪ್ರಮುಖ ಸುದ್ದಿಗಳು (24 ಗಂಟೆ)</h3>${top.map(s=>card(s,false)).join("")}</section>`:"";
   const blocks=SECS.map(([k,n])=>{const l=all.filter(s=>s.sec===k);if(!l.length)return "";return `<section class="blk"><h3>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${l.length}) →</a></h3>${l.slice(0,4).map((s,i)=>card(s,i===0)).join("")}</section>`}).join("");
   return `<div class="lead"><a class="hero" href="#story-${esc(lead.id)}"><div class="meta"><span class="chip">${esc(SN[lead.sec]||"")}</span><span>${esc(lead.dl)}</span><span>${esc(ago(T(lead)))}</span></div><h2>${esc(lead.t)}</h2><p>${esc(lead.body[0])}</p><span class="more">ಪೂರ್ಣ ಸುದ್ದಿ ಓದಿ →</span></a>
   <aside class="latest"><h3>ಈಗಷ್ಟೇ</h3><ol>${latest.map(s=>`<li><a href="#story-${esc(s.id)}"><time>${esc(hm(T(s)))}</time><span>${esc(s.t)}</span></a></li>`).join("")}</ol></aside></div>
-  <div class="blocks">${blocks}</div>`;
+  ${topHtml}<div class="blocks">${blocks}</div>`;
 }
 
 function section(k){const l=sorted().filter(s=>s.sec===k);return `<div class="head"><h2>${esc(SN[k])}</h2><span class="meta">${l.length} ಸುದ್ದಿಗಳು</span></div><div class="list">${l.map(s=>card(s)).join("")||'<p class="empty">ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.</p>'}</div>`}
