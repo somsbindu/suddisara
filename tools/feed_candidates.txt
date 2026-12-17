@@ -1,7 +1,2 @@
-# ANI: ನಿಯಮ ಮತ್ತು ಸೈಟ್‌ಮ್ಯಾಪ್
-https://www.aninews.in/robots.txt
-https://www.aninews.in/sitemap.xml
-https://www.aninews.in/news-sitemap.xml
-https://www.aninews.in/sitemap_index.xml
-https://www.aninews.in/
-https://www.aninews.in/rss-feed/
+# ANI news sitemap (robots.txt)
+https://www.aninews.in/google-news-sitemap.xml
