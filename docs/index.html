@@ -214,7 +214,7 @@ function home(){
   ${pkgBlock()}${topHtml}<div class="blocks">${blocks}</div>`;
 }
 
-function wimg(x){const i=x&&x.img;return i&&/^https:\/\/upload\.wikimedia\.org\//.test(i.u||"")?i:null}
+function wimg(x){const i=x&&x.img;return i&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(i.u||"")?i:null}
 function photo(x,foot,pkg=false,small=false){const i=wimg(x);if(!i)return hcard(x.t,x.sec,foot,pkg,small);
 const img=`<img src="${esc(i.u)}" alt="${esc(i.of||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 if(small)return `<div class="ph sm">${img}<span class="pt">ಸಂಗ್ರಹ ಚಿತ್ರ</span></div>`;
