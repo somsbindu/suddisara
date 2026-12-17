@@ -1,0 +1,44 @@
+name: ಚಿತ್ರ ಸೇರಿಸಿ (ವಿಕಿಮೀಡಿಯಾ)
+
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "ಹಿಂದೆ ಸಿಗದ ಸುದ್ದಿಗಳಿಗೂ ಮತ್ತೆ ಹುಡುಕಬೇಕೇ? (yes/no)"
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: suddi-update
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ಅಗತ್ಯ ತಂತ್ರಾಂಶ
+        run: pip install -r requirements.txt
+      - name: ಚಿತ್ರ ಹುಡುಕಿ (ಖರ್ಚಿಲ್ಲ)
+        env:
+          PHOTOS_REDO: ${{ inputs.redo }}
+        run: python photos.py
+      - name: ಉಳಿಸಿ
+        run: |
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/news.json docs/samagra.json
+          if git diff --cached --quiet; then
+            echo "ಬದಲಾವಣೆ ಇಲ್ಲ"
+          else
+            git commit -m "ಸಂಗ್ರಹ ಚಿತ್ರಗಳು $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"
+            git pull --rebase
+            git push
+          fi

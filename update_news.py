@@ -390,7 +390,8 @@ Rules:
 - place_en: the same city in English, spelled exactly as it appears in the source material.
 - When a Kannada case ending follows a word that ends in ್ (an English name like ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them so the letters do not merge: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ, ಸಿದ್ಧಾರ್ಥ್‌ಗೆ.
 - sec: the best section. hot: true only for major breaking news.
-- Opinion pieces and editorials are not news: set skip=true."""
+- Opinion pieces and editorials are not news: set skip=true.
+- wiki: the exact English Wikipedia article title of the one person, place or organisation this story is mainly about (e.g. "A. Raja", "Belagavi", "Antonio Guterres"); empty string if none. It is used only to find a file photo."""
 
 WRITE_SCHEMA = {
     "type": "object",
@@ -402,8 +403,9 @@ WRITE_SCHEMA = {
         "sec": {"type": "string", "enum": SECTIONS},
         "hot": {"type": "boolean"},
         "body": {"type": "array", "items": {"type": "string"}},
+        "wiki": {"type": "string"},
     },
-    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body"],
+    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body", "wiki"],
     "additionalProperties": False,
 }
 
@@ -513,6 +515,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         "t": res["t"].strip(),
         "body": body,
         "src": sorted({c["source"] for c in group}),
+        **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
         "en": [c["title"] for c in group][:4],  # ಮೂಲ ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹ: ಅದೇ ಘಟನೆ ಮತ್ತೆ ಬರೆಯದಂತೆ ಹೋಲಿಸಲು (ಸೈಟಿನಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ)
     }
 
@@ -597,6 +600,11 @@ def main() -> int:
     if new_stories:
         stories = new_stories + news["stories"]
         stories.sort(key=lambda s: s["at"], reverse=True)
+        try:  # ವಿಕಿಮೀಡಿಯಾ ಸಂಗ್ರಹ ಚಿತ್ರ (ಖರ್ಚಿಲ್ಲ); ದೋಷವಾದರೆ ಕಾರ್ಡ್ ಉಳಿಯುತ್ತದೆ
+            import photos
+            photos.add_photos(new_stories)
+        except Exception as e:
+            print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
         news = {"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": stories[:KEEP_STORIES]}
         save_json(NEWS_FILE, news)
 

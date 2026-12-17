@@ -1,0 +1,183 @@
+"""ಸುದ್ದಿಸಾರ: ಪ್ರತಿ ಸುದ್ದಿಗೆ ವಿಕಿಮೀಡಿಯಾ ಕಾಮನ್ಸ್‌ನ ಮುಕ್ತ ಪರವಾನಗಿಯ ಸಂಗ್ರಹ ಚಿತ್ರ (ಖರ್ಚಿಲ್ಲ).
+
+ಸುದ್ದಿಯ ಮುಖ್ಯ ವ್ಯಕ್ತಿ, ಸ್ಥಳ ಅಥವಾ ಸಂಸ್ಥೆಯ ವಿಕಿಪೀಡಿಯಾ ಪುಟದ ಮುಖ್ಯ ಚಿತ್ರವನ್ನು ಹುಡುಕುತ್ತದೆ.
+ಚಿತ್ರ ಕಾಮನ್ಸ್‌ನಲ್ಲಿದ್ದು CC BY, CC BY-SA, CC0 ಅಥವಾ ಸಾರ್ವಜನಿಕ ಸ್ವತ್ತು ಆಗಿದ್ದರೆ ಮಾತ್ರ ಬಳಸುತ್ತದೆ,
+ಛಾಯಾಗ್ರಾಹಕರ ಹೆಸರು ಮತ್ತು ಪರವಾನಗಿಯೊಂದಿಗೆ. ಸಿಗದಿದ್ದರೆ ಸೈಟ್ ತಲೆಬರಹದ ಕಾರ್ಡ್ ತೋರಿಸುತ್ತದೆ.
+
+ಬಳಕೆ: python photos.py            (ಚಿತ್ರ ಇಲ್ಲದ ಎಲ್ಲ ಸುದ್ದಿ ಮತ್ತು ಪ್ಯಾಕೇಜ್‌ಗಳಿಗೆ)
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import time
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent
+NEWS_FILE = ROOT / "docs" / "news.json"
+PKG_FILE = ROOT / "docs" / "samagra.json"
+UA = {"User-Agent": "SuddisaraBot/1.0 (https://github.com/somsbindu/suddisara; personal Kannada news site)"}
+WIKI = "https://en.wikipedia.org/w/api.php"
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+OK_LIC = re.compile(r"^(cc[ -]by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-)", re.I)
+BAD_LIC = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
+BAD_FILE = re.compile(r"logo|signature|icon|seal_of|emblem_of|coat_of_arms|wordmark|locator|location_map|blank", re.I)
+STOP = {"the", "a", "an", "in", "on", "at", "of", "for", "to", "and", "with", "after", "as", "by", "from", "over",
+        "amid", "how", "why", "what", "who", "when", "watch", "live", "updates", "news", "latest", "breaking",
+        "exclusive", "explained", "opinion", "video", "photos", "cm", "pm", "mp", "mla", "govt", "minister",
+        "chief", "court", "police", "says", "said", "day", "top", "new", "first", "india's", "report", "party",
+        "highlights", "consensus", "ministers", "leaders", "january", "february", "march", "april", "may", "june",
+        "july", "august", "september", "october", "november", "december", "monday", "tuesday", "wednesday",
+        "thursday", "friday", "saturday", "sunday", "mlas", "mps", "ips", "ias", "noc", "one", "two", "three"}
+GENERIC = {"india", "indian"}  # ಎಲ್ಲ ಸುದ್ದಿಗೂ ಬರುವ ಪದ; ಕೊನೆಯ ಆಯ್ಕೆ ಮಾತ್ರ
+_s = requests.Session()
+_s.headers.update(UA)
+
+
+def get(url: str, params: dict) -> dict:
+    for i in range(3):
+        try:
+            r = _s.get(url, params={**params, "format": "json", "formatversion": 2}, timeout=20)
+            if r.status_code == 200:
+                return r.json()
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(1 + i)
+    return {}
+
+
+def clean(s: str) -> str:
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def norm(s: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP and len(w) > 1}
+
+
+def candidates(story: dict) -> list[str]:
+    """ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹಗಳಿಂದ ವ್ಯಕ್ತಿ/ಸ್ಥಳದ ಹೆಸರು; ಮಾದರಿ ಸೂಚಿಸಿದ wiki ಹೆಸರು ಮೊದಲು."""
+    out: list[str] = []
+    if story.get("wiki"):
+        out.append(story["wiki"].strip())
+    rank: dict[str, tuple] = {}
+    for ti, title in enumerate(story.get("en", [])[:3]):
+        title = re.sub(r"[‘’“”\"]|'(?=\s|$)|(?<=\s)'|^'", " ", title).replace("’", "'")
+        for m in re.finditer(r"(?:[A-Z][\w'.&-]*\.?)(?:\s+(?:[A-Z][\w'.&-]*\.?|of|de|and))*", title):
+            p = re.sub(r"'s$", "", m.group(0).strip(" .,:;-")).strip()
+            p = re.sub(r"\s+(of|de|and)$", "", p)
+            words = p.split()
+            while words and words[0].lower() in STOP:
+                words = words[1:]
+            p = " ".join(words)
+            if len(p) < 3 or p.lower() in STOP:
+                continue
+            if p not in out:
+                out.append(p)
+                rank[p] = (ti, p.lower() in GENERIC, -len(p.split()), -len(p))
+    # ಉದ್ದದ ಹೆಸರು (ಪೂರ್ಣ ಹೆಸರು) ಮೊದಲು, 'ಇಂಡಿಯಾ' ಕೊನೆಗೆ
+    first = out[:1] if story.get("wiki") else []
+    rest = sorted(out[len(first):], key=lambda p: rank.get(p, (9,)))
+    return (first + rest)[:5]
+
+
+def wiki_page(q: str, ctx: set[str]) -> tuple[str, str] | None:
+    """ಹುಡುಕಾಟದ ಮೊದಲ ವಿಕಿಪೀಡಿಯಾ ಪುಟ ಮತ್ತು ಅದರ ಮುಖ್ಯ ಚಿತ್ರದ ಕಡತ ಹೆಸರು, ಹೆಸರು ಹೊಂದಿದರೆ ಮಾತ್ರ."""
+    d = get(WIKI, {"action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": 3,
+                   "prop": "pageimages|pageprops", "piprop": "name", "ppprop": "disambiguation",
+                   "redirects": 1})
+    pages = sorted((d.get("query") or {}).get("pages", []), key=lambda p: p.get("index", 99))
+    qw = norm(q)
+    for p in pages:
+        if "disambiguation" in (p.get("pageprops") or {}) or not p.get("pageimage"):
+            continue
+        tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
+        # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
+        if tw and tw <= (qw | ctx) and (tw & qw):
+            return p["title"], p["pageimage"]
+    return None
+
+
+def commons_info(fname: str) -> dict | None:
+    if BAD_FILE.search(fname):
+        return None
+    d = get(COMMONS, {"action": "query", "titles": "File:" + fname, "prop": "imageinfo",
+                      "iiprop": "url|extmetadata|mime", "iiurlwidth": 960})
+    pages = (d.get("query") or {}).get("pages", [])
+    if not pages or pages[0].get("missing") or not pages[0].get("imageinfo"):
+        return None  # ಕಾಮನ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲ (ವಿಕಿಪೀಡಿಯಾದ ನ್ಯಾಯಬಳಕೆ ಚಿತ್ರ): ಬಳಸುವಂತಿಲ್ಲ
+    ii = pages[0]["imageinfo"][0]
+    md = ii.get("extmetadata") or {}
+    lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
+    if not lic or not OK_LIC.search(lic) or BAD_LIC.search(lic):
+        return None
+    if "image/" not in ii.get("mime", "image/"):
+        return None
+    artist = clean((md.get("Artist") or {}).get("value", "")) or clean((md.get("Credit") or {}).get("value", ""))
+    artist = artist[:80] or "ಅಜ್ಞಾತ"
+    return {"u": ii.get("thumburl") or ii["url"], "by": artist, "lic": lic,
+            "page": ii.get("descriptionurl", ""), "w": ii.get("thumbwidth"), "h": ii.get("thumbheight")}
+
+
+def find_photo(story: dict) -> dict | None:
+    ctx = set()
+    for t in story.get("en", [])[:3]:
+        ctx |= norm(t)
+    if story.get("wiki"):
+        ctx |= norm(story["wiki"])
+    tried = set()
+    for q in candidates(story):
+        hit = wiki_page(q, ctx)
+        if not hit or hit[1] in tried:
+            continue
+        tried.add(hit[1])
+        info = commons_info(hit[1])
+        if info:
+            info["of"] = hit[0]
+            return info
+    return None
+
+
+def add_photos(items: list[dict], limit: int = 200) -> int:
+    """ಚಿತ್ರ ಇಲ್ಲದ, ಇನ್ನೂ ಪ್ರಯತ್ನಿಸದ ಸುದ್ದಿಗಳಿಗೆ ಚಿತ್ರ ಸೇರಿಸುತ್ತದೆ. ಸೇರಿಸಿದ ಸಂಖ್ಯೆ ಹಿಂದಿರುಗಿಸುತ್ತದೆ."""
+    n = 0
+    for s in items[:limit]:
+        if s.get("img") or s.get("img_tried"):
+            continue
+        try:
+            info = find_photo(s)
+        except Exception as e:  # ಚಿತ್ರ ಸಿಗದಿದ್ದರೆ ಸುದ್ದಿ ನಿಲ್ಲಬಾರದು
+            print(f"  ! ಚಿತ್ರ ಹುಡುಕಲು ಆಗಲಿಲ್ಲ: {e}")
+            continue
+        if info:
+            s["img"] = info
+            n += 1
+            print(f"  ಚಿತ್ರ: {s['t'][:40]} → {info['of']} ({info['lic']})")
+        else:
+            s["img_tried"] = 1
+    return n
+
+
+def _run(path: Path, key: str) -> int:
+    if not path.exists():
+        return 0
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if os.environ.get("PHOTOS_REDO", "").lower() in ("yes", "y", "1", "true"):
+        for x in data.get(key, []):
+            x.pop("img_tried", None)
+    n = add_photos(data.get(key, []))
+    if n or any(x.get("img_tried") for x in data.get(key, [])):
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+    return n
+
+
+if __name__ == "__main__":
+    a = _run(NEWS_FILE, "stories")
+    b = _run(PKG_FILE, "packages")
+    total = len(json.loads(NEWS_FILE.read_text(encoding="utf-8"))["stories"])
+    have = sum(1 for s in json.loads(NEWS_FILE.read_text(encoding="utf-8"))["stories"] if s.get("img"))
+    print(f"ಹೊಸ ಚಿತ್ರ: ಸುದ್ದಿ {a}, ಪ್ಯಾಕೇಜ್ {b} | ಒಟ್ಟು {total} ಸುದ್ದಿಗಳಲ್ಲಿ {have} ಸುದ್ದಿಗೆ ಚಿತ್ರ ಇದೆ")

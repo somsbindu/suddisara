@@ -71,7 +71,8 @@ Rules:
 - Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees. Standard Kannada newspaper spellings (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಐರೋಪ್ಯ ಒಕ್ಕೂಟ).
 - When a Kannada case ending follows a word that ends in ್ (ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ.
 - place: the dateline city in Kannada; place_en: the same city in English, spelled as in the sources.
-- If the sources are opinion pieces or have too few facts for a package, set skip=true."""
+- If the sources are opinion pieces or have too few facts for a package, set skip=true.
+- wiki: the exact English Wikipedia article title of the one person, place or organisation this package is mainly about (e.g. "Antonio Guterres", "European Union"); empty string if none. It is used only to find a file photo."""
 
 WRITE_SCHEMA = {
     "type": "object",
@@ -105,8 +106,9 @@ WRITE_SCHEMA = {
         "background": {"type": "array", "items": {"type": "string"}},
         "why": {"type": "array", "items": {"type": "string"}},
         "next": {"type": "array", "items": {"type": "string"}},
+        "wiki": {"type": "string"},
     },
-    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next"],
+    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next", "wiki"],
     "additionalProperties": False,
 }
 
@@ -180,6 +182,7 @@ def write(group: list[dict], sec: str) -> dict | None:
         "timeline": res["timeline"], "voices": res["voices"], "background": res["background"],
         "why": res["why"], "next": res["next"],
         "src": sorted({c["source"] for c in group}), "en": [c["title"] for c in group][:6], "words": words,
+        **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
     }
 
 
@@ -210,6 +213,11 @@ def main() -> int:
             print(f"  ✓ {pkg['t']} ({pkg['words']} ಪದಗಳು, {len(pkg['src'])} ಮೂಲ)")
         time.sleep(1)
     if new:
+        try:  # ವಿಕಿಮೀಡಿಯಾ ಸಂಗ್ರಹ ಚಿತ್ರ (ಖರ್ಚಿಲ್ಲ)
+            import photos
+            photos.add_photos(new)
+        except Exception as e:
+            print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
         pk = sorted(new + data["packages"], key=lambda x: x["at"], reverse=True)[:KEEP]
         u.save_json(PKG_FILE, {"updated": datetime.now(u.IST).isoformat(timespec="seconds"), "packages": pk})
     pin, pout = u.PRICES.get(u.MODEL, (0.0, 0.0))

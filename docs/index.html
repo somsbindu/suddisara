@@ -160,6 +160,13 @@ footer p{margin:6px 0 0;max-width:640px}
 .hc.pk .hs{background:var(--c);border-left:0}
 .pcard .hc.sm{margin-bottom:10px}
 .hc.sm{margin:0;padding:4cqi 5cqi}.hc.sm .hs{font-size:7cqi;padding:1cqi 3cqi}.hc.sm .ht{font-size:10.5cqi;-webkit-line-clamp:3}.hc.sm .hf{display:none}
+.ph{margin:14px 0 20px}
+.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e8e4dc}
+.ph figcaption{font:500 13px/1.5 "Noto Sans Kannada",sans-serif;color:#666;margin-top:6px}
+.ph figcaption a{color:inherit}
+.ph.sm{position:relative;margin:0}
+.ph.sm .pt{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/1.4 "Noto Sans Kannada",sans-serif;padding:2px 6px}
+.pcard .ph.sm{margin-bottom:10px}
 .list .card.th{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;align-items:start}
 @media (max-width:520px){.list .card.th{grid-template-columns:110px 1fr}}
 </style>
@@ -207,7 +214,14 @@ function home(){
   ${pkgBlock()}${topHtml}<div class="blocks">${blocks}</div>`;
 }
 
-function tcard(s){return card(s).replace('<a class="card"','<a class="card th"').replace('"><div class="meta">',`">${hcard(s.t,s.sec,"",false,true)}<div><div class="meta">`).replace(/<\/a>$/,"</div></a>")}
+function wimg(x){const i=x&&x.img;return i&&/^https:\/\/upload\.wikimedia\.org\//.test(i.u||"")?i:null}
+function photo(x,foot,pkg=false,small=false){const i=wimg(x);if(!i)return hcard(x.t,x.sec,foot,pkg,small);
+const img=`<img src="${esc(i.u)}" alt="${esc(i.of||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+if(small)return `<div class="ph sm">${img}<span class="pt">ಸಂಗ್ರಹ ಚಿತ್ರ</span></div>`;
+const pg=/^https:\/\/commons\.wikimedia\.org\//.test(i.page||"")?i.page:"";
+const lic=pg?`<a href="${esc(pg)}" target="_blank" rel="noopener">${esc(i.lic)}</a>`:esc(i.lic);
+return `<figure class="ph">${img}<figcaption>ಸಂಗ್ರಹ ಚಿತ್ರ${i.of?": "+esc(i.of):""} · ಚಿತ್ರ: ${esc(i.by||"ಅಜ್ಞಾತ")}, ${lic} (ವಿಕಿಮೀಡಿಯಾ ಕಾಮನ್ಸ್)</figcaption></figure>`}
+function tcard(s){return card(s).replace('<a class="card"','<a class="card th"').replace('"><div class="meta">',`">${photo(s,"",false,true)}<div><div class="meta">`).replace(/<\/a>$/,"</div></a>")}
 function section(k){const l=sorted().filter(s=>s.sec===k);return `<div class="head"><h2>${esc(SN[k])}</h2><span class="meta">${l.length} ಸುದ್ದಿಗಳು</span></div><div class="list">${l.map(tcard).join("")||'<p class="empty">ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.</p>'}</div>`}
 
 function results(q){const ql=q.toLowerCase();const l=sorted().filter(s=>(s.t+" "+s.body.join(" ")+" "+s.dl).toLowerCase().includes(ql));return `<div class="head"><h2>“${esc(q)}”</h2><span class="meta">${l.length} ಫಲಿತಾಂಶಗಳು</span></div><div class="list">${l.map(tcard).join("")||'<p class="empty">ಯಾವುದೇ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ.</p>'}</div>`}
@@ -217,7 +231,7 @@ function story(id){
   const rel=sorted().filter(x=>x.sec===s.sec&&x.id!==s.id).slice(0,4);
   return `<article><a class="back" href="#${esc(s.sec)}">← ${esc(SN[s.sec]||"")}</a><div class="meta">${s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':""}<span class="chip">${esc(SN[s.sec]||"")}</span></div>
   <h2>${esc(s.t)}</h2><div class="meta"><span class="dl">${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span></div>
-  ${hcard(s.t,s.sec,`${s.dl} · ${stamp(T(s))}`)}
+  ${photo(s,`${s.dl} · ${stamp(T(s))}`)}
   <div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
   <div class="tools"><button class="pri" id="cp">ಸುದ್ದಿ ನಕಲಿಸಿ</button><button id="cpt">ಶೀರ್ಷಿಕೆ ಮಾತ್ರ</button></div>
   <div class="src">ಮೂಲ: ${esc((s.src||[]).join(", "))}</div>
@@ -227,7 +241,7 @@ function story(id){
 
 const PK=p=>new Date(p.at);
 const pkSorted=()=>[...pk.packages].sort((a,b)=>PK(b)-PK(a));
-function pcard(p){return `<a class="pcard" href="#pkg-${esc(p.id)}">${hcard(p.t,p.sec,"",true,true)}<span class="tag">ಸುದ್ದಿ ಸಮಗ್ರ</span> <span class="meta" style="display:inline-flex">${esc(SN[p.sec]||"")} · ${esc(ago(PK(p)))}</span><h4>${esc(p.t)}</h4><p>${esc(p.sub)}</p></a>`}
+function pcard(p){return `<a class="pcard" href="#pkg-${esc(p.id)}">${photo(p,"",true,true)}<span class="tag">ಸುದ್ದಿ ಸಮಗ್ರ</span> <span class="meta" style="display:inline-flex">${esc(SN[p.sec]||"")} · ${esc(ago(PK(p)))}</span><h4>${esc(p.t)}</h4><p>${esc(p.sub)}</p></a>`}
 function pkgBlock(){const l=pkSorted();if(!l.length)return "";return `<section class="pkgblk"><h3>ಸುದ್ದಿ ಸಮಗ್ರ<a href="#samagra">ಎಲ್ಲವೂ (${l.length}) →</a></h3><div class="pkgcards">${l.slice(0,3).map(pcard).join("")}</div></section>`}
 function pkgList(){const l=pkSorted();return `<div class="head"><h2>ಸುದ್ದಿ ಸಮಗ್ರ</h2><span class="meta">ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿಗಳು, ಒಂದೇ ಕಡೆ ಸಂಪೂರ್ಣವಾಗಿ</span></div><div class="list">${l.map(pcard).join("")||'<p class="empty">ಇನ್ನೂ ಪ್ಯಾಕೇಜ್ ಇಲ್ಲ.</p>'}</div>`}
 const paras=a=>(a||[]).map(x=>`<p>${esc(x)}</p>`).join("");
@@ -244,7 +258,7 @@ function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return `<p cla
   return `<article class="pkg"><a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a><div><span class="kicker">ಸುದ್ದಿ ಸಮಗ್ರ</span></div>
   <h2>${esc(p.t)}</h2><p class="sub">${esc(p.sub)}</p>
   <div class="meta"><span class="dl">${esc(p.dl)}</span><span>${esc(stamp(PK(p)))} IST</span><span>${p.words||""} ಪದಗಳು</span></div>
-  ${hcard(p.t,p.sec,`${p.dl} · ${stamp(PK(p))}`,true)}
+  ${photo(p,`${p.dl} · ${stamp(PK(p))}`,true)}
   ${sec("ಏನಾಗಿದೆ",`<div class="body">${paras(p.what)}</div>`)}
   ${sec("ಮುಖ್ಯಾಂಶಗಳು",p.keys.length?`<ul class="keys">${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`:"")}
   ${sec("ಘಟನಾವಳಿ",p.timeline.length?`<ol class="tl">${p.timeline.map(x=>`<li><b>${esc(x.d)}</b>${esc(x.e)}</li>`).join("")}</ol>`:"")}
