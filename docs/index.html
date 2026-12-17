@@ -148,6 +148,21 @@ footer p{margin:6px 0 0;max-width:640px}
 .pkg .vc{margin:0 0 12px;padding:12px 16px;border:1px solid var(--line);font-size:17px;line-height:1.75}
 .pkg .vc b{display:block;font-size:15px;color:var(--mute)}
 </style>
+<style>
+/* ತಲೆಬರಹದ ಕಾರ್ಡ್: ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಬರೆಯುವ ಚಿತ್ರ, ಖರ್ಚಿಲ್ಲ */
+.hc{--c:#c8102e;container-type:inline-size;position:relative;aspect-ratio:16/9;background:var(--c);background-image:linear-gradient(135deg,rgba(255,255,255,.10) 0 40%,rgba(0,0,0,.22) 100%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:5.5cqi 6cqi;overflow:hidden;margin:14px 0 20px}
+.hc .hs{align-self:flex-start;background:rgba(0,0,0,.28);font:700 3cqi/1.3 "Noto Sans Kannada",sans-serif;padding:.5cqi 2cqi;border-left:1cqi solid #fff}
+.hc .ht{font:800 6.2cqi/1.32 "Noto Serif Kannada",serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.hc .hf{display:flex;justify-content:space-between;align-items:center;gap:3cqi;font:500 2.7cqi/1.3 "Noto Sans Kannada",sans-serif;border-top:2px solid rgba(255,255,255,.55);padding-top:2cqi}
+.hc .hf b{font:800 3.6cqi/1 "Noto Serif Kannada",serif;display:flex;align-items:center;gap:1.4cqi}
+.hc .hf b i{font-style:normal;background:#fff;color:var(--c);width:5cqi;height:5cqi;display:grid;place-items:center;font-size:3.4cqi}
+.hc.pk{background-color:#14110f;border-top:1.4cqi solid var(--c)}
+.hc.pk .hs{background:var(--c);border-left:0}
+.pcard .hc.sm{margin-bottom:10px}
+.hc.sm{margin:0;padding:4cqi 5cqi}.hc.sm .hs{font-size:7cqi;padding:1cqi 3cqi}.hc.sm .ht{font-size:10.5cqi;-webkit-line-clamp:3}.hc.sm .hf{display:none}
+.list .card.th{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;align-items:start}
+@media (max-width:520px){.list .card.th{grid-template-columns:110px 1fr}}
+</style>
 <footer><div class="wrap"><div><b>ಸುದ್ದಿಸಾರ</b><p>ವೈಯಕ್ತಿಕ ಬಳಕೆಗಾಗಿ ರೂಪಿಸಿದ ಕನ್ನಡ ಸುದ್ದಿ ಸಂಸ್ಥೆ. ಪ್ರತಿಷ್ಠಿತ ಸುದ್ದಿ ಮೂಲಗಳ ವರದಿಗಳನ್ನು ಆಧರಿಸಿ ಕನ್ನಡದಲ್ಲಿ ಹೊಸದಾಗಿ ಬರೆದ ಸುದ್ದಿಗಳು; ಪ್ರತಿ ಸುದ್ದಿಯ ಕೆಳಗೆ ಮೂಲಗಳನ್ನು ಸೂಚಿಸಲಾಗಿದೆ.</p></div><p id="count"></p></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -175,6 +190,8 @@ function tickClock(){$("#today").textContent=`${longDate(new Date())} · ${hm(ne
 
 function navHtml(cur){return `<a href="#" ${!cur?'aria-current="page"':""}>ಮುಖಪುಟ</a>`+(pk.packages.length?`<a href="#samagra" ${cur==="samagra"?'aria-current="page"':""}>ಸುದ್ದಿ ಸಮಗ್ರ</a>`:"")+SECS.filter(([k])=>data.stories.some(s=>s.sec===k)).map(([k,n])=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`).join("")}
 
+const SC={karnataka:"#a3161f",desha:"#c2410c",videsha:"#1d4e89",vanijya:"#0f766e",kride:"#15803d",vijnana:"#5b21b6",cinema:"#9d174d",arogya:"#0e7490",vishesha:"#7c4a12"};
+function hcard(t,sec,foot,pkg=false,small=false){return `<div class="hc${pkg?" pk":""}${small?" sm":""}" style="--c:${SC[sec]||"#c8102e"}" aria-hidden="true"><span class="hs">${pkg?"ಸುದ್ದಿ ಸಮಗ್ರ · ":""}${esc(SN[sec]||"ಸುದ್ದಿ")}</span><div class="ht">${esc(t)}</div><div class="hf"><b><i>ಸು</i>ಸುದ್ದಿಸಾರ</b><span>${esc(foot)}</span></div></div>`}
 function card(s,ex=true){return `<a class="card" href="#story-${esc(s.id)}"><div class="meta">${s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':""}<span>${esc(s.dl)}</span><span>${esc(ago(T(s)))}</span></div><h4>${esc(s.t)}</h4>${ex?`<p>${esc(s.body[0])}</p>`:""}</a>`}
 
 function home(){
@@ -190,15 +207,17 @@ function home(){
   ${pkgBlock()}${topHtml}<div class="blocks">${blocks}</div>`;
 }
 
-function section(k){const l=sorted().filter(s=>s.sec===k);return `<div class="head"><h2>${esc(SN[k])}</h2><span class="meta">${l.length} ಸುದ್ದಿಗಳು</span></div><div class="list">${l.map(s=>card(s)).join("")||'<p class="empty">ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.</p>'}</div>`}
+function tcard(s){return card(s).replace('<a class="card"','<a class="card th"').replace('"><div class="meta">',`">${hcard(s.t,s.sec,"",false,true)}<div><div class="meta">`).replace(/<\/a>$/,"</div></a>")}
+function section(k){const l=sorted().filter(s=>s.sec===k);return `<div class="head"><h2>${esc(SN[k])}</h2><span class="meta">${l.length} ಸುದ್ದಿಗಳು</span></div><div class="list">${l.map(tcard).join("")||'<p class="empty">ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.</p>'}</div>`}
 
-function results(q){const ql=q.toLowerCase();const l=sorted().filter(s=>(s.t+" "+s.body.join(" ")+" "+s.dl).toLowerCase().includes(ql));return `<div class="head"><h2>“${esc(q)}”</h2><span class="meta">${l.length} ಫಲಿತಾಂಶಗಳು</span></div><div class="list">${l.map(s=>card(s)).join("")||'<p class="empty">ಯಾವುದೇ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ.</p>'}</div>`}
+function results(q){const ql=q.toLowerCase();const l=sorted().filter(s=>(s.t+" "+s.body.join(" ")+" "+s.dl).toLowerCase().includes(ql));return `<div class="head"><h2>“${esc(q)}”</h2><span class="meta">${l.length} ಫಲಿತಾಂಶಗಳು</span></div><div class="list">${l.map(tcard).join("")||'<p class="empty">ಯಾವುದೇ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ.</p>'}</div>`}
 
 function story(id){
   const s=data.stories.find(x=>x.id===id);if(!s)return `<p class="empty">ಈ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#">← ಮುಖಪುಟ</a></p>`;
   const rel=sorted().filter(x=>x.sec===s.sec&&x.id!==s.id).slice(0,4);
   return `<article><a class="back" href="#${esc(s.sec)}">← ${esc(SN[s.sec]||"")}</a><div class="meta">${s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':""}<span class="chip">${esc(SN[s.sec]||"")}</span></div>
   <h2>${esc(s.t)}</h2><div class="meta"><span class="dl">${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span></div>
+  ${hcard(s.t,s.sec,`${s.dl} · ${stamp(T(s))}`)}
   <div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
   <div class="tools"><button class="pri" id="cp">ಸುದ್ದಿ ನಕಲಿಸಿ</button><button id="cpt">ಶೀರ್ಷಿಕೆ ಮಾತ್ರ</button></div>
   <div class="src">ಮೂಲ: ${esc((s.src||[]).join(", "))}</div>
@@ -208,7 +227,7 @@ function story(id){
 
 const PK=p=>new Date(p.at);
 const pkSorted=()=>[...pk.packages].sort((a,b)=>PK(b)-PK(a));
-function pcard(p){return `<a class="pcard" href="#pkg-${esc(p.id)}"><span class="tag">ಸುದ್ದಿ ಸಮಗ್ರ</span> <span class="meta" style="display:inline-flex">${esc(SN[p.sec]||"")} · ${esc(ago(PK(p)))}</span><h4>${esc(p.t)}</h4><p>${esc(p.sub)}</p></a>`}
+function pcard(p){return `<a class="pcard" href="#pkg-${esc(p.id)}">${hcard(p.t,p.sec,"",true,true)}<span class="tag">ಸುದ್ದಿ ಸಮಗ್ರ</span> <span class="meta" style="display:inline-flex">${esc(SN[p.sec]||"")} · ${esc(ago(PK(p)))}</span><h4>${esc(p.t)}</h4><p>${esc(p.sub)}</p></a>`}
 function pkgBlock(){const l=pkSorted();if(!l.length)return "";return `<section class="pkgblk"><h3>ಸುದ್ದಿ ಸಮಗ್ರ<a href="#samagra">ಎಲ್ಲವೂ (${l.length}) →</a></h3><div class="pkgcards">${l.slice(0,3).map(pcard).join("")}</div></section>`}
 function pkgList(){const l=pkSorted();return `<div class="head"><h2>ಸುದ್ದಿ ಸಮಗ್ರ</h2><span class="meta">ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿಗಳು, ಒಂದೇ ಕಡೆ ಸಂಪೂರ್ಣವಾಗಿ</span></div><div class="list">${l.map(pcard).join("")||'<p class="empty">ಇನ್ನೂ ಪ್ಯಾಕೇಜ್ ಇಲ್ಲ.</p>'}</div>`}
 const paras=a=>(a||[]).map(x=>`<p>${esc(x)}</p>`).join("");
@@ -225,6 +244,7 @@ function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return `<p cla
   return `<article class="pkg"><a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a><div><span class="kicker">ಸುದ್ದಿ ಸಮಗ್ರ</span></div>
   <h2>${esc(p.t)}</h2><p class="sub">${esc(p.sub)}</p>
   <div class="meta"><span class="dl">${esc(p.dl)}</span><span>${esc(stamp(PK(p)))} IST</span><span>${p.words||""} ಪದಗಳು</span></div>
+  ${hcard(p.t,p.sec,`${p.dl} · ${stamp(PK(p))}`,true)}
   ${sec("ಏನಾಗಿದೆ",`<div class="body">${paras(p.what)}</div>`)}
   ${sec("ಮುಖ್ಯಾಂಶಗಳು",p.keys.length?`<ul class="keys">${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`:"")}
   ${sec("ಘಟನಾವಳಿ",p.timeline.length?`<ol class="tl">${p.timeline.map(x=>`<li><b>${esc(x.d)}</b>${esc(x.e)}</li>`).join("")}</ol>`:"")}
