@@ -8,6 +8,9 @@ import update_news as u
 WORD = os.environ.get("DEBUG_WORD", "squash").lower()
 cands = u.fetch_candidates(u.load_json(u.FEEDS_FILE, {"feeds": []}), {})
 c = next((x for x in cands if WORD in x["title"].lower()), None)
+print("ಒಟ್ಟು ತಲೆಬರಹ:", len(cands))
+if not c:
+    c = next((x for x in cands if x["source"] == "The Hindu"), cands[0] if cands else None)
 if not c:
     print("ಸಿಗಲಿಲ್ಲ"); sys.exit()
 print("ಸುದ್ದಿ:", c["title"], "|", c["source"])
