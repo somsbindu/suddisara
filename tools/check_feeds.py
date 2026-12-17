@@ -17,6 +17,7 @@ for u in urls:
         row["type"] = r.headers.get("content-type", "")[:60]
         p = feedparser.parse(r.content)
         row["items"] = len(p.entries)
+        row["raw_head"] = r.text[:4000]
         import re as _re
         stamps = sorted(m for e in p.entries for m in _re.findall(r"(20\d{12})/?$", e.get("link", "")))
         row["link_stamps"] = [stamps[0], stamps[-1]] if stamps else None

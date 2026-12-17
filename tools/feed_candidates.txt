@@ -1,4 +1,7 @@
-# ಪರೀಕ್ಷಿಸಬೇಕಾದ RSS ವಿಳಾಸಗಳು, ಒಂದು ಸಾಲಿಗೆ ಒಂದು. ನಂತರ Actions ನಲ್ಲಿ "ಮೂಲಗಳ ಪರೀಕ್ಷೆ" ಓಡಿಸಿ (ಉಚಿತ).
-# 17 ಡಿಸೆಂಬರ್ 2026: ANI ಫೀಡ್ ಸಿಗುತ್ತದೆ ಆದರೆ 24 ನವೆಂಬರ್ ನಂತರ ಹೊಸ ಸುದ್ದಿ ಇಲ್ಲ; ಲೇಖನ ಪುಟಗಳು ಓದಲು ಬಿಡುವುದಿಲ್ಲ.
-# PTI (ptinews.com) ಸಾರ್ವಜನಿಕ RSS ಇಲ್ಲ. IANS (ianslive.in) ಸುದ್ದಿ RSS ಇಲ್ಲ, ವಿಡಿಯೋ ಫೀಡ್ ಮಾತ್ರ.
-https://aninews.in/rss/feed/category/national.xml
+# ANI: ನಿಯಮ ಮತ್ತು ಸೈಟ್‌ಮ್ಯಾಪ್
+https://www.aninews.in/robots.txt
+https://www.aninews.in/sitemap.xml
+https://www.aninews.in/news-sitemap.xml
+https://www.aninews.in/sitemap_index.xml
+https://www.aninews.in/
+https://www.aninews.in/rss-feed/
