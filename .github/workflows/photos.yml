@@ -6,6 +6,9 @@ on:
       redo:
         description: "ಹಿಂದೆ ಸಿಗದ ಸುದ್ದಿಗಳಿಗೂ ಮತ್ತೆ ಹುಡುಕಬೇಕೇ? (yes/no)"
         default: "no"
+      debug:
+        description: "ವಿವರ ತೋರಿಸಬೇಕೇ? (1/0)"
+        default: "0"
 
 permissions:
   contents: write
@@ -29,6 +32,7 @@ jobs:
       - name: ಚಿತ್ರ ಹುಡುಕಿ (ಖರ್ಚಿಲ್ಲ)
         env:
           PHOTOS_REDO: ${{ inputs.redo }}
+          PHOTOS_DEBUG: ${{ inputs.debug }}
         run: python photos.py
       - name: ಉಳಿಸಿ
         run: |

@@ -23,7 +23,7 @@ PKG_FILE = ROOT / "docs" / "samagra.json"
 UA = {"User-Agent": "SuddisaraBot/1.0 (https://github.com/somsbindu/suddisara; personal Kannada news site)"}
 WIKI = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
-OK_LIC = re.compile(r"^(cc[ -]by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-)", re.I)
+OK_LIC = re.compile(r"^(cc[ -]by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-|godl|gfdl|attribution)", re.I)
 BAD_LIC = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
 BAD_FILE = re.compile(r"logo|signature|icon|seal|emblem|coat_of_arms|wordmark|locator|location|blank|flag|map|orthographic|projection|globe|\.svg$|\.gif$|\.tif|diagram|outline", re.I)
 # ದೇಶ, ಖಂಡ, ಸಮುದ್ರ, ಜಿಲ್ಲೆ, ಸಾಮಾನ್ಯ ವಿಷಯಗಳ ಪುಟ ಬೇಡ (ಧ್ವಜ, ನಕ್ಷೆ, ಸಂಬಂಧವಿಲ್ಲದ ಚಿತ್ರ ಬರುತ್ತವೆ)
@@ -113,6 +113,7 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
         if "disambiguation" in (p.get("pageprops") or {}) or not p.get("pageimage"):
             continue
         desc = p.get("description", "")
+        dbg("ಪುಟ:", q, "→", p["title"], "|", desc, "|", p.get("pageimage"))
         if not good_title(p["title"], hint) or BAD_DESC.search(desc) or (not hint and CITY_DESC.search(desc)):
             continue
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
@@ -122,18 +123,29 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
     return None
 
 
+DEBUG = os.environ.get("PHOTOS_DEBUG") == "1"
+
+
+def dbg(*a):
+    if DEBUG:
+        print("    ·", *a)
+
+
 def commons_info(fname: str) -> dict | None:
     if BAD_FILE.search(fname):
+        dbg("ಕಡತ ಹೆಸರು ಬೇಡ:", fname)
         return None
     d = get(COMMONS, {"action": "query", "titles": "File:" + fname, "prop": "imageinfo",
                       "iiprop": "url|extmetadata|mime", "iiurlwidth": 960})
     pages = (d.get("query") or {}).get("pages", [])
     if not pages or pages[0].get("missing") or not pages[0].get("imageinfo"):
+        dbg("ಕಾಮನ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲ:", fname)
         return None  # ಕಾಮನ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲ (ವಿಕಿಪೀಡಿಯಾದ ನ್ಯಾಯಬಳಕೆ ಚಿತ್ರ): ಬಳಸುವಂತಿಲ್ಲ
     ii = pages[0]["imageinfo"][0]
     md = ii.get("extmetadata") or {}
     lic = clean((md.get("LicenseShortName") or {}).get("value", ""))
     if not lic or not OK_LIC.search(lic) or BAD_LIC.search(lic):
+        dbg("ಪರವಾನಗಿ ಸರಿಯಿಲ್ಲ:", fname, lic)
         return None
     if "image/" not in ii.get("mime", "image/"):
         return None
