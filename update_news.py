@@ -151,10 +151,44 @@ def parse_json_text(text: str) -> dict | None:
 _schema_ok = os.environ.get("SUDDI_JSON_SCHEMA", "0") == "1"  # ಮಾದರಿ json_schema ಒಪ್ಪದಿದ್ದರೆ False ಆಗುತ್ತದೆ
 
 
+
+# TensorFactory/DeepSeek 17-12-2026 ರಾತ್ರಿಯಿಂದ ಕನ್ನಡ ಪದಗಳ ಪಟ್ಟಿಯನ್ನು (array of strings) ಬರೆಯುವಾಗ ಉತ್ತರವನ್ನು
+# ಅರ್ಧಕ್ಕೆ ನಿಲ್ಲಿಸುತ್ತಿದೆ ("body":  x). ಹಾಗಾಗಿ ಅಂಥ ಪಟ್ಟಿಗಳನ್ನು ಖಾಲಿ ಸಾಲಿನಿಂದ ಬೇರ್ಪಡಿಸಿದ ಒಂದೇ ಪಠ್ಯವಾಗಿ ಕೇಳಿ,
+# ಬಂದ ನಂತರ ಮತ್ತೆ ಪಟ್ಟಿಯಾಗಿಸಲಾಗುತ್ತದೆ.
+def _flat_schema(sch):
+    if not isinstance(sch, dict):
+        return sch
+    if sch.get("type") == "array" and (sch.get("items") or {}).get("type") == "string":
+        return {"type": "string", "description": "one string; separate the items with a blank line"}
+    out = dict(sch)
+    if "properties" in sch:
+        out["properties"] = {k: _flat_schema(v) for k, v in sch["properties"].items()}
+    if "items" in sch:
+        out["items"] = _flat_schema(sch["items"])
+    return out
+
+
+def _unflat(val, sch):
+    if not isinstance(sch, dict):
+        return val
+    if sch.get("type") == "array" and (sch.get("items") or {}).get("type") == "string":
+        if isinstance(val, list):
+            return [str(x) for x in val]
+        if isinstance(val, str):
+            return [x.strip() for x in re.split(r"\n\s*\n|\n", val) if x.strip()]
+        return val
+    if isinstance(val, dict) and "properties" in sch:
+        return {k: _unflat(v, sch["properties"].get(k, {})) for k, v in val.items()}
+    if isinstance(val, list) and "items" in sch:
+        return [_unflat(x, sch["items"]) for x in val]
+    return val
+
+
 def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
     """OpenAI ಮಾದರಿಯ /chat/completions ಎಪಿಐಗೆ (ಉದಾ: TensorFactory) ಒಂದು ಕರೆ."""
     global _schema_ok
     key = os.environ.get("SUDDI_API_KEY", "").strip()  # ಅಂಟಿಸುವಾಗ ಬಂದ ಖಾಲಿ ಜಾಗ ತೆಗೆಯಿರಿ
+    orig_schema, schema = schema, _flat_schema(schema)
     user_msg = (
         user
         + "\n\nReply with ONE JSON object only, no other text, matching this JSON schema:\n"
@@ -210,6 +244,8 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
         if result is not None and missing:
             print(f"  ! ಉತ್ತರದಲ್ಲಿ ಕ್ಷೇತ್ರಗಳಿಲ್ಲ: {missing}")
             result = None
+        if result is not None:
+            result = _unflat(result, orig_schema)
         if result is None:
             if attempt < 2 and not json_retried:
                 # ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ ಅರ್ಧ ಅಥವಾ ಖಾಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ; ಒಮ್ಮೆ ಮತ್ತೆ ಕೇಳಿ
