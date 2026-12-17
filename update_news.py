@@ -446,7 +446,9 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
             f"Article text:\n{text or '(article text not available; use only the headline and summary)'}"
         )
     has_text = any("Article text:\n(article text not available" not in part for part in parts)
-    target = ("Length target: 300 to 400 Kannada words in 4 to 6 paragraphs." if has_text
+    target = (("Length target: 300 to 400 Kannada words in 5 or 6 paragraphs (aim for about 350). "
+               "The article text usually has enough: use all its relevant facts, figures, attributed quotes and background. "
+               "Go below 300 only if the article itself is short.") if has_text
               else "Length target: 100 to 200 Kannada words in 3 short paragraphs (only the headline and summary are available).")
     user = (
         f"{target}\n"
