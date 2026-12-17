@@ -324,6 +324,25 @@ PICK_SCHEMA = {
 }
 
 
+def _words(t: str) -> set[str]:
+    stop = {"the", "a", "an", "of", "in", "on", "for", "to", "and", "with", "at", "by", "from", "as", "is", "are", "after", "over", "says", "say"}
+    ws = {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 2 and w not in stop}
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in ws}
+
+
+def already_covered(group: list[dict], stories: list[dict]) -> bool:
+    """ಈ ಗುಂಪಿನ ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹ ಕಳೆದ 24 ಗಂಟೆಯಲ್ಲಿ ಬರೆದ ಸುದ್ದಿಯ ಮೂಲ ತಲೆಬರಹಕ್ಕೆ ತುಂಬಾ ಹೋಲಿದರೆ True."""
+    day = (datetime.now(IST) - timedelta(hours=24)).isoformat()
+    olds = [_words(t) for st in stories if st.get("at", "") >= day for t in st.get("en", [])]
+    for c in group:
+        a = _words(c["title"])
+        for b in olds:
+            common = len(a & b)
+            if common >= 4 and common / min(len(a), len(b)) >= 0.6:
+                return True
+    return False
+
+
 def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict] | None:
     lines = [
         f"[{i}] ({c['source']}; hint={c['sec_hint']}{'; ' + c['category'] if c['category'] else ''}) {c['title']}"
@@ -331,7 +350,7 @@ def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict] | 
         for i, c in enumerate(cands)
     ]
     user = (
-        f"Pick up to {MAX_NEW} events.\n\nHeadlines already on the site (Kannada):\n"
+        f"Pick up to {MAX_NEW} events.\n\nHeadlines already on the site (Kannada, with the English source headline where known). Do not pick any event in this list again, even from another newspaper, unless there is a clear new development:\n"
         + "\n".join(f"- {t}" for t in existing_titles[:40])
         + "\n\nFresh items:\n" + "\n".join(lines)
     )
@@ -494,6 +513,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         "t": res["t"].strip(),
         "body": body,
         "src": sorted({c["source"] for c in group}),
+        "en": [c["title"] for c in group][:4],  # ಮೂಲ ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹ: ಅದೇ ಘಟನೆ ಮತ್ತೆ ಬರೆಯದಂತೆ ಹೋಲಿಸಲು (ಸೈಟಿನಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ)
     }
 
 
@@ -540,12 +560,15 @@ def main() -> int:
     print(f"ಒಟ್ಟು ಹೊಸ ತಲೆಬರಹಗಳು: {len(cands)}")
     new_stories = []
     if cands:
-        picks = pick_stories(cands, [s["t"] for s in news["stories"]])
+        picks = pick_stories(cands, [s["t"] + (f" ({s['en'][0]})" if s.get("en") else "") for s in news["stories"]])
         if picks is None:
             note_error("ಸುದ್ದಿ ಆರಿಸುವ ಕರೆ ವಿಫಲ; ತಲೆಬರಹಗಳನ್ನು ಮುಂದಿನ ಓಟಕ್ಕೆ ಉಳಿಸಲಾಗಿದೆ.")
         print(f"ಆರಿಸಿದ ಸುದ್ದಿಗಳು: {len(picks or [])}")
         for p in picks or []:
             group = [cands[i] for i in p["items"]]
+            if already_covered(group, news["stories"] + new_stories):
+                print(f"  - ಈಗಾಗಲೇ ಇರುವ ಸುದ್ದಿ, ಬಿಡಲಾಗಿದೆ: {group[0]['title']}")
+                continue
             story = write_story(group, p)
             if story:
                 new_stories.append(story)
