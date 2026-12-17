@@ -1,3 +1,6 @@
 # ANI
 https://aninews.in/rss/feed/category/national.xml
+https://aninews.in/rss/feed/category/national/politics.xml
 https://aninews.in/rss/feed/category/world.xml
+https://aninews.in/rss/feed/category/business.xml
+https://aninews.in/rss/feed/category/sports.xml
