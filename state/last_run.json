@@ -1,11 +1,11 @@
 {
-"at": "2026-12-18T10:04:10+05:30",
+"at": "2026-12-18T11:02:28+05:30",
 "provider": "openai",
 "model": "deepseek/deepseek-v4-pro",
 "headlines": 90,
-"new_stories": 3,
-"tokens_in": 19132,
-"tokens_out": 8030,
-"cost_usd_estimate": 0.0409,
+"new_stories": 4,
+"tokens_in": 19329,
+"tokens_out": 9180,
+"cost_usd_estimate": 0.0446,
 "errors": []
 }
