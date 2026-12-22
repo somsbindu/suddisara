@@ -20,23 +20,27 @@ button,input{font:inherit}
 .pad{padding-block:34px 50px}
 .scroll{overflow-x:auto;scrollbar-width:none}
 /* ಮೇಲ್ಭಾಗ */
-header{background:var(--bg)}
-.nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.mast{display:flex;align-items:center;gap:18px 40px;padding-block:34px 26px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.24em;font:800 clamp(54px,18vw,90px)/1.15 var(--h)}
-.mark{width:1.4em;height:1.4em;flex:none;border-radius:.36em;background:var(--brand);color:var(--acc);display:grid;place-items:center;line-height:1}.mark i{font-style:normal;font-size:.83em}
-.when{font-size:18px;line-height:1.7;color:var(--mute)}.when b{color:var(--ink)}
-.find{display:flex;flex:1 1 280px;max-width:420px;margin-inline-start:auto}
-.find input{flex:1;font-size:18px;padding:0 14px;border:1px solid var(--line);border-inline-end:0;border-radius:10px 0 0 10px;background:var(--bg2);color:var(--ink);min-height:58px}
-.find button{background:var(--blk);color:#fff;border:0;border-radius:0 10px 10px 0;padding:0 22px;min-height:58px;cursor:pointer;font:600 19px var(--h)}
-#nav{display:flex;gap:6px;white-space:nowrap;padding-block:10px}
-#nav a{padding:0 17px;border-radius:99px;font:600 18px var(--h);min-height:48px;display:inline-flex;align-items:center;flex:none;background:var(--bg2)}
-#nav a[aria-current]{background:var(--brand);color:#fff}
-@media(max-width:640px){.mast{padding-block:22px 16px}.when{font-size:16px}.find{flex-basis:100%;max-width:none}}
+.strip{background:var(--bg2);border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px}
+.find{display:flex;flex:0 1 270px;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
+.find:focus-within{border-color:var(--brandt)}
+.find input{flex:1;font-size:16px;line-height:1.5;padding:0 12px;border:0;outline:0;background:none;color:var(--ink);height:42px}
+.find button{flex:none;width:44px;border:0;background:none;color:var(--brandt);display:grid;place-items:center;cursor:pointer}
+.mast{text-align:center;padding-block:24px 26px}
+.brand{display:inline-block;font:800 clamp(66px,20vw,112px)/1.5 var(--h);letter-spacing:-.01em;color:var(--brandt)}
+.tag{display:flex;align-items:center;justify-content:center;gap:18px;font-size:16px;line-height:1.5;color:var(--mute)}
+.tag::before,.tag::after{content:"";flex:1;height:1px;background:var(--line)}
+.tag b{color:var(--ink);font-weight:600}
+.nav{background:var(--blk);position:sticky;top:0;z-index:5}
+#nav{display:flex;white-space:nowrap}
+#nav a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:3px 13px 0;font:600 17.5px var(--h);color:#e6e6e2;border-bottom:3px solid transparent}
+#nav a:hover{color:var(--acc)}
+#nav a[aria-current]{color:#fff;border-color:var(--acc)}
+@media(max-width:640px){.clock{display:none}.strip .wrap{gap:10px}.strip{font-size:13.5px}.mast{padding-block:12px 16px}.find{flex-basis:145px}#today{white-space:nowrap}.tag{font-size:14px;gap:10px}}
 /* ಬಣ್ಣದ ಪಟ್ಟಿ: ಮುಖ್ಯ ಸುದ್ದಿ ಮತ್ತು ಸುದ್ದಿಯ ತಲೆ */
 .band{background:var(--brand);color:#fff}
 .band .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center;padding-block:36px}
-.band h2{font-size:clamp(29px,4.2vw,46px);font-weight:800;line-height:1.18;margin:10px 0 14px;text-wrap:balance}
+.band h2{font-size:clamp(27px,3.5vw,40px);font-weight:700;line-height:1.28;margin:16px 0 14px;text-wrap:balance}
 .band p{margin:0;font-size:17.5px}
 .band .cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .band .meta{color:#fff}.band .desk{color:var(--acc)}
@@ -128,11 +132,10 @@ footer b{color:#fff;font:800 25px/1 var(--h)}footer p{margin:8px 0 0;max-width:6
 </style>
 </head>
 <body>
-<header><div class="wrap mast">
-<a class="brand" href="#"><span class="mark" aria-hidden="true"><i>ಸು</i></span>ಸುದ್ದಿಸಾರ</a>
-<div class="when"><span id="today">&nbsp;</span><br>ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: <b id="upd">—</b></div>
-<form class="find" id="find" role="search"><input id="q" type="search" placeholder="ಸುದ್ದಿ ಹುಡುಕಿ" aria-label="ಸುದ್ದಿ ಹುಡುಕಿ"><button>ಹುಡುಕು</button></form>
-</div>
+<header>
+<div class="strip"><div class="wrap"><span><span id="today">&nbsp;</span><span class="clock" id="clock"></span></span>
+<form class="find" id="find" role="search"><input id="q" type="search" placeholder="ಹುಡುಕಿ" aria-label="ಸುದ್ದಿ ಹುಡುಕಿ"><button aria-label="ಹುಡುಕು"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 5 5"/></svg></button></form></div></div>
+<div class="wrap mast"><a class="brand" href="#">ಸುದ್ದಿಸಾರ</a><div class="tag"><span>ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: <b id="upd">—</b></span></div></div>
 </header>
 <div class="nav"><nav class="wrap scroll" id="nav" aria-label="ವಿಭಾಗಗಳು"></nav></div>
 <main id="app"><p class="wrap pad">ಸುದ್ದಿಗಳನ್ನು ತರಲಾಗುತ್ತಿದೆ…</p></main>
@@ -160,7 +163,7 @@ const words=s=>s.body.join(" ").split(/\s+/).filter(Boolean).length;
 const T=s=>new Date(s.at);
 const sorted=()=>[...data.stories].sort((a,b)=>T(b)-T(a));
 
-function tickClock(){$("#today").textContent=`${longDate(new Date())} · ${hm(new Date())} IST`}
+function tickClock(){$("#today").textContent=longDate(new Date());$("#clock").textContent=` · ${hm(new Date())} IST`}
 
 function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`;
   return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+SECS.filter(([k])=>data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
