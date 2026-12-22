@@ -51,6 +51,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SUDDI_EFFORT: medium
           SUDDI_MAX_STORIES: "6"
+          SUDDI_MAX_VIEWS: "2"      # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಎಷ್ಟು ವಿವಾದದ ಸುದ್ದಿಗೆ 'ಎರಡು ನೋಟ' (0 = ಬೇಡ)
           SUDDI_AUTO: ${{ inputs.auto }}
         run: python update_news.py
 

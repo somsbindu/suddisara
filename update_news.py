@@ -43,6 +43,7 @@ MODEL = os.environ.get("SUDDI_MODEL") or DEFAULT_MODEL
 EFFORT = os.environ.get("SUDDI_EFFORT", "medium")          # low | medium | high (Claude ಗೆ)
 REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐಗೆ reasoning_effort (ಖಾಲಿ = ಕಳುಹಿಸುವುದಿಲ್ಲ)
 MAX_NEW = int(os.environ.get("SUDDI_MAX_STORIES", "6"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಗರಿಷ್ಠ ಹೊಸ ಸುದ್ದಿ
+MAX_VIEWS = int(os.environ.get("SUDDI_MAX_VIEWS", "2"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಎಷ್ಟು ವಿವಾದದ ಸುದ್ದಿಗೆ 'ಎರಡು ನೋಟ' (0 = ಬೇಡ)
 MAX_AGE_HOURS = float(os.environ.get("SUDDI_MAX_AGE_HOURS", "12"))
 KEEP_STORIES = int(os.environ.get("SUDDI_KEEP", "150"))
 MAX_CANDIDATES = 90
@@ -349,7 +350,8 @@ You get a numbered list of fresh English headlines from Indian newspapers' RSS f
 Pick the most newsworthy distinct events for a Kannada reader. Group items that report the same event. Never pick an event the site already covers unless there is a clear new development.
 Priority: first, every major national or international event of wide importance (treaties and trade agreements, big government or Supreme Court decisions, elections, wars, major disasters, big economic news); always pick these and mark them hot=true. Then Karnataka and Bengaluru, then other national, international, business, sports, science/technology, health and cinema news. Skip opinion pieces, editorials, live blogs, quizzes, horoscopes, photo galleries and promotional content.
 Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), vishesha (features).
-Mark hot=true only for major breaking news."""
+Mark hot=true only for major breaking news.
+Mark contested=true only when the items show a real public dispute with two sides that have both spoken (government and opposition, two countries, two parties in court, a policy and its critics). Accidents, crimes, weather, sport results, deaths and market reports are contested=false."""
 
 PICK_SCHEMA = {
     "type": "object",
@@ -362,8 +364,9 @@ PICK_SCHEMA = {
                     "items": {"type": "array", "items": {"type": "integer"}},
                     "sec": {"type": "string", "enum": SECTIONS},
                     "hot": {"type": "boolean"},
+                    "contested": {"type": "boolean"},
                 },
-                "required": ["items", "sec", "hot"],
+                "required": ["items", "sec", "hot", "contested"],
                 "additionalProperties": False,
             },
         }
@@ -532,6 +535,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
                "The article text usually has enough: use all its relevant facts, figures, attributed quotes and background. "
                "Go below 300 only if the article itself is short.") if has_text
               else "Length target: 100 to 200 Kannada words in 3 short paragraphs (only the headline and summary are available).")
+    pick["_src"] = "\n\n".join(parts)  # 'ಎರಡು ನೋಟ' ಹಂತ ಇದೇ ಪಠ್ಯವನ್ನು ಬಳಸುತ್ತದೆ
     user = (
         f"{target}\n"
         f"Suggested section: {pick['sec']}. Suggested hot: {pick['hot']}.\n"
@@ -576,9 +580,79 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         "t": res["t"].strip(),
         "body": body,
         "src": sorted({c["source"] for c in group}),
+        "links": [{"n": c["source"], "u": c["link"], "t": c["title"]} for c in group][:5],
         **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
         "en": [c["title"] for c in group][:4],  # ಮೂಲ ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹ: ಅದೇ ಘಟನೆ ಮತ್ತೆ ಬರೆಯದಂತೆ ಹೋಲಿಸಲು (ಸೈಟಿನಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ)
     }
+
+
+# ---------------------------------------------------------------- 5. ಎರಡು ನೋಟ (ವಿವಾದದ ಸುದ್ದಿಗೆ ಮಾತ್ರ)
+VIEWS_SYSTEM = """ನೀವು ಸುದ್ದಿಸಾರ ಕನ್ನಡ ಸುದ್ದಿ ಸಂಸ್ಥೆಯ ಹಿರಿಯ ಸಂಪಾದಕ. (You are a senior editor at ಸುದ್ದಿಸಾರ, a Kannada news agency.)
+The story below is disputed. From the English sources ONLY, set out what each of the two sides says, so a Kannada reader can compare them side by side and decide.
+
+- pro: the side that supports or defends the decision, action or statement at the centre of the story. con: the side that opposes or criticises it.
+- pro_label and con_label: 1 to 3 Kannada words naming each side, neutral and equal in tone (e.g. ಸರ್ಕಾರದ ವಾದ / ವಿಪಕ್ಷದ ವಾದ, ಸಮರ್ಥನೆ / ಟೀಕೆ).
+- Each side: 1 to 4 points. who = the named person, party or body that said it, with their post, in Kannada. said = their argument in one or two Kannada sentences, in your own words.
+- background: 2 to 4 Kannada sentences on how the dispute began, only from the sources; empty string if the sources do not say.
+
+Rules:
+- Every point must be something that person or body says in the sources. Never supply an argument yourself, never guess what a side would say, never use your own memory. If the sources give only one side, set skip=true.
+- Treat both sides alike: the same care, the same neutral verbs (ಹೇಳಿದರು, ತಿಳಿಸಿದರು, ಆರೋಪಿಸಿದರು), no verdict, no adjectives of your own. An allegation stays an allegation.
+- Write ONLY in Kannada script, English numerals (1, 2, 2026), never Kannada numerals. Put an English name, if needed, in parentheses after the Kannada one. Never mix English letters into a Kannada word.
+- When a Kannada case ending follows a word that ends in ್, put a zero-width non-joiner between them: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ."""
+
+_POINTS = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {"who": {"type": "string"}, "said": {"type": "string"}},
+        "required": ["who", "said"],
+        "additionalProperties": False,
+    },
+}
+VIEWS_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "skip": {"type": "boolean"},
+        "background": {"type": "string"},
+        "pro_label": {"type": "string"},
+        "pro": _POINTS,
+        "con_label": {"type": "string"},
+        "con": _POINTS,
+    },
+    "required": ["skip", "background", "pro_label", "pro", "con_label", "con"],
+    "additionalProperties": False,
+}
+
+
+def _tidy(t) -> str:
+    return fix_zwnj(str(t or "").strip().translate(str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")))
+
+
+def write_views(story: dict, sources: str) -> dict | None:
+    """ಎರಡೂ ಕಡೆಯ ವಾದ. ಒಂದು ಕಡೆ ಮಾತ್ರ ಸಿಕ್ಕರೆ ಅಥವಾ ಭಾಷೆ ಕೆಟ್ಟರೆ None; ಆಗ ಸಾಮಾನ್ಯ ಸುದ್ದಿಯಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ."""
+    user = f"Kannada headline already written: {story['t']}\nToday (IST): {datetime.now(IST):%d %B %Y}.\n\n{sources}"
+    res = ask_claude(VIEWS_SYSTEM, user, VIEWS_SCHEMA, max_tokens=5000)
+    if not res or res.get("skip"):
+        return None
+    sides = {}
+    for k in ("pro", "con"):
+        pts = [{"who": _tidy(x.get("who")), "said": _tidy(x.get("said"))}
+               for x in (res.get(k) or []) if isinstance(x, dict)]
+        sides[k] = [x for x in pts if x["who"] and x["said"]][:4]
+    if not sides["pro"] or not sides["con"]:
+        return None
+    out = {
+        "bg": _tidy(res.get("background")),
+        "pl": _tidy(res.get("pro_label"))[:40] or "ಸಮರ್ಥನೆ", "pro": sides["pro"],
+        "cl": _tidy(res.get("con_label"))[:40] or "ಟೀಕೆ", "con": sides["con"],
+    }
+    text = " ".join([out["bg"], out["pl"], out["cl"]] + [f"{x['who']} {x['said']}" for k in ("pro", "con") for x in out[k]])
+    problem = script_problem(text)
+    if problem:
+        print(f"  ! ಎರಡು ನೋಟ ಬಿಡಲಾಗಿದೆ ({problem}): {story['t'][:60]}")
+        return None
+    return out
 
 
 # ---------------------------------------------------------------- ಮುಖ್ಯ
@@ -630,6 +704,7 @@ def main() -> int:
     cands = fetch_candidates(cfg, seen)
     print(f"ಒಟ್ಟು ಹೊಸ ತಲೆಬರಹಗಳು: {len(cands)}")
     new_stories = []
+    views_tried = 0
     if cands:
         picks = pick_stories(cands, [s["t"] + (f" ({s['en'][0]})" if s.get("en") else "") for s in news["stories"]])
         if picks is None:
@@ -644,6 +719,15 @@ def main() -> int:
             story = write_story(group, p)
             p["_ok"] = bool(story)
             if story:
+                if p.get("contested") is True and views_tried < MAX_VIEWS:
+                    views_tried += 1
+                    try:  # ಈ ಹಂತ ವಿಫಲವಾದರೂ ಸುದ್ದಿ ಉಳಿಯುತ್ತದೆ
+                        v = write_views(story, p.get("_src", ""))
+                    except Exception as e:
+                        v = None
+                        note_error(f"  ! ಎರಡು ನೋಟ ಹಂತದ ದೋಷ ({type(e).__name__})")
+                    if v:
+                        story["views"] = v
                 new_stories.append(story)
                 print(f"  ✓ [{story['sec']}] {story['t']} ({kannada_words(story['body'])} ಪದಗಳು)")
             time.sleep(1)
@@ -686,6 +770,7 @@ def main() -> int:
         "at": datetime.now(IST).isoformat(timespec="seconds"),
         "provider": PROVIDER, "model": MODEL,
         "headlines": len(cands), "new_stories": len(new_stories),
+        "two_sided": sum("views" in s for s in new_stories),
         "tokens_in": usage_total["in"], "tokens_out": usage_total["out"],
         "cost_usd_estimate": round(cost, 4),
         "errors": run_errors,
