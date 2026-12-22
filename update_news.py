@@ -482,7 +482,19 @@ def script_problem(text: str) -> str | None:
 # ಪದದ ಕೊನೆಯ ್ ಮತ್ತು ವಿಭಕ್ತಿ ಪ್ರತ್ಯಯ ಒತ್ತಕ್ಷರವಾಗಿ ಸೇರಿಕೊಳ್ಳದಂತೆ ZWNJ (ಕೀವ್ನಲ್ಲಿ -> ಕೀವ್‌ನಲ್ಲಿ)
 _SUFFIX = r"(?:ನಲ್ಲಿ|ನಿಂದ|ನ್ನು|ನಂತಹ|ನಂತೆ|ನವರು|ಗೆ|ಗಳು|ಗಳ|ಗಳನ್ನು|ಗಳಲ್ಲಿ|ಗಳಿಗೆ|ಗಳಿಂದ|ರಂತಹ|ರಂತೆ|ನ)"
 _ZWNJ_RE = re.compile(r"([\u0C95-\u0CB9])\u0CCD(?=(" + _SUFFIX + r")(?![\u0C80-\u0CFF\u200c]))")
-_KEEP_WORDS = {"ನಿರ್ಗಳ"}
+_KEEP_WORDS = {"ನಿರ್ಗಳ", "ಖರ್ಗೆ", "ದುರ್ಗೆ"}  # ಕನ್ನಡ ಪದ/ಹೆಸರು: ಇವುಗಳಲ್ಲಿ ZWNJ ಬೇಡ
+# ಸಂಸ್ಕೃತ ಉಪಸರ್ಗಗಳ ನಂತರ ZWNJ ಬೇಡ (ಪುನರ್‌ನಿರ್ಮಾಣ -> ಪುನರ್ನಿರ್ಮಾಣ)
+_PREFIX_ZWNJ_RE = re.compile(r"(?<![\u0C80-\u0CFF])(ಪುನರ್|ಅಂತರ್|ಬಹಿರ್|ದುರ್|ನಿರ್)\u200c(?=[\u0C95-\u0CB9])")
+
+
+def clean_zwnj(text: str) -> str:
+    """ತಪ್ಪಾಗಿ ಸೇರಿದ ZWNJ ತೆಗೆಯುವುದು (ಖರ್‌ಗೆ -> ಖರ್ಗೆ)."""
+    def word(m):
+        w = m.group(0)
+        bare = w.replace("\u200c", "")
+        return bare if bare in _KEEP_WORDS else w
+    text = re.sub(r"[\u0C80-\u0CFF\u200c]+", word, text)
+    return _PREFIX_ZWNJ_RE.sub(r"\1", text)
 _NO_BARE_NA = set("ತಪಗಘಮಶಷಹ")  # ರತ್ನ, ಸ್ವಪ್ನ, ಲಗ್ನ, ವಿಘ್ನ, ನಿಮ್ನ ಇಂಥ ಪದಗಳನ್ನು ಮುಟ್ಟಬೇಡ
 
 
@@ -498,7 +510,7 @@ def fix_zwnj(text: str) -> str:
                 return m.group(0)
             return prev + "\u0CCD\u200c"
         return _ZWNJ_RE.sub(rep, w)
-    return re.sub(r"[\u0C80-\u0CFF\u200c]+", lambda m: word_fix(m.group(0)), text)
+    return clean_zwnj(re.sub(r"[\u0C80-\u0CFF\u200c]+", lambda m: word_fix(m.group(0)), text))
 
 
 def place_ok(place_en: str, user: str) -> bool:
