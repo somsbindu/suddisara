@@ -1418,12 +1418,12 @@
 "Oscar-winning director and actor Clint Eastwood dies at 96"
 ],
 "img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Clint_Eastwood_and_Marianne_Koch_in_%22A_Fistful_of_Dollars%22_%281964%29_%28cropped%29.jpg/960px-Clint_Eastwood_and_Marianne_Koch_in_%22A_Fistful_of_Dollars%22_%281964%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Jolly Film",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Clint_Eastwood_-_Dirty_Harry_NBC_press_photo_%28cropped%29.webp/960px-Clint_Eastwood_-_Dirty_Harry_NBC_press_photo_%28cropped%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "National Broadcasting Corporation",
 "lic": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_and_Marianne_Koch_in_%22A_Fistful_of_Dollars%22_(1964)_(cropped).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_-_Dirty_Harry_NBC_press_photo_(cropped).webp",
 "w": 960,
-"h": 1344,
+"h": 1257,
 "of": "Clint Eastwood"
 }
 },
@@ -3545,15 +3545,7 @@
 "en": [
 "Gurugram apartment fire: Residents block road demanding builder’s arrest"
 ],
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Residents_Eye_-_EMP_-_Sarah_Stierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "SarahStierch",
-"lic": "CC BY 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:The_Residents_Eye_-_EMP_-_Sarah_Stierch.jpg",
-"w": 960,
-"h": 960,
-"of": "The Residents"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-1056-530965",
@@ -4181,7 +4173,15 @@
 "en": [
 "'If they don't, we'll dismantle them': Israel’s Defence Minister gives Trump’s Board of Peace 90 days to disarm Hamas"
 ],
-"img_tried": 1
+"img": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/4/45/Avigdor_Lieberman_2026_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "הילה אלמשעלי",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Avigdor_Lieberman_2026_(cropped).jpg",
+"w": 960,
+"h": 1333,
+"of": "Avigdor Lieberman"
+}
 },
 {
 "id": "20261221-2033-72ccfd",
@@ -5188,7 +5188,15 @@
 "en": [
 "Mekedatu dam project will permanently turn Cauvery delta region into desert, warns Udhayanidhi Stalin"
 ],
-"img_tried": 1
+"img": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/0/07/Udhaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Articist",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Udhaya.jpg",
+"w": 960,
+"h": 1200,
+"of": "Udhayanidhi Stalin"
+}
 },
 {
 "id": "20261221-1347-404408",
