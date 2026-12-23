@@ -20,6 +20,7 @@ PKG_FILE = u.ROOT / "docs" / "samagra.json"
 RUN_FILE = u.ROOT / "state" / "samagra_run.json"
 COUNT = int(os.environ.get("SAMAGRA_COUNT", "1"))
 TOPIC = os.environ.get("SAMAGRA_TOPIC", "").strip()[:200]  # ಸಂಪಾದಕರು ಹೆಸರಿಸಿದ ಸುದ್ದಿ (ಐಚ್ಛಿಕ)
+URL = os.environ.get("SAMAGRA_URL", "").strip()[:500]  # ಸಂಪಾದಕರು ಕೊಟ್ಟ ಲೇಖನದ ಕೊಂಡಿ (ಐಚ್ಛಿಕ)
 KEEP = 60
 
 PICK_SYSTEM = """You are the editor of ಸುದ್ದಿ ಸಮಗ್ರ (news explained), the in-depth section of ಸುದ್ದಿಸಾರ, a Kannada news site run for one journalist's personal, non-commercial use.
@@ -127,6 +128,32 @@ def all_text(p: dict) -> str:
     return " ".join(parts)
 
 
+def url_candidate(url: str) -> dict | None:
+    """ಸಂಪಾದಕರು ಕೊಟ್ಟ ಕೊಂಡಿಯ ಲೇಖನವನ್ನು ತಲೆಬರಹಗಳ ಪಟ್ಟಿಗೆ ಸೇರಿಸುವುದು (ಮೊದಲ ಸ್ಥಾನ)."""
+    import html as _h
+    import requests
+    from urllib.parse import urlparse
+    if not re.match(r"^https://[^\s]+$", url):
+        return None
+    try:
+        r = requests.get(url, headers={"User-Agent": u.UA}, timeout=25)
+    except Exception:
+        return None
+    if r.status_code != 200:
+        print(f"  ! ಕೊಂಡಿ ತೆರೆಯಲಿಲ್ಲ: HTTP {r.status_code}")
+        return None
+    m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', r.text) or \
+        re.search(r"<title>([^<]+)</title>", r.text)
+    title = _h.unescape(m.group(1)).strip() if m else url
+    host = urlparse(url).hostname or ""
+    names = {"indiatoday.in": "India Today", "thehindu.com": "The Hindu", "timesofindia.indiatimes.com": "Times of India",
+             "indianexpress.com": "Indian Express", "news18.com": "News18", "ndtv.com": "NDTV",
+             "deccanherald.com": "Deccan Herald"}
+    source = next((v for k, v in names.items() if host.endswith(k)), host.removeprefix("www."))
+    return {"key": u.link_key(url), "source": source, "link": url, "title": title, "summary": "",
+            "sec_hint": "auto", "category": "", "time": datetime.now(u.IST).isoformat()}
+
+
 def pick(cands: list[dict], done: list[str]) -> list[dict] | None:
     lines = [f"[{i}] ({c['source']}) {c['title']}" + (f" — {c['summary'][:140]}" if c["summary"] and c["summary"] != c["title"] else "")
              for i, c in enumerate(cands)]
@@ -134,6 +161,9 @@ def pick(cands: list[dict], done: list[str]) -> list[dict] | None:
            "Pick only headlines about that story (it may be written in Kannada or English). "
            "It may already have a package; a fresh one with the latest news is wanted. "
            "If no headline is about it, return an empty picks list.\n\n") if TOPIC else ""
+    if URL and cands and cands[0]["link"] == URL:
+        ask = (f"The editor asked for a package on the story in headline [0]: {cands[0]['title']}\n"
+               "Pick exactly one package: headline [0] plus any other headlines about the same story.\n\n")
     user = (ask + f"Choose up to {COUNT} stories.\n\nPackages already published (last 3 days):\n"
             + ("\n".join(f"- {t}" for t in done) or "- none")
             + "\n\nToday's headlines:\n" + "\n".join(lines))
@@ -198,6 +228,11 @@ def main() -> int:
     data = u.load_json(PKG_FILE, {"updated": None, "packages": []})
     cfg = u.load_json(u.FEEDS_FILE, {"feeds": []})
     cands = u.fetch_candidates(cfg, {})  # ಸಮಗ್ರಕ್ಕೆ ಎಲ್ಲ ತಲೆಬರಹಗಳೂ ಬೇಕು ('ನೋಡಿದ' ಗುರುತು ಬಳಸುವುದಿಲ್ಲ)
+    if URL:
+        uc = url_candidate(URL)
+        if uc:
+            cands = [uc] + [c for c in cands if c["link"] != URL]
+            print(f"ಕೊಟ್ಟ ಕೊಂಡಿ: {uc['source']} | {uc['title'][:90]}")
     print(f"ತಲೆಬರಹಗಳು: {len(cands)} | ಮಾದರಿ: {u.MODEL} | ಗರಿಷ್ಠ {COUNT} ಪ್ಯಾಕೇಜ್")
     since = (datetime.now(u.IST) - timedelta(days=3)).isoformat()
     done = [f"{p['t']} ({p['en'][0]})" for p in data["packages"] if p["at"] >= since and p.get("en")]
@@ -207,6 +242,8 @@ def main() -> int:
         u.note_error("ಸಮಗ್ರ ಆಯ್ಕೆ ಕರೆ ವಿಫಲ.")
     for p in picks or []:
         group = [cands[i] for i in p["items"]]
+        if URL and cands and cands[0]["link"] == URL and cands[0] not in group:
+            group = [cands[0]] + group
         if not TOPIC and u.already_covered(group, data["packages"]):
             print(f"  - ಈಗಾಗಲೇ ಪ್ಯಾಕೇಜ್ ಇದೆ: {group[0]['title']}")
             continue

@@ -13,6 +13,10 @@ on:
         description: "ಯಾವ ಸುದ್ದಿ? (ಖಾಲಿ ಬಿಟ್ಟರೆ ದಿನದ ದೊಡ್ಡ ಸುದ್ದಿ)"
         required: false
         default: ""
+      url:
+        description: "ಲೇಖನದ ಕೊಂಡಿ (ಐಚ್ಛಿಕ, https)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -41,6 +45,7 @@ jobs:
           SUDDI_MODEL: deepseek/deepseek-v4-pro
           SAMAGRA_COUNT: ${{ inputs.count || '1' }}
           SAMAGRA_TOPIC: ${{ inputs.topic }}
+          SAMAGRA_URL: ${{ inputs.url }}
         run: python samagra.py
       - name: ಉಳಿಸಿ
         run: |
