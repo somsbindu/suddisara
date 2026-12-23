@@ -52,6 +52,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SECTIONS = ["karnataka", "desha", "videsha", "vanijya", "kride", "vijnana", "cinema", "arogya", "vishesha"]
 KN_MONTH_SHORT = ["ಜ", "ಫೆ", "ಮಾ", "ಏ", "ಮೇ", "ಜೂ", "ಜು", "ಆ", "ಸೆ", "ಅ", "ನ", "ಡಿ"]
 UA = "Mozilla/5.0 (compatible; SuddisaraBot/1.0; personal non-commercial news reader)"
+# ಫೀಡ್‌ಗಳಿಗೆ ನಮ್ಮ ಸ್ಪಷ್ಟ ಗುರುತು (ನ್ಯೂಸ್18 ಹಳೆಯ ಗುರುತನ್ನು ತಡೆಯುತ್ತದೆ, ಇದನ್ನು ಒಪ್ಪುತ್ತದೆ; ಉಳಿದವಕ್ಕೂ ಸರಿ)
+FEED_UA = "SuddisaraBot/1.0 (+https://github.com/somsbindu/suddisara; RSS reader)"
+FEED_UA_HOSTS = ("news18.com",)  # ಲೇಖನದ ಪುಟಕ್ಕೂ ಈ ಗುರುತು ಬೇಕಾದ ತಾಣಗಳು
 
 # ಅಂದಾಜು ದರ (USD, 10 ಲಕ್ಷ ಟೋಕನ್‌ಗೆ). ಖರ್ಚಿನ ಲೆಕ್ಕ ತೋರಿಸಲು ಮಾತ್ರ.
 PRICES = {
@@ -307,7 +310,9 @@ def fetch_candidates(cfg: dict, seen: dict) -> list[dict]:
     out, keys = [], set()
     for f in cfg["feeds"]:
         try:
-            r = requests.get(f["url"], headers={"User-Agent": UA}, timeout=25)
+            r = requests.get(f["url"], headers={"User-Agent": FEED_UA,
+                                                "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.5"},
+                             timeout=25)
             r.raise_for_status()
             parsed = feedparser.parse(r.content)
         except Exception as e:  # ಒಂದು ಮೂಲ ಕೆಲಸ ಮಾಡದಿದ್ದರೂ ಉಳಿದವು ಮುಂದುವರಿಯುತ್ತವೆ
@@ -416,7 +421,9 @@ def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict] | 
 # ---------------------------------------------------------------- 3. ಲೇಖನದ ಪಠ್ಯ
 def article_text(url: str) -> str:
     try:
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=25)
+        host = (urlparse(url).hostname or "")
+        ua = FEED_UA if any(host == h or host.endswith("." + h) for h in FEED_UA_HOSTS) else UA
+        r = requests.get(url, headers={"User-Agent": ua}, timeout=25)
         if r.status_code != 200:
             return ""
         return (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "")[:7000]
