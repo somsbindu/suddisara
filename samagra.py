@@ -72,7 +72,7 @@ Rules:
 - When a Kannada case ending follows a word that ends in ್ (ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ.
 - place: the dateline city in Kannada; place_en: the same city in English, spelled as in the sources.
 - If the sources are opinion pieces or have too few facts for a package, set skip=true.
-- wiki: the exact English Wikipedia article title of the one person, place or organisation this package is mainly about (e.g. "Antonio Guterres", "European Union"); empty string if none. It is used only to find a file photo."""
+- wiki: the exact English Wikipedia article title of the one person, place or organisation this package is mainly about (e.g. "Antonio Guterres", "European Union"); empty string if none. It is used only to find a file photo. For a person, give their full name as the source names them (e.g. "Eshwar Khandre", not just "Khandre"); never a relative or namesake with the same surname. If unsure who it is, give an empty string."""
 
 WRITE_SCHEMA = {
     "type": "object",

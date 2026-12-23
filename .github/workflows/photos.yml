@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       redo:
-        description: "ಹಿಂದೆ ಸಿಗದ ಸುದ್ದಿಗಳಿಗೂ ಮತ್ತೆ ಹುಡುಕಬೇಕೇ? (yes/no)"
+        description: "ಮತ್ತೆ ಹುಡುಕಬೇಕೇ? (no / yes: ಸಿಗದವಕ್ಕೆ / all: ಎಲ್ಲ ಚಿತ್ರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ)"
         default: "no"
       debug:
         description: "ವಿವರ ತೋರಿಸಬೇಕೇ? (1/0)"

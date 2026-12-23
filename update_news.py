@@ -443,7 +443,7 @@ Rules:
 - When a Kannada case ending follows a word that ends in ್ (an English name like ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them so the letters do not merge: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ, ಸಿದ್ಧಾರ್ಥ್‌ಗೆ.
 - sec: the best section. hot: true only for major breaking news.
 - Opinion pieces and editorials are not news: set skip=true.
-- wiki: the exact English Wikipedia article title of the one person, place or organisation this story is mainly about (e.g. "A. Raja", "Belagavi", "Antonio Guterres"); empty string if none. It is used only to find a file photo."""
+- wiki: the exact English Wikipedia article title of the one person, place or organisation this story is mainly about (e.g. "A. Raja", "Belagavi", "Antonio Guterres"); empty string if none. It is used only to find a file photo. For a person, give their full name as the source names them (e.g. "Eshwar Khandre", not just "Khandre"); never a relative or namesake with the same surname. If unsure who it is, give an empty string."""
 
 WRITE_SCHEMA = {
     "type": "object",

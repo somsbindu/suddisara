@@ -28,6 +28,10 @@ BAD_LIC = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
 BAD_FILE = re.compile(r"logo|signature|icon|seal|emblem|coat_of_arms|wordmark|locator|location|blank|flag|map|orthographic|projection|globe|\.svg$|\.gif$|\.tif|diagram|outline", re.I)
 # ದೇಶ, ಖಂಡ, ಸಮುದ್ರ, ಜಿಲ್ಲೆ, ಸಾಮಾನ್ಯ ವಿಷಯಗಳ ಪುಟ ಬೇಡ (ಧ್ವಜ, ನಕ್ಷೆ, ಸಂಬಂಧವಿಲ್ಲದ ಚಿತ್ರ ಬರುತ್ತವೆ)
 BAD_DESC = re.compile(r"^(country|sovereign|continent|(marginal |inland )?sea\b|ocean|river|region|district|province|territory|union territory|state\b|subcontinent|peninsula|island|list of|concept|type of|form of|geographic)|cryptocurrency|meme coin", re.I)
+PERSON_DESC = re.compile(r"politician|minister|actor|actress|cricketer|player|singer|businessm|businessw|industrialist|"
+                         r"journalist|judge|lawyer|officer|leader|activist|writer|author|athlete|footballer|"
+                         r"film ?maker|director|producer|entrepreneur|economist|scientist|diplomat|bureaucrat|"
+                         r"civil servant|social worker|born \d|\(born|\d{4}[–-]\d{4}|\d{4}[–-]$", re.I)
 CITY_DESC = re.compile(r"^(capital|city|town|village|metropolis|megacity|municipality|neighbourhood|suburb|national capital)", re.I)
 SMALL = {"of", "the", "and", "de", "for", "in", "on", "la", "le", "von", "van", "da", "di", "bin", "al"}
 STOP = {"the", "a", "an", "in", "on", "at", "of", "for", "to", "and", "with", "after", "as", "by", "from", "over",
@@ -102,6 +106,17 @@ def good_title(title: str, hint: bool) -> bool:
     return hint or len(words) >= 2  # ಒಂದೇ ಪದದ ಪುಟ ಮಾದರಿ ಸೂಚಿಸಿದರೆ ಮಾತ್ರ
 
 
+def _name_words(s: str) -> set[str]:
+    # ಆದ್ಯಕ್ಷರಗಳು (H. D., B. S., HD) ಬಿಟ್ಟು ಹೆಸರಿನ ಪದಗಳು
+    return {w for w in norm(re.sub(r"\s*\(.*?\)", "", s)) if len(w) > 2}
+
+
+def same_person(query: str, title: str) -> bool:
+    """ಅಡ್ಡಹೆಸರು ಒಂದೇ ಆದರೆ ಸಾಲದು: ಮೊದಲ ಹೆಸರೂ ಹೊಂದಬೇಕು (ಈಶ್ವರ ಖಂಡ್ರೆ ≠ ಸಾಗರ್ ಖಂಡ್ರೆ)."""
+    q, t = _name_words(query), _name_words(title)
+    return bool(t) and (q == t or (len(q) >= 2 and q <= t) or (len(t) >= 2 and t <= q))
+
+
 def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | None:
     """ಹುಡುಕಾಟದ ಮೊದಲ ವಿಕಿಪೀಡಿಯಾ ಪುಟ ಮತ್ತು ಅದರ ಮುಖ್ಯ ಚಿತ್ರದ ಕಡತ ಹೆಸರು, ಹೆಸರು ಹೊಂದಿದರೆ ಮಾತ್ರ."""
     d = get(WIKI, {"action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": 3,
@@ -117,6 +132,11 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
         if not good_title(p["title"], hint) or BAD_DESC.search(desc) or (not hint and CITY_DESC.search(desc)):
             continue
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
+        # ವ್ಯಕ್ತಿಯ ಪುಟವಾದರೆ ಪೂರ್ಣ ಹೆಸರು ಹೊಂದಬೇಕು: ಅಡ್ಡಹೆಸರು ಮಾತ್ರ ಹೊಂದಿದರೆ ಸಾಲದು
+        # (ಈಶ್ವರ ಖಂಡ್ರೆ ಬದಲು ಮಗ ಸಾಗರ್ ಖಂಡ್ರೆ ಬರಬಾರದು; ವಂಶಾಡಳಿತ ರಾಜಕೀಯದಲ್ಲಿ ಇದು ಸಾಮಾನ್ಯ)
+        if PERSON_DESC.search(desc) and not same_person(q, p["title"]):
+            dbg("ಬೇರೆ ವ್ಯಕ್ತಿ (ಹೆಸರು ಪೂರ್ತಿ ಹೊಂದುತ್ತಿಲ್ಲ):", q, "→", p["title"])
+            continue
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
         # ಮಾದರಿ ಸೂಚಿಸಿದ ಹೆಸರಾದರೆ ಅರ್ಧಕ್ಕಿಂತ ಹೆಚ್ಚು ಪದ ಹೊಂದಿದರೆ ಸಾಕು
         if tw and ((tw <= (qw | ctx) and (tw & qw)) or (hint and len(tw & qw) * 2 >= len(qw) >= 2)):
@@ -201,12 +221,16 @@ def _run(path: Path, key: str) -> int:
         return 0
     data = json.loads(path.read_text(encoding="utf-8"))
     redo = os.environ.get("PHOTOS_REDO", "").lower()
+    before = {}
     if redo in ("yes", "y", "1", "true", "all"):
         for x in data.get(key, []):
             x.pop("img_tried", None)
-            if redo == "all":
-                x.pop("img", None)
+            if redo == "all" and x.get("img"):
+                before[x.get("id")] = x.pop("img").get("of")
     n = add_photos(data.get(key, []))
+    for x in data.get(key, []):
+        if x.get("id") in before and (x.get("img") or {}).get("of") != before[x["id"]]:
+            print(f"  ಬದಲಾಯಿತು: {x['t'][:50]} | {before[x['id']]} → {(x.get('img') or {}).get('of', 'ತಲೆಬರಹದ ಕಾರ್ಡ್')}")
     if n or any(x.get("img_tried") for x in data.get(key, [])):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
     return n
