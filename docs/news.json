@@ -153,15 +153,7 @@
 }
 ]
 },
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Shri_Ajith_Kumar_at_Rashtrapati_Bhavan_Cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "President's Secretariat",
-"lic": "GODL-India",
-"page": "https://commons.wikimedia.org/wiki/File:Shri_Ajith_Kumar_at_Rashtrapati_Bhavan_Cropped.jpg",
-"w": 960,
-"h": 1164,
-"of": "Ajith Kumar"
-}
+"img_tried": 1
 },
 {
 "id": "20261223-1447-f38e19",
@@ -487,15 +479,7 @@
 "Former Nokia India head Tarun Chhabra appointed BSNL chairman and managing director",
 "Govt appoints former Nokia India Country Head Tarun Chhabra as new BSNL CMD"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tarun_Chhabra%2C_NSC_Senior_Director.jpg/960px-Tarun_Chhabra%2C_NSC_Senior_Director.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Executive Office of the President of the United States",
-"lic": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Tarun_Chhabra,_NSC_Senior_Director.jpg",
-"w": 960,
-"h": 1158,
-"of": "Tarun Chhabra"
-}
+"img_tried": 1
 },
 {
 "id": "20261223-1348-1d0987",
@@ -688,15 +672,7 @@
 "Three, including two minors, killed as truck collides with school bus; 16 students injured",
 "Bengal: Three dead, 17 injured after van carrying school children crushed between two trucks"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Krishnanagar_rajbari.jpg/960px-Krishnanagar_rajbari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Debdip98",
-"lic": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Krishnanagar_rajbari.jpg",
-"w": 960,
-"h": 720,
-"of": "Krishnanagar, Nadia"
-}
+"img_tried": 1
 },
 {
 "id": "20261223-1250-60e06d",
@@ -828,15 +804,7 @@
 "en": [
 "Scaler takes Wipro’s 20-acre campus at E-City on a 30-year lease for ₹1,700 crore"
 ],
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/0/06/Jessie_Buckley_at_the_Toronto_International_Film_Festival_01.jpg_%28Cropped_%26_Centered%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Jay Dixit",
-"lic": "CC BY 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Jessie_Buckley_at_the_Toronto_International_Film_Festival_01.jpg_(Cropped_%26_Centered).jpg",
-"w": 960,
-"h": 1280,
-"of": "Academy Award for Best Actress"
-}
+"img_tried": 1
 },
 {
 "id": "20261223-1153-e50f84",
@@ -2190,15 +2158,7 @@
 "Bibi planned Iran attack on last day in office, failed to secure US, military backing",
 "Netanyahu Planned Iran Attack On Last Day As PM. How It Was Foiled"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg/960px-Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Avi Ohayon",
-"lic": "CC BY-SA 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:Benjamin_Netanyahu,_February_2023_(cropped)(b).jpg",
-"w": 960,
-"h": 1314,
-"of": "Benjamin Netanyahu"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-1842-f5ea0b",
@@ -2362,15 +2322,7 @@
 "Asking questions in Parliament a ‘crime’: Rahul Gandhi says two of his posers to Govt. ‘blocked’",
 "‘This is not Modi’s country': Rahul Gandhi says no Dalit, Adivasi, farmer or minority will remain silent"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rahul_Gandhi.png/960px-Rahul_Gandhi.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Himanshu Arya Khowal",
-"lic": "CC BY 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Rahul_Gandhi.png",
-"w": 960,
-"h": 1040,
-"of": "Rahul Gandhi"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-1743-d4df8a",
@@ -2866,13 +2818,13 @@
 "Judgement Day ! Argentina court to deliver verdict in Maradona homicide trial on Tuesday"
 ],
 "img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Unknown author Unknown author",
-"lic": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_(cropped).jpg",
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Stadio_Maradona_Serie_A.jpg/960px-Stadio_Maradona_Serie_A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Gaetano Capaldo",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Stadio_Maradona_Serie_A.jpg",
 "w": 960,
-"h": 1504,
-"of": "Diego Maradona"
+"h": 466,
+"of": "Stadio Diego Armando Maradona"
 }
 },
 {
@@ -3074,15 +3026,7 @@
 "Two shot dead in Ajmer court complex; lawyer injured",
 "Two killed in firing at Rajasthan court; police say target was a criminal"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/ADHAI_DIN_KA_JHONPRA.jpg/960px-ADHAI_DIN_KA_JHONPRA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "SUDHIR UPADHYAY JI",
-"lic": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:ADHAI_DIN_KA_JHONPRA.jpg",
-"w": 960,
-"h": 564,
-"of": "Ajmer"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-1352-170430",
@@ -3178,15 +3122,7 @@
 "Stalin seeks action against those who ‘pressured’ IAS officer to settle harassment complaint against TVK MLA",
 "Kallakurichi sexual harassment case: Palaniswami calls TVK MLA’s arrest a victory for AIADMK’s sustained agitations"
 ],
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/9/9d/The_Chief_Minister_of_Tamil_Nadu%2C_Thiru_MK_Stalin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Prime Minister's Office",
-"lic": "GODL-India",
-"page": "https://commons.wikimedia.org/wiki/File:The_Chief_Minister_of_Tamil_Nadu,_Thiru_MK_Stalin.jpg",
-"w": 960,
-"h": 1272,
-"of": "M. K. Stalin"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-1349-23a730",
@@ -3406,15 +3342,7 @@
 }
 ]
 },
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/8/8d/The_Lok_Sabha_Mallikarjun_Kharge_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Prime Minister's Office",
-"lic": "GODL-India",
-"page": "https://commons.wikimedia.org/wiki/File:The_Lok_Sabha_Mallikarjun_Kharge_(cropped).jpg",
-"w": 960,
-"h": 1234,
-"of": "Mallikarjun Kharge"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-1155-8f4713",
@@ -3785,15 +3713,7 @@
 "en": [
 "Will return to Bangladesh any day from December 25 to 27: Sheikh Hasina"
 ],
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_%28PID-0011626%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Press Information Department",
-"lic": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_(PID-0011626)_(cropped).jpg",
-"w": 960,
-"h": 1206,
-"of": "Sheikh Hasina"
-}
+"img_tried": 1
 },
 {
 "id": "20261222-0957-bec512",
@@ -3903,7 +3823,15 @@
 "en": [
 "Chinakuri mine blast: Former Navy divers join rescue operation on 10th day; 20 still feared trapped"
 ],
-"img_tried": 1
+"img": {
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mahanadi_Coalfields_Limited%2C_Sambalpur.jpg/960px-Mahanadi_Coalfields_Limited%2C_Sambalpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Rosehubwiki, Ramkesh Patel",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mahanadi_Coalfields_Limited,_Sambalpur.jpg",
+"w": 960,
+"h": 485,
+"of": "Mahanadi Coalfields"
+}
 },
 {
 "id": "20261222-0803-9ea087",
@@ -4150,15 +4078,7 @@
 "en": [
 "Supreme Court refuses to interfere with construction of short tunnel near Hebbal lake in Bengaluru"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Hebbal_lake_water.jpg/960px-Hebbal_lake_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Shruti.morabad",
-"lic": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Hebbal_lake_water.jpg",
-"w": 960,
-"h": 585,
-"of": "Hebbal Lake, Bengaluru"
-}
+"img_tried": 1
 },
 {
 "id": "20261221-2130-941de5",
@@ -4752,15 +4672,7 @@
 "Lok Sabha adjourned for day amid Opposition protest over tribal rights issue",
 "Opposition protests disrupt Parliament as Rahul Gandhi, Kharge submit adjournment notices seeking a discussion on tribal rights"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rahul_Gandhi.png/960px-Rahul_Gandhi.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Himanshu Arya Khowal",
-"lic": "CC BY 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Rahul_Gandhi.png",
-"w": 960,
-"h": 1040,
-"of": "Rahul Gandhi"
-}
+"img_tried": 1
 },
 {
 "id": "20261221-1738-cf1361",
@@ -4870,13 +4782,13 @@
 "New Zealand Beat Australia In 2nd Test. What It Means For India's WTC Final Hopes"
 ],
 "img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/STEVE_SMITH_%2811705303043%29.jpg/960px-STEVE_SMITH_%2811705303043%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "NAPARAZZI",
-"lic": "CC BY-SA 2.0",
-"page": "https://commons.wikimedia.org/wiki/File:STEVE_SMITH_(11705303043).jpg",
+"u": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Allan_Border%2C_Ricky_Ponting_and_Steve_Waugh_October_2014_%28Border_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Australian Embassy in India",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Allan_Border,_Ricky_Ponting_and_Steve_Waugh_October_2014_(Border_cropped).jpg",
 "w": 960,
-"h": 895,
-"of": "Steve Smith (cricketer)"
+"h": 1107,
+"of": "Allan Border"
 }
 },
 {
@@ -5085,15 +4997,7 @@
 "Finance Minister Nirmala Sitharaman introduces 3 GST amendment bills in Lok Sabha",
 "Nirmala Sitharaman introduces 3 GST amendment bills in Lok Sabha: What are they"
 ],
-"img": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/2/26/Am_11._April_2025_empfing_Au%C3%9Fenministerin_Beate_Meinl-Reisinger_die_indische_Finanzministerin_Nirmala_Sitharaman_in_Wien_%2854445397025%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Bundesministerium für europäische und internationale Angelegenheiten",
-"lic": "CC BY 2.0",
-"page": "https://commons.wikimedia.org/wiki/File:Am_11._April_2025_empfing_Au%C3%9Fenministerin_Beate_Meinl-Reisinger_die_indische_Finanzministerin_Nirmala_Sitharaman_in_Wien_(54445397025)_(cropped).jpg",
-"w": 960,
-"h": 1236,
-"of": "Nirmala Sitharaman"
-}
+"img_tried": 1
 },
 {
 "id": "20261221-1542-eb3424",
@@ -5336,15 +5240,7 @@
 "China tells WHO of first MERS cases since 2015, including death",
 "China Reports Middle East Respiratory Syndrome Cases After 11 Years, 1 Dead"
 ],
-"img": {
-"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Olly_Alexander_Performing_at_Sziget_Festival_2016%2C_Budapest%2C_Hungary.jpg/960px-Olly_Alexander_Performing_at_Sziget_Festival_2016%2C_Budapest%2C_Hungary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Sylwia Sarama",
-"lic": "CC BY 2.0",
-"page": "https://commons.wikimedia.org/wiki/File:Olly_Alexander_Performing_at_Sziget_Festival_2016,_Budapest,_Hungary.jpg",
-"w": 960,
-"h": 1444,
-"of": "Years & Years"
-}
+"img_tried": 1
 },
 {
 "id": "20261221-1250-436df1",
