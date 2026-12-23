@@ -212,13 +212,22 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False, story: dict | None = No
             sr, dr = story_roles(story or {}, q), role_set(desc)
             if not sr or not dr or not (sr & dr):
                 dbg("ಹುದ್ದೆ ಹೊಂದುತ್ತಿಲ್ಲ:", q, "→", p["title"], "| ಸುದ್ದಿ:", sorted(sr), "| ವಿಕಿ:", sorted(dr))
+                if hint:
+                    return NO_PHOTO  # ಮುಖ್ಯ ವ್ಯಕ್ತಿಯ ಪುಟ ಒಪ್ಪಿಗೆಯಾಗದಿದ್ದರೆ ಬೇರೆ ಚಿತ್ರ (ಕ್ರೀಡಾಂಗಣ, ಇನ್ನೊಬ್ಬರು) ಬೇಡ
+                continue
+            # ಮಾದರಿ ಸೂಚಿಸಿದ ಮುಖ್ಯ ವ್ಯಕ್ತಿಯಲ್ಲದ ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಯ ಫೋಟೋ ಬೇಡ (ಸ್ಮಿತ್ ಸುದ್ದಿಗೆ ಬಾರ್ಡರ್ ಫೋಟೋ)
+            main = (story or {}).get("wiki", "").strip()
+            if main and not hint and not same_person(main, p["title"]):
+                dbg("ಮುಖ್ಯ ವ್ಯಕ್ತಿಯಲ್ಲ:", p["title"], "| ಮುಖ್ಯ:", main)
                 continue
             # ಅದೇ ಹೆಸರಿನ ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಯೂ ಹುಡುಕಾಟದಲ್ಲಿದ್ದರೆ ಸಂಶಯ: ಫೋಟೋ ಬೇಡ
             twins = [o for o in pages if o is not p and PERSON_DESC.search(o.get("description", ""))
+                     and not re.search(r"\b(of|history|trial|resignation|death|assassination|presidency|premiership|"
+                                       r"career|family|list|government|ministry|cabinet)\b", o["title"], re.I)
                      and same_person(q, o["title"], ctx) and (sr & role_set(o.get("description", "")))]
             if twins:
                 dbg("ಒಂದೇ ಹೆಸರಿನ ಇಬ್ಬರು:", p["title"], "/", twins[0]["title"])
-                return None
+                return NO_PHOTO
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
         # ಮಾದರಿ ಸೂಚಿಸಿದ ಹೆಸರಾದರೆ ಅರ್ಧಕ್ಕಿಂತ ಹೆಚ್ಚು ಪದ ಹೊಂದಿದರೆ ಸಾಕು
         if tw and ((tw <= (qw | ctx) and (tw & qw)) or (hint and len(tw & qw) * 2 >= len(qw) >= 2)):
@@ -227,6 +236,7 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False, story: dict | None = No
 
 
 DEBUG = os.environ.get("PHOTOS_DEBUG") == "1"
+NO_PHOTO = ("", "")  # ಸಂಶಯ: ಈ ಸುದ್ದಿಗೆ ಫೋಟೋ ಬೇಡ
 
 
 def dbg(*a):
@@ -268,6 +278,8 @@ def find_photo(story: dict) -> dict | None:
     hint = (story.get("wiki") or "").strip()
     for q in candidates(story):
         hit = wiki_page(q, ctx, hint=bool(hint) and q == hint, story=story)
+        if hit == NO_PHOTO:
+            return None
         if not hit or hit[1] in tried:
             continue
         tried.add(hit[1])
