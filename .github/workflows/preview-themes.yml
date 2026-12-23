@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python tools/preview_themes.py
+      - run: python tools/preview_themes.py && python tools/preview_pages.py
       - name: ಉಳಿಸಿ
         run: |
           git config user.name "suddisara-bot"
