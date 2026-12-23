@@ -35,7 +35,7 @@ PERSON_DESC = re.compile(r"politician|minister|ias|ips|police|administrator|monk
 # ತಂಡ, ಹಾಡು, ಸಿನಿಮಾ, ಪ್ರಶಸ್ತಿ, ಟಿವಿ ಸರಣಿ ಇಂಥ ಪುಟಗಳು ಸುದ್ದಿಯ ಚಿತ್ರಕ್ಕೆ ಬೇಡ (The Residents, Years & Years)
 BAD_KIND = re.compile(r"\b(band|musical group|music group|pop group|rock group|duo|album|single by|song|award|"
                       r"television series|tv series|sitcom|miniseries|web series|\d{4} film|[a-z]+ film$|film series|"
-                      r"novel|video game|comic|fictional|art collective)\b", re.I)
+                      r"novel|video game|comic|fictional|collective|record label|rapper|discography)\b", re.I)
 CITY_DESC = re.compile(r"^(capital|city|town|village|metropolis|megacity|municipality|neighbourhood|suburb|national capital)", re.I)
 SMALL = {"of", "the", "and", "de", "for", "in", "on", "la", "le", "von", "van", "da", "di", "bin", "al"}
 STOP = {"the", "a", "an", "in", "on", "at", "of", "for", "to", "and", "with", "after", "as", "by", "from", "over",
