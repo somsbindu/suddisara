@@ -1,0 +1,28 @@
+name: ಬಣ್ಣದ ಮಾದರಿಗಳು
+
+# ಬಣ್ಣದ ಆಯ್ಕೆಗಳ ಮಾದರಿ ಚಿತ್ರಗಳನ್ನು preview/ ಗೆ ಉಳಿಸುತ್ತದೆ. ಎಐ ಇಲ್ಲ, ಖರ್ಚಿಲ್ಲ. ಸೈಟ್ ಬದಲಾಗುವುದಿಲ್ಲ.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/preview_themes.py
+      - name: ಉಳಿಸಿ
+        run: |
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview
+          git commit -m "ಬಣ್ಣದ ಮಾದರಿ ಚಿತ್ರಗಳು" || exit 0
+          git pull --rebase
+          git push
