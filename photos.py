@@ -111,10 +111,24 @@ def _name_words(s: str) -> set[str]:
     return {w for w in norm(re.sub(r"\s*\(.*?\)", "", s)) if len(w) > 2}
 
 
-def same_person(query: str, title: str) -> bool:
+def _w_eq(a: str, b: str) -> bool:
+    # Eshwar = Eshwara, Siddaramaiah = Siddaramaih ಇಂಥ ಕಾಗುಣಿತ ವ್ಯತ್ಯಾಸ
+    return a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)) and abs(len(a) - len(b)) <= 2)
+
+
+def _sub(a: set[str], b: set[str]) -> bool:
+    return all(any(_w_eq(x, y) for y in b) for x in a)
+
+
+def same_person(query: str, title: str, ctx: set[str] | None = None) -> bool:
     """ಅಡ್ಡಹೆಸರು ಒಂದೇ ಆದರೆ ಸಾಲದು: ಮೊದಲ ಹೆಸರೂ ಹೊಂದಬೇಕು (ಈಶ್ವರ ಖಂಡ್ರೆ ≠ ಸಾಗರ್ ಖಂಡ್ರೆ)."""
     q, t = _name_words(query), _name_words(title)
-    return bool(t) and (q == t or (len(q) >= 2 and q <= t) or (len(t) >= 2 and t <= q))
+    if not t:
+        return False
+    if (_sub(q, t) and _sub(t, q)) or (len(q) >= 2 and _sub(q, t)) or (len(t) >= 2 and _sub(t, q)):
+        return True
+    # ತಲೆಬರಹದಲ್ಲೇ ಪೂರ್ಣ ಹೆಸರು ಇದ್ದರೆ (Kim Jong Un)
+    return bool(ctx) and len(t) >= 2 and _sub(t, {w for w in ctx if len(w) > 2})
 
 
 def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | None:
@@ -134,7 +148,7 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
         # ವ್ಯಕ್ತಿಯ ಪುಟವಾದರೆ ಪೂರ್ಣ ಹೆಸರು ಹೊಂದಬೇಕು: ಅಡ್ಡಹೆಸರು ಮಾತ್ರ ಹೊಂದಿದರೆ ಸಾಲದು
         # (ಈಶ್ವರ ಖಂಡ್ರೆ ಬದಲು ಮಗ ಸಾಗರ್ ಖಂಡ್ರೆ ಬರಬಾರದು; ವಂಶಾಡಳಿತ ರಾಜಕೀಯದಲ್ಲಿ ಇದು ಸಾಮಾನ್ಯ)
-        if PERSON_DESC.search(desc) and not same_person(q, p["title"]):
+        if PERSON_DESC.search(desc) and not same_person(q, p["title"], ctx):
             dbg("ಬೇರೆ ವ್ಯಕ್ತಿ (ಹೆಸರು ಪೂರ್ತಿ ಹೊಂದುತ್ತಿಲ್ಲ):", q, "→", p["title"])
             continue
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
