@@ -28,10 +28,14 @@ BAD_LIC = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv|fair use", re.I)
 BAD_FILE = re.compile(r"logo|signature|icon|seal|emblem|coat_of_arms|wordmark|locator|location|blank|flag|map|orthographic|projection|globe|\.svg$|\.gif$|\.tif|diagram|outline", re.I)
 # ದೇಶ, ಖಂಡ, ಸಮುದ್ರ, ಜಿಲ್ಲೆ, ಸಾಮಾನ್ಯ ವಿಷಯಗಳ ಪುಟ ಬೇಡ (ಧ್ವಜ, ನಕ್ಷೆ, ಸಂಬಂಧವಿಲ್ಲದ ಚಿತ್ರ ಬರುತ್ತವೆ)
 BAD_DESC = re.compile(r"^(country|sovereign|continent|(marginal |inland )?sea\b|ocean|river|region|district|province|territory|union territory|state\b|subcontinent|peninsula|island|list of|concept|type of|form of|geographic)|cryptocurrency|meme coin", re.I)
-PERSON_DESC = re.compile(r"politician|minister|actor|actress|cricketer|player|singer|businessm|businessw|industrialist|"
+PERSON_DESC = re.compile(r"politician|minister|ias|ips|police|administrator|monk|spiritual|guru|actor|actress|cricketer|player|singer|businessm|businessw|industrialist|"
                          r"journalist|judge|lawyer|officer|leader|activist|writer|author|athlete|footballer|"
                          r"film ?maker|director|producer|entrepreneur|economist|scientist|diplomat|bureaucrat|"
                          r"civil servant|social worker|born \d|\(born|\d{4}[–-]\d{4}|\d{4}[–-]$", re.I)
+# ತಂಡ, ಹಾಡು, ಸಿನಿಮಾ, ಪ್ರಶಸ್ತಿ, ಟಿವಿ ಸರಣಿ ಇಂಥ ಪುಟಗಳು ಸುದ್ದಿಯ ಚಿತ್ರಕ್ಕೆ ಬೇಡ (The Residents, Years & Years)
+BAD_KIND = re.compile(r"\b(band|musical group|music group|pop group|rock group|duo|album|single by|song|award|"
+                      r"television series|tv series|sitcom|miniseries|web series|\d{4} film|[a-z]+ film$|film series|"
+                      r"novel|video game|comic|fictional|art collective)\b", re.I)
 CITY_DESC = re.compile(r"^(capital|city|town|village|metropolis|megacity|municipality|neighbourhood|suburb|national capital)", re.I)
 SMALL = {"of", "the", "and", "de", "for", "in", "on", "la", "le", "von", "van", "da", "di", "bin", "al"}
 STOP = {"the", "a", "an", "in", "on", "at", "of", "for", "to", "and", "with", "after", "as", "by", "from", "over",
@@ -111,6 +115,57 @@ def _name_words(s: str) -> set[str]:
     return {w for w in norm(re.sub(r"\s*\(.*?\)", "", s)) if len(w) > 2}
 
 
+# ವ್ಯಕ್ತಿಯ ಹುದ್ದೆ/ಕ್ಷೇತ್ರ: ಸುದ್ದಿಯ ಪಾತ್ರ ಮತ್ತು ವಿಕಿಪೀಡಿಯಾ ವಿವರಣೆ ಒಂದೇ ವರ್ಗದಲ್ಲಿರಬೇಕು
+# (ಐಪಿಎಸ್ ಅಧಿಕಾರಿ ಅಜಿತ್ ಕುಮಾರ್ ≠ ನಟ ಅಜಿತ್ ಕುಮಾರ್)
+ROLES = {
+    "politics": (r"politician|minister|\bmla\b|\bmp\b|member of (the )?(parliament|legislative)|legislator|senator|"
+                 r"congressman|lawmaker|president|prime minister|chief minister|governor|head of state|leader of|"
+                 r"supreme leader|chancellor|party leader|opposition leader|speaker|mayor|monarch|king|queen|emperor|"
+                 r"ಸಚಿವ|ಶಾಸಕ|ಸಂಸದ|ಮುಖ್ಯಮಂತ್ರಿ|ಪ್ರಧಾನಿ|ಪ್ರಧಾನ ?ಮಂತ್ರಿ|ಮಂತ್ರಿ|ರಾಷ್ಟ್ರಪತಿ|ಅಧ್ಯಕ್ಷ|ರಾಜಕಾರಣಿ|ರಾಜ್ಯಪಾಲ|ಸ್ಪೀಕರ್|ಸಭಾಧ್ಯಕ್ಷ|ಮೇಯರ್|ನಾಯಕ"),
+    "civil": (r"\bias\b|\bips\b|\bifs\b|civil servant|bureaucrat|administrator|police officer|police chief|"
+              r"director general of police|\bdgp\b|commissioner|collector|secretary|diplomat|ambassador|"
+              r"ಐಎಎಸ್|ಐಪಿಎಸ್|ಐಎಫ್‌?ಎಸ್|ಅಧಿಕಾರಿ|ಜಿಲ್ಲಾಧಿಕಾರಿ|ಆಯುಕ್ತ|ಕಾರ್ಯದರ್ಶಿ|ಡಿಜಿಪಿ|ರಾಯಭಾರಿ|ಪೊಲೀಸ್ ವರಿಷ್ಠ"),
+    "film": (r"actor|actress|film|cinema|director|producer|singer|musician|composer|playback|television|"
+             r"ನಟ|ನಟಿ|ಸಿನಿಮಾ|ಚಿತ್ರನಟ|ನಿರ್ದೇಶಕ|ನಿರ್ಮಾಪಕ|ಗಾಯಕ|ಗಾಯಕಿ|ಸಂಗೀತ"),
+    "sport": (r"cricketer|cricket|footballer|football|player|athlete|tennis|badminton|hockey|boxer|wrestler|"
+              r"chess|grandmaster|olympi|sprinter|coach|batter|batsman|bowler|captain|\btest\b|\bodi\b|t20|pacer|spinner|"
+              r"ಕ್ರಿಕೆಟ್|ಆಟಗಾರ|ವೇಗಿ|ಸ್ಪಿನ್ನರ್|ಟೆಸ್ಟ್|ಏಕದಿನ|ಟಿ20|ಪಂದ್ಯ|ಆಟಗಾರ್ತಿ|ಬ್ಯಾಟರ್|ಬೌಲರ್|ಕ್ರೀಡಾಪಟು|ನಾಯಕತ್ವ|ಕೋಚ್|ತರಬೇತುದಾರ|ಚೆಸ್|ಒಲಿಂಪಿಕ್"),
+    "law": (r"judge|justice|lawyer|advocate|attorney|jurist|ನ್ಯಾಯಮೂರ್ತಿ|ನ್ಯಾಯಾಧೀಶ|ವಕೀಲ"),
+    "business": (r"businessm|businessw|business executive|industrialist|entrepreneur|\bceo\b|chairman|chairperson|"
+                 r"founder|investor|banker|ಉದ್ಯಮಿ|ಸಿಇಒ|ಸ್ಥಾಪಕ|ಬ್ಯಾಂಕರ್|ಹೂಡಿಕೆದಾರ"),
+    "military": (r"army|navy|naval|air force|general\b|commander|military|soldier|ಸೇನೆ|ಸೇನಾ|ಯೋಧ|ಜನರಲ್|ನೌಕಾಪಡೆ|ವಾಯುಪಡೆ"),
+    "religion": (r"spiritual|guru|priest|pope|cleric|seer|swami|monk|religious|ಸ್ವಾಮೀಜಿ|ಮಠಾಧೀಶ|ಗುರು|ಅರ್ಚಕ|ಪೋಪ್"),
+    "writing": (r"writer|author|poet|novelist|journalist|editor|ಲೇಖಕ|ಕವಿ|ಸಾಹಿತಿ|ಪತ್ರಕರ್ತ|ಸಂಪಾದಕ"),
+    "science": (r"scientist|physicist|economist|engineer|researcher|professor|academic|doctor|physician|"
+                r"ವಿಜ್ಞಾನಿ|ಅರ್ಥಶಾಸ್ತ್ರಜ್ಞ|ಎಂಜಿನಿಯರ್|ಪ್ರಾಧ್ಯಾಪಕ|ವೈದ್ಯ"),
+    "activism": (r"activist|social worker|campaigner|ಹೋರಾಟಗಾರ|ಸಾಮಾಜಿಕ ಕಾರ್ಯಕರ್ತ"),
+}
+_ROLE_RE = {k: re.compile(v, re.I) for k, v in ROLES.items()}
+
+
+def role_set(text: str) -> set[str]:
+    return {k for k, r in _ROLE_RE.items() if r.search(text or "")}
+
+
+def story_roles(story: dict, name: str) -> set[str]:
+    """ಸುದ್ದಿ ಆ ವ್ಯಕ್ತಿಗೆ ಕೊಟ್ಟ ಹುದ್ದೆ/ಕ್ಷೇತ್ರ. ಮಾದರಿ ಕೊಟ್ಟ role ಮೊದಲು, ಇಲ್ಲದಿದ್ದರೆ ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹದಲ್ಲಿ
+    ಹೆಸರಿನ ಸುತ್ತಲಿನ ಪದಗಳು, ಅದೂ ಇಲ್ಲದಿದ್ದರೆ ಕನ್ನಡ ತಲೆಬರಹ ಮತ್ತು ಮೊದಲ ಪ್ಯಾರಾ."""
+    if (story.get("role") or "").strip():
+        return role_set(story["role"])
+    last = [w for w in re.findall(r"[a-z]+", name.lower()) if len(w) > 2]
+    near = set()
+    for h in story.get("en", [])[:3]:
+        words = re.findall(r"[\w'.&-]+", h)
+        for i, w in enumerate(words):
+            if last and re.sub(r"'s$|[.']", "", w.lower()) in last:
+                near |= role_set(" ".join(words[max(0, i - 6):i + 4]))
+    if near:
+        return near
+    body = story.get("body") or story.get("what") or []
+    first = body[0] if isinstance(body, list) and body else ""
+    return role_set(" ".join([story.get("t", ""), story.get("sub", ""), first[:600]]))
+
+
 def _w_eq(a: str, b: str) -> bool:
     # Eshwar = Eshwara, Siddaramaiah = Siddaramaih ಇಂಥ ಕಾಗುಣಿತ ವ್ಯತ್ಯಾಸ
     return a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)) and abs(len(a) - len(b)) <= 2)
@@ -131,7 +186,7 @@ def same_person(query: str, title: str, ctx: set[str] | None = None) -> bool:
     return bool(ctx) and len(t) >= 2 and _sub(t, {w for w in ctx if len(w) > 2})
 
 
-def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | None:
+def wiki_page(q: str, ctx: set[str], hint: bool = False, story: dict | None = None) -> tuple[str, str] | None:
     """ಹುಡುಕಾಟದ ಮೊದಲ ವಿಕಿಪೀಡಿಯಾ ಪುಟ ಮತ್ತು ಅದರ ಮುಖ್ಯ ಚಿತ್ರದ ಕಡತ ಹೆಸರು, ಹೆಸರು ಹೊಂದಿದರೆ ಮಾತ್ರ."""
     d = get(WIKI, {"action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": 3,
                    "prop": "pageimages|pageprops|description", "piprop": "name", "ppprop": "disambiguation",
@@ -143,14 +198,27 @@ def wiki_page(q: str, ctx: set[str], hint: bool = False) -> tuple[str, str] | No
             continue
         desc = p.get("description", "")
         dbg("ಪುಟ:", q, "→", p["title"], "|", desc, "|", p.get("pageimage"))
-        if not good_title(p["title"], hint) or BAD_DESC.search(desc) or (not hint and CITY_DESC.search(desc)):
+        if not good_title(p["title"], hint) or BAD_DESC.search(desc) or BAD_KIND.search(desc) \
+                or (not hint and CITY_DESC.search(desc)):
             continue
         tw = norm(re.sub(r"\s*\(.*?\)", "", p["title"]))
         # ವ್ಯಕ್ತಿಯ ಪುಟವಾದರೆ ಪೂರ್ಣ ಹೆಸರು ಹೊಂದಬೇಕು: ಅಡ್ಡಹೆಸರು ಮಾತ್ರ ಹೊಂದಿದರೆ ಸಾಲದು
         # (ಈಶ್ವರ ಖಂಡ್ರೆ ಬದಲು ಮಗ ಸಾಗರ್ ಖಂಡ್ರೆ ಬರಬಾರದು; ವಂಶಾಡಳಿತ ರಾಜಕೀಯದಲ್ಲಿ ಇದು ಸಾಮಾನ್ಯ)
-        if PERSON_DESC.search(desc) and not same_person(q, p["title"], ctx):
+        person = bool(PERSON_DESC.search(desc))
+        if person and not same_person(q, p["title"], ctx):
             dbg("ಬೇರೆ ವ್ಯಕ್ತಿ (ಹೆಸರು ಪೂರ್ತಿ ಹೊಂದುತ್ತಿಲ್ಲ):", q, "→", p["title"])
             continue
+        if person:
+            sr, dr = story_roles(story or {}, q), role_set(desc)
+            if not sr or not dr or not (sr & dr):
+                dbg("ಹುದ್ದೆ ಹೊಂದುತ್ತಿಲ್ಲ:", q, "→", p["title"], "| ಸುದ್ದಿ:", sorted(sr), "| ವಿಕಿ:", sorted(dr))
+                continue
+            # ಅದೇ ಹೆಸರಿನ ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಯೂ ಹುಡುಕಾಟದಲ್ಲಿದ್ದರೆ ಸಂಶಯ: ಫೋಟೋ ಬೇಡ
+            twins = [o for o in pages if o is not p and PERSON_DESC.search(o.get("description", ""))
+                     and same_person(q, o["title"], ctx) and (sr & role_set(o.get("description", "")))]
+            if twins:
+                dbg("ಒಂದೇ ಹೆಸರಿನ ಇಬ್ಬರು:", p["title"], "/", twins[0]["title"])
+                return None
         # ಪುಟದ ಹೆಸರಿನ ಪದಗಳು ಹುಡುಕಿದ ಹೆಸರಿನಲ್ಲಿ ಅಥವಾ ತಲೆಬರಹದಲ್ಲಿ ಇರಬೇಕು (ತಪ್ಪು ವ್ಯಕ್ತಿ ಬರದಂತೆ)
         # ಮಾದರಿ ಸೂಚಿಸಿದ ಹೆಸರಾದರೆ ಅರ್ಧಕ್ಕಿಂತ ಹೆಚ್ಚು ಪದ ಹೊಂದಿದರೆ ಸಾಕು
         if tw and ((tw <= (qw | ctx) and (tw & qw)) or (hint and len(tw & qw) * 2 >= len(qw) >= 2)):
@@ -199,7 +267,7 @@ def find_photo(story: dict) -> dict | None:
     tried = set()
     hint = (story.get("wiki") or "").strip()
     for q in candidates(story):
-        hit = wiki_page(q, ctx, hint=bool(hint) and q == hint)
+        hit = wiki_page(q, ctx, hint=bool(hint) and q == hint, story=story)
         if not hit or hit[1] in tried:
             continue
         tried.add(hit[1])
