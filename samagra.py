@@ -192,6 +192,10 @@ def write(group: list[dict], sec: str) -> dict | None:
         for k in ("what", "keys", "background", "why", "next"):
             res[k] = [tidy(x) for x in res[k] if x.strip()]
         res["timeline"] = [{"d": tidy(x["d"]), "e": tidy(x["e"])} for x in res["timeline"] if x["e"].strip()]
+        yrs = [re.search(r"(1[89]|20)\d\d", x["d"]) for x in res["timeline"]]
+        if res["timeline"] and all(yrs):  # ಘಟನಾವಳಿ ವರ್ಷದ ಕ್ರಮದಲ್ಲಿ
+            res["timeline"] = [x for _, x in sorted(zip([int(y.group(0)) for y in yrs], res["timeline"]),
+                                                     key=lambda t: t[0])]
         res["voices"] = [{"who": tidy(x["who"]), "said": tidy(x["said"])} for x in res["voices"] if x["said"].strip()]
         res["t"], res["sub"] = tidy(res["t"]), tidy(res["sub"])
         problem = u.script_problem(all_text(res))
