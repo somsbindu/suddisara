@@ -306,7 +306,7 @@ function duoBand(){const l=two();if(!l.length)return "";return `<section class="
 function home(){
   const all=sorted();if(!all.length)return W(`<p class="empty">ಸುದ್ದಿಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</p>`);
   const fresh=all.filter(s=>T(s)>=Date.now()-6*3600e3);
-  const lead=fresh.find(s=>s.hot&&wimg(s))||fresh.find(s=>wimg(s))||all[0];
+  const lead=fresh.find(s=>s.hot&&wimg(s))||fresh.find(s=>wimg(s))||all.slice(0,12).find(s=>wimg(s))||all[0];
   const rest=all.filter(s=>s!==lead),lat=rest.slice(0,7),three=rest.slice(7,10),four=rest.slice(10,14),used=new Set([lead,...lat,...three,...four]);
   const lanes=SECS.map(([k,n])=>{const l=all.filter(s=>s.sec===k&&!used.has(s));const c=all.filter(s=>s.sec===k).length;
     return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="g4">${l.slice(0,4).map((s,i)=>gc(s,{pic:i===0,p:i===0})).join("")}</div></section>`:""}).join("");
