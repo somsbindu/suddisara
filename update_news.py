@@ -442,9 +442,9 @@ Rules:
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
 - Format: a short, scannable report in five parts, about 150 to 200 Kannada words in all.
   lead: 1 or 2 sentences: who, what, where, when.
-  why: "ಏಕೆ ಮುಖ್ಯ": 1 or 2 sentences on why this matters to the reader, only from facts in the sources (never your own opinion or guesses).
+  why: "ಏಕೆ ಮುಖ್ಯ": 1 or 2 sentences on why this matters to the reader, only from facts in the sources: its effect, scale or what changes. Neutral tone: no emotional words, no praise or blame, no "ಸಮಾಧಾನ/ಆತಂಕ/ಆಘಾತ" of your own, never your opinion or guesses.
   keys: "ಮುಖ್ಯಾಂಶಗಳು": 3 or 4 points, one sentence each, with the key figures, names and details. A point may start with a short bold-style label and a colon (e.g. "ಕಲಬುರಗಿ ವಲಯ: 7 ಅಂಚೆ ವಿಭಾಗ.").
-  said: "ಅವರು ಹೇಳಿದ್ದು": one attributed statement from the sources, in your own words, with who said it; empty string if no one is quoted.
+  said: "ಅವರು ಹೇಳಿದ್ದು": one statement a named person or body made in the sources, in your own words, with who said it; it must add something not already in the lead or keys; empty string if there is none.
   next: "ಮುಂದೇನು": 1 sentence on what happens next, only if the sources say; else empty string.
 - Never pad or guess. If the sources do not have enough facts for at least 80 words, set skip=true.
 - Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ).
