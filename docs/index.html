@@ -6,7 +6,7 @@
 <title>ಸುದ್ದಿಸಾರ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@500;600;700;800&family=Noto+Serif+Kannada:wght@500;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..100,500..800&family=Noto+Serif+Kannada:wght@500;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--bg2:light-dark(#f4f4f2,#1d1d1d);--ink:light-dark(#151515,#f1f1ee);--mute:light-dark(#5c5c58,#a9a9a3);--line:light-dark(#e2e1dc,#2e2e2c);--brand:#13315c;--brandt:light-dark(#13315c,#9cc3ff);--acc:#f5a623;--alt:#c2410c;--blk:#0d1b2a;--h:"Anek Kannada","Noto Sans Kannada",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -192,6 +192,50 @@ header{background:var(--brand)}
 .most li a::before{content:counter(n);font:800 28px/1 var(--serif);color:var(--acc)}
 .most li a:hover{text-decoration:underline}
 footer{background:var(--brand)}
+/* ವೈರ್ಡ್ ರೀತಿಯ ವಿನ್ಯಾಸ (ಗಾರ್ಡಿಯನ್ ನಿಯಮಗಳ ಮೇಲೆ) */
+:root{--serif:"Anek Kannada","Noto Sans Kannada",sans-serif;--line:light-dark(#0b0b0b,#e6e6e6)}
+header,.strip,.mast,.nav{background:#0b0b0b}
+.strip{border-bottom:1px solid #2a2a2a;color:#bdbdbd}
+.mast{padding-block:10px 14px}
+.brand{display:inline-block;font:800 clamp(40px,6vw,58px)/1.25 var(--h);font-stretch:75%;background:#fff;color:#0b0b0b;padding:4px 16px 0;border:3px solid #fff}
+.mast .tag{margin-top:8px;color:#bdbdbd}
+.nav{border-top:1px solid #2a2a2a;border-bottom:4px solid var(--acc)}
+#nav a{font:700 16.5px var(--h);border-right:0;color:#fff}
+#nav a[aria-current]{color:var(--acc);border-color:transparent}
+.wbar{display:flex;align-items:center;gap:10px;font:700 14px var(--h);border-bottom:3px solid var(--line);padding:14px 0 8px}
+.wbar i{width:12px;height:12px;background:var(--acc)}
+.whero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.whero .gc{border:0;padding:0}.whero .gc .ph img{aspect-ratio:16/9}
+.whero .gc h3{font:800 clamp(30px,3.6vw,46px)/1.18 var(--h);font-stretch:80%;margin:12px 0 10px}
+.whero .gc p{font-size:18px;color:var(--ink);-webkit-line-clamp:5}
+.wsec{display:inline-block;font:800 14px var(--h);color:var(--brandt);border-bottom:3px solid var(--acc);padding-bottom:1px;margin-top:8px}
+.wlat h4{font:800 17px var(--h);border-bottom:3px solid var(--line);padding-bottom:6px;margin:0}
+.wlat a{display:block;border-bottom:1px solid light-dark(#cfcfcf,#3a3a3a);padding:11px 0}
+.wlat a h5{font:700 18px/1.32 var(--h);font-stretch:85%;margin:4px 0 0}
+.wlat a:hover h5,.gc:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.wlat .wsec{margin-top:0}
+.gc{border-top:0;padding-top:0}
+.gc h3{font:800 23px/1.26 var(--h);font-stretch:82%;margin:6px 0 6px}
+.gc .k{display:none}
+.gc .tm{font:600 13px var(--h)}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.g4{gap:28px;padding:26px 0;border-bottom:1px solid var(--line);margin-top:0}
+.g4 .gc h3{font-size:20px}
+.lane{margin-top:30px}
+.lane>h2{font:800 24px var(--h);font-stretch:85%;color:var(--ink);border-top:0;border-bottom:3px solid var(--acc);padding:0 0 4px}
+.lane>h2 a{color:var(--mute)}
+.lane .g4{padding-top:16px}
+.gc .ph img,.gc .hc{border-radius:0}
+.hc{background:var(--brand);border-bottom:6px solid var(--acc)}
+.art h1{font:800 clamp(32px,4vw,52px)/1.16 var(--h);font-stretch:78%}
+.art .kk{font:800 15px var(--h);color:var(--brandt)}
+.art .stand{font:500 clamp(18px,1.7vw,21px)/1.65 "Noto Sans Kannada",sans-serif}
+.art .by{border-top:3px solid var(--line);border-bottom:1px solid var(--line)}
+.art .body>p:first-child::first-letter{font:800 3.4em/0.85 var(--h);float:left;margin:6px 10px 0 0;color:var(--brandt)}
+.most h3{font:800 19px var(--h);border-top:0;border-bottom:3px solid var(--line);padding:0 0 6px}
+.most li a{font:700 16.5px/1.38 var(--h);font-stretch:88%}
+footer{background:#0b0b0b}
+@media(max-width:900px){.whero,.w3{grid-template-columns:minmax(0,1fr)}}
 main{min-height:60vh}
 footer{background:var(--blk);color:#d5d5d0;font-size:14.5px;padding:30px 0;border-top:6px solid var(--acc)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -253,7 +297,7 @@ const scol=s=>`--sc:light-dark(${SC[s.sec]||"#13315c"},#ffb35c)`;
 const ksplit=t=>{const m=String(t).match(/^([^:：]{2,28})[:：]\s*(.+)$/);return m?[m[1],m[2]]:["",t]};
 const kick=s=>{const[k,h]=ksplit(s.t);return `<span class="k">${esc(k||SN[s.sec]||"")} /</span> ${esc(h)}`};
 function gc(s,o={}){const pic=o.pic===false?"":photo(s,"",false,true);
-  return `<a class="gc${o.cls?" "+o.cls:""}" style="${scol(s)}" href="#story-${esc(s.id)}">${o.cls==="glead"?`${pic}<div>`:pic}<h3>${kick(s)}</h3>${o.p===false?"":`<p>${esc(sum(s))}</p>`}<div class="tm">${esc(s.dl)} · ${esc(ago(T(s)))}${s.hot?' · <b style="color:var(--alt)">ಬ್ರೇಕಿಂಗ್</b>':""}</div>${o.cls==="glead"?"</div>":""}</a>`}
+  return `<a class="gc${o.cls?" "+o.cls:""}" style="${scol(s)}" href="#story-${esc(s.id)}">${o.cls==="glead"?`${pic}<div>`:pic}<span class="wsec">${esc(SN[s.sec]||"")}</span><h3>${esc(s.t)}</h3>${o.p===false?"":`<p>${esc(sum(s))}</p>`}<div class="tm">${esc(s.dl)} · ${esc(ago(T(s)))}${s.hot?' · <b style="color:var(--alt)">ಬ್ರೇಕಿಂಗ್</b>':""}</div>${o.cls==="glead"?"</div>":""}</a>`}
 function row(s){return `<a class="row" href="#story-${esc(s.id)}"><div class="meta"><span>${esc(ago(T(s)))}</span>${chips(s)}</div><h4>${esc(s.t)}</h4></a>`}
 function duo(s){const v=s.views,c=(l,x)=>`<div><b>${esc(l)}</b>${esc(x.said)}<small>${esc(x.who)}</small></div>`;
   return `<a class="duo" href="#story-${esc(s.id)}"><h4>${esc(s.t)}</h4><div class="vs">${c(v.pl,v.pro[0])}${c(v.cl,v.con[0])}</div></a>`}
@@ -263,12 +307,12 @@ function home(){
   const all=sorted();if(!all.length)return W(`<p class="empty">ಸುದ್ದಿಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</p>`);
   const fresh=all.filter(s=>T(s)>=Date.now()-6*3600e3);
   const lead=fresh.find(s=>s.hot&&wimg(s))||fresh.find(s=>wimg(s))||all[0];
-  const rest=all.filter(s=>s!==lead),side=rest.slice(0,2),four=rest.slice(2,6),used=new Set([lead,...side,...four]);
+  const rest=all.filter(s=>s!==lead),lat=rest.slice(0,7),three=rest.slice(7,10),four=rest.slice(10,14),used=new Set([lead,...lat,...three,...four]);
   const lanes=SECS.map(([k,n])=>{const l=all.filter(s=>s.sec===k&&!used.has(s));const c=all.filter(s=>s.sec===k).length;
-    return l.length?`<section class="lane" style="--sc:light-dark(${SC[k]},#ffb35c)"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="g4">${l.slice(0,4).map((s,i)=>gc(s,{pic:i===0,p:i===0})).join("")}</div></section>`:""}).join("");
-  return `<div class="wrap gw"><section class="lane" style="margin-top:4px"><h2>ಮುಖ್ಯ ಸುದ್ದಿ</h2>
-  <div class="gtop"><div>${gc(lead,{cls:"glead"})}</div><div class="gside">${side.map((s,i)=>gc(s,{pic:i===0&&!!wimg(s)})).join("")}</div></div>
-  <div class="g4">${four.map(s=>gc(s,{p:false})).join("")}</div></section></div>
+    return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="g4">${l.slice(0,4).map((s,i)=>gc(s,{pic:i===0,p:i===0})).join("")}</div></section>`:""}).join("");
+  return `<div class="wrap"><div class="wbar"><i></i>ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ · ${esc(longDate(new Date()))}</div>
+  <section class="whero"><div>${gc(lead)}</div><aside class="wlat"><h4>ಇತ್ತೀಚಿನದು</h4>${lat.map(s=>`<a href="#story-${esc(s.id)}"><span class="wsec">${esc(SN[s.sec]||"")}</span><h5>${esc(s.t)}</h5></a>`).join("")}</aside></section>
+  ${three.length?`<div class="w3">${three.map(s=>gc(s)).join("")}</div>`:""}${four.length?`<div class="g4">${four.map(s=>gc(s,{p:false})).join("")}</div>`:""}</div>
   ${duoBand()}${pkgBlock()}<div class="wrap" style="padding-bottom:50px">${lanes}</div>`;
 }
 
@@ -307,7 +351,7 @@ function story(id){
   const body=ax?axBody({...s,lead:""}).replace('<p class="lead"></p>',""):`<div class="body">${s.body.slice(1).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
   const rel=sorted().filter(x=>x.id!==s.id).slice(0,6);
   return `<article class="wrap cols art" style="${scol(s)}"><div>
-  <div class="kk"><a href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a>${k?" / "+esc(k):""}</div><h1>${esc(h)}</h1>
+  <div class="kk"><a class="wsec" href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a></div><h1>${esc(s.t)}</h1>
   <p class="stand">${esc(stand)}</p>
   <div class="meta by"><span class="desk">ಸುದ್ದಿಸಾರ ವರದಿ</span><span>${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span>${nsrc(s)}${chips(s)}</div>
   ${photo(s,"")}${body}${viewsHtml(s)}</div>
