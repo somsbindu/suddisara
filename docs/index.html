@@ -151,7 +151,7 @@ button,input{font:inherit}
 :root{--serif:"Noto Serif Kannada","Noto Sans Kannada",serif}
 .strip{background:var(--brand);border-bottom:1px solid #2c4a77;color:#cfd8e6}
 .strip .find{background:#fff}
-.mast{background:var(--brand);text-align:left;padding-block:4px 10px;max-width:none}
+.mast{background:var(--brand);text-align:left;padding-block:4px 10px}
 header{background:var(--brand)}
 .brand{color:#fff;font:800 clamp(52px,9vw,84px)/1.3 var(--serif)}
 .mast .tag{justify-content:flex-start;color:#cfd8e6}.mast .tag::before,.mast .tag::after{display:none}.mast .tag b{color:#fff}
@@ -162,7 +162,7 @@ header{background:var(--brand)}
 .lane>h2{font:800 22px var(--serif);color:var(--sc,var(--brandt));border-top:4px solid var(--sc,var(--brand));padding-top:6px;margin:0 0 10px;display:inline-flex;gap:14px;align-items:baseline}
 .lane>h2 a{font:600 14.5px "Noto Sans Kannada",sans-serif;color:var(--mute)}
 .gc{display:block;border-top:1px solid var(--line);padding-top:8px}
-.gc .ph,.gc .hc{margin:0 0 8px}.gc .ph img,.gc .hc{border-radius:0}
+.gc .ph,.gc .hc{margin:0 0 8px;align-self:start}.gc .ph img,.gc .hc{border-radius:0}
 .gc h3{font:700 19px/1.38 var(--serif);margin:0 0 6px}
 .gc .k{font-weight:800;color:var(--sc,var(--alt))}
 .gc p{margin:0 0 6px;font-size:15px;line-height:1.62;color:var(--mute);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -266,7 +266,7 @@ function home(){
   const lanes=SECS.map(([k,n])=>{const l=all.filter(s=>s.sec===k&&!used.has(s));const c=all.filter(s=>s.sec===k).length;
     return l.length?`<section class="lane" style="--sc:light-dark(${SC[k]},#ffb35c)"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="g4">${l.slice(0,4).map((s,i)=>gc(s,{pic:i===0,p:i===0})).join("")}</div></section>`:""}).join("");
   return `<div class="wrap gw"><section class="lane" style="margin-top:4px"><h2>ಮುಖ್ಯ ಸುದ್ದಿ</h2>
-  <div class="gtop"><div>${gc(lead,{cls:"glead"})}</div><div class="gside">${side.map((s,i)=>gc(s,{pic:i===0})).join("")}</div></div>
+  <div class="gtop"><div>${gc(lead,{cls:"glead"})}</div><div class="gside">${side.map((s,i)=>gc(s,{pic:i===0&&!!wimg(s)})).join("")}</div></div>
   <div class="g4">${four.map(s=>gc(s,{p:false})).join("")}</div></section></div>
   ${duoBand()}${pkgBlock()}<div class="wrap" style="padding-bottom:50px">${lanes}</div>`;
 }
@@ -295,7 +295,7 @@ function srcPanel(s){const ok=(s.links||[]).filter(l=>/^https?:\/\//.test(l.u||"
   return `<div class="panel"><h3>ಮೂಲಗಳು</h3><div class="slist">${l.join("")}</div></div>`}
 const tools=(a,b)=>`<div class="panel"><button class="btn y" id="cp">${a}</button><button class="btn o" id="cpt">ಶೀರ್ಷಿಕೆ ಮಾತ್ರ</button>${b}</div>`;
 function axBody(s){if(!(s.keys&&s.keys.length))return `<div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
-  const L=(h,t)=>t?`<p><span class="lb">${h}:</span> ${esc(t)}</p>`:"";
+  const L=(h,t)=>t?`<p><span class="lb">${h}:</span> ${esc(String(t).replace(new RegExp("^\\s*"+h+"\\s*[:：]\\s*"),""))}</p>`:"";
   return `<div class="axs"><p class="lead">${esc(s.lead)}</p>${L("ಏಕೆ ಮುಖ್ಯ",s.why)}<div class="lb">ಮುಖ್ಯಾಂಶಗಳು:</div><ul>${s.keys.map(k=>`<li>${keyHtml(k)}</li>`).join("")}</ul>${L("ಅವರು ಹೇಳಿದ್ದು",s.said)}${L("ಮುಂದೇನು",s.next)}</div>`}
 function axText(s){if(!(s.keys&&s.keys.length))return s.body.join("\n\n");
   return [s.lead,s.why?"ಏಕೆ ಮುಖ್ಯ: "+s.why:"","ಮುಖ್ಯಾಂಶಗಳು:\n"+s.keys.map(k=>"• "+k).join("\n"),s.said?"ಅವರು ಹೇಳಿದ್ದು: "+s.said:"",s.next?"ಮುಂದೇನು: "+s.next:""].filter(Boolean).join("\n\n")}
