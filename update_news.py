@@ -440,13 +440,8 @@ Rules:
 - Use ONLY facts in the source material. Never invent names, numbers, quotes, places, dates or reactions. If something is unclear, leave it out.
 - Write in your own words, as a fresh report. Do not translate sentence by sentence and do not copy any sentence or headline from a source.
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
-- Format: a short, scannable report in five parts, about 150 to 200 Kannada words in all.
-  lead: 1 or 2 sentences: who, what, where, when.
-  why: "ಏಕೆ ಮುಖ್ಯ": 1 or 2 sentences on why this matters to the reader, only from facts in the sources: its effect, scale or what changes. Neutral tone: no emotional words, no praise or blame, no "ಸಮಾಧಾನ/ಆತಂಕ/ಆಘಾತ" of your own, never your opinion or guesses.
-  keys: "ಮುಖ್ಯಾಂಶಗಳು": 3 or 4 points, one sentence each, with the key figures, names and details. A point may start with a short bold-style label and a colon (e.g. "ಕಲಬುರಗಿ ವಲಯ: 7 ಅಂಚೆ ವಿಭಾಗ.").
-  said: "ಅವರು ಹೇಳಿದ್ದು": one statement a named person or body made in the sources, in your own words, with who said it; it must add something not already in the lead or keys; empty string if there is none.
-  next: "ಮುಂದೇನು": 1 sentence on what happens next, only if the sources say; else empty string.
-- Never pad or guess. If the sources do not have enough facts for at least 80 words, set skip=true.
+- Length: follow the length target given with the sources. Paragraph 1 is the lead: who, what, where, when. Middle paragraphs: details, figures and attributed statements in order of importance. Last paragraph: background or what happens next, only from the sources.
+- Never pad or guess to reach the length. If the facts run out, write a shorter report (at least 100 words). If the sources do not have enough facts for 100 words, set skip=true.
 - Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ).
 - Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
@@ -467,15 +462,11 @@ WRITE_SCHEMA = {
         "place_en": {"type": "string"},
         "sec": {"type": "string", "enum": SECTIONS},
         "hot": {"type": "boolean"},
-        "lead": {"type": "string"},
-        "why": {"type": "string"},
-        "keys": {"type": "array", "items": {"type": "string"}},
-        "said": {"type": "string"},
-        "next": {"type": "string"},
+        "body": {"type": "array", "items": {"type": "string"}},
         "wiki": {"type": "string"},
         "role": {"type": "string"},
     },
-    "required": ["skip", "t", "place", "place_en", "sec", "hot", "lead", "why", "keys", "said", "next", "wiki"],
+    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body", "wiki"],
     "additionalProperties": False,
 }
 
@@ -549,8 +540,10 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
             f"Article text:\n{text or '(article text not available; use only the headline and summary)'}"
         )
     has_text = any("Article text:\n(article text not available" not in part for part in parts)
-    target = ("Length target: about 150 to 200 Kannada words in all, in the five parts. Pick the most important facts from the article text." if has_text
-              else "Length target: about 80 to 150 Kannada words in all (only the headline and summary are available); keys may have 2 points, said and next may be empty.")
+    target = (("Length target: 300 to 400 Kannada words in 5 or 6 paragraphs (aim for about 350). "
+               "The article text usually has enough: use all its relevant facts, figures, attributed quotes and background. "
+               "Go below 300 only if the article itself is short.") if has_text
+              else "Length target: 100 to 200 Kannada words in 3 short paragraphs (only the headline and summary are available).")
     pick["_src"] = "\n\n".join(parts)  # 'ಎರಡು ನೋಟ' ಹಂತ ಇದೇ ಪಠ್ಯವನ್ನು ಬಳಸುತ್ತದೆ
     user = (
         f"{target}\n"
@@ -561,9 +554,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         res = ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=8000)
         if not res or res.get("skip"):
             return None
-        parts_ = {k: (res.get(k) or "").strip() for k in ("lead", "why", "said", "next")}
-        keys = [k.strip().lstrip("•-* ").strip() for k in (res.get("keys") or []) if k.strip()][:5]
-        body = [x for x in [parts_["lead"], parts_["why"], *keys, parts_["said"], parts_["next"]] if x]
+        body = [p.strip() for p in res["body"] if p.strip()]
         problem = script_problem(res["t"] + " " + " ".join(body))
         if not problem and not place_ok(res.get("place_en", ""), user):
             problem = f"ಊರಿನ ಹೆಸರು ಮೂಲದಲ್ಲಿ ಇಲ್ಲ: {res.get('place_en', '')!r}"
@@ -577,19 +568,15 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
     else:
         return None
     words = kannada_words(body)
-    if not parts_["lead"] or not keys or words < 70 or words > (320 if has_text else 220):
+    if words < 90 or words > (460 if has_text else 240):
         print(f"  ! ಪದಗಳ ಸಂಖ್ಯೆ {words}; ಬಿಡಲಾಗಿದೆ: {res['t'][:60]}")
         return None
     if re.search(r"[೦-೯]", res["t"] + "".join(body)):  # ಕನ್ನಡ ಅಂಕಿ ಬಂದರೆ ಇಂಗ್ಲಿಷ್ ಅಂಕಿಗೆ ಬದಲಿಸು
         tr = str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")
         res["t"] = res["t"].translate(tr)
         body = [p.translate(tr) for p in body]
-        keys = [p.translate(tr) for p in keys]
-        parts_ = {k: v.translate(tr) for k, v in parts_.items()}
     res["t"] = fix_zwnj(res["t"])
     body = [fix_zwnj(p) for p in body]
-    keys = [fix_zwnj(p) for p in keys]
-    parts_ = {k: fix_zwnj(v) for k, v in parts_.items()}
     place = fix_zwnj(res["place"].strip())
     now = datetime.now(IST)
     date = f"{KN_MONTH_SHORT[now.month - 1]}.{now.day}"
@@ -600,12 +587,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         "at": now.isoformat(timespec="seconds"),
         "dl": f"{place}, {date}" if place else date,
         "t": res["t"].strip(),
-        "body": body,  # ಹಳೆಯ ರೂಪ (ಹುಡುಕಾಟ, ನಕಲು, ಫೋಟೋಗೆ): ಎಲ್ಲ ಭಾಗಗಳು ಸೇರಿ
-        "lead": parts_["lead"],
-        "why": parts_["why"],
-        "keys": keys,
-        **({"said": parts_["said"]} if parts_["said"] else {}),
-        **({"next": parts_["next"]} if parts_["next"] else {}),
+        "body": body,
         "src": sorted({c["source"] for c in group}),
         "links": [{"n": c["source"], "u": c["link"], "t": c["title"]} for c in group][:5],
         **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
