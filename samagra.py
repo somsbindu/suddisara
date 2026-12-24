@@ -69,7 +69,7 @@ Rules:
 - Write in your own words. Do not translate sentence by sentence and do not copy sentences from a source.
 - Attribute claims ("... ಎಂದು ಸರ್ಕಾರ ತಿಳಿಸಿದೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone.
 - Total length about 700 to 1000 Kannada words across all parts. Do not repeat the same fact in several parts.
-- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees. Standard Kannada newspaper spellings (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಐರೋಪ್ಯ ಒಕ್ಕೂಟ).
+- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees. Standard Kannada newspaper spellings (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಐರೋಪ್ಯ ಒಕ್ಕೂಟ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam.
 - When a Kannada case ending follows a word that ends in ್ (ಕೀವ್, ಇಂಗ್ಲೆಂಡ್), put a zero-width non-joiner between them: ಕೀವ್‌ನಲ್ಲಿ, ಇಂಗ್ಲೆಂಡ್‌ನ.
 - place: the dateline city in Kannada; place_en: the same city in English, spelled as in the sources.
 - If the sources are opinion pieces or have too few facts for a package, set skip=true.
@@ -119,7 +119,7 @@ TR = str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")
 
 
 def tidy(s: str) -> str:
-    return u.fix_zwnj(s.strip().translate(TR))
+    return u.fix_terms(u.fix_zwnj(s.strip().translate(TR)))
 
 
 def all_text(p: dict) -> str:
