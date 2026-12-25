@@ -442,7 +442,7 @@ Rules:
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
 - Length: follow the length target given with the sources. Paragraph 1 is the lead: who, what, where, when. Middle paragraphs: details, figures and attributed statements in order of importance. Last paragraph: background or what happens next, only from the sources.
 - Never pad or guess to reach the length. If the facts run out, write a shorter report (at least 100 words). If the sources do not have enough facts for 100 words, set skip=true.
-- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam.
+- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam. Reservation (quota) is ಮೀಸಲಾತಿ or ಮೀಸಲು (e.g. ಮೀಸಲಾತಿ ರಹಿತ, ಮೀಸಲು ಕ್ಷೇತ್ರ), never ಆರಕ್ಷಣ/ಆರಕ್ಷಣೆ.
 - Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
 - If it happened in a small town or village, use the well-known city or state as the dateline (e.g. ಗೋವಾ, ಮೈಸೂರು) and name the small place in the body.
@@ -529,8 +529,17 @@ _HOUSE_RE = re.compile(r"ಮಸೂದೆ|ವಿಧೇಯಕ|ಸಭೆ|ಸಂಸ�
 _EXAM_RE = re.compile(r"ವಿದ್ಯಾರ್ಥಿ|ಪರೀಕ್ಷೆ|ಫಲಿತಾಂಶ|ಅಂಕ")
 
 
+_RESERVE = (("ಆರಕ್ಷಣೆಯನ್ನು", "ಮೀಸಲಾತಿಯನ್ನು"), ("ಆರಕ್ಷಣವನ್ನು", "ಮೀಸಲಾತಿಯನ್ನು"), ("ಆರಕ್ಷಣೆಯಲ್ಲಿ", "ಮೀಸಲಾತಿಯಲ್ಲಿ"),
+            ("ಆರಕ್ಷಣದಲ್ಲಿ", "ಮೀಸಲಾತಿಯಲ್ಲಿ"), ("ಆರಕ್ಷಣೆಯ", "ಮೀಸಲಾತಿಯ"), ("ಆರಕ್ಷಣದ", "ಮೀಸಲಾತಿಯ"),
+            ("ಆರಕ್ಷಣೆಯು", "ಮೀಸಲಾತಿಯು"), ("ಆರಕ್ಷಣವು", "ಮೀಸಲಾತಿಯು"), ("ಆರಕ್ಷಣೆಗೆ", "ಮೀಸಲಾತಿಗೆ"),
+            ("ಆರಕ್ಷಣಕ್ಕೆ", "ಮೀಸಲಾತಿಗೆ"), ("ಆರಕ್ಷಣೆ", "ಮೀಸಲಾತಿ"), ("ಆರಕ್ಷಣ", "ಮೀಸಲಾತಿ"))
+
+
 def fix_terms(text: str) -> str:
-    """ಸದನದಲ್ಲಿ ಮಸೂದೆ 'ಪಾಸ್' = ಅನುಮೋದನೆ; ಉತ್ತೀರ್ಣ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮಾತ್ರ."""
+    """ಸದನದಲ್ಲಿ ಮಸೂದೆ 'ಪಾಸ್' = ಅನುಮೋದನೆ (ಉತ್ತೀರ್ಣ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮಾತ್ರ); reservation = ಮೀಸಲಾತಿ/ಮೀಸಲು, ಆರಕ್ಷಣ ಅಲ್ಲ."""
+    if "ಆರಕ್ಷಣ" in text:
+        for a, b in _RESERVE:
+            text = text.replace(a, b)
     if "ಉತ್ತೀರ್ಣ" not in text or not _HOUSE_RE.search(text) or _EXAM_RE.search(text):
         return text
     for a, b in (("ಉತ್ತೀರ್ಣವಾಗಿದೆ", "ಅನುಮೋದನೆಗೊಂಡಿದೆ"), ("ಉತ್ತೀರ್ಣಗೊಂಡಿದೆ", "ಅನುಮೋದನೆಗೊಂಡಿದೆ"),
