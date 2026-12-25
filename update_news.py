@@ -45,6 +45,8 @@ REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐ
 MAX_NEW = int(os.environ.get("SUDDI_MAX_STORIES", "6"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಗರಿಷ್ಠ ಹೊಸ ಸುದ್ದಿ
 MAX_VIEWS = int(os.environ.get("SUDDI_MAX_VIEWS", "2"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಎಷ್ಟು ವಿವಾದದ ಸುದ್ದಿಗೆ 'ಎರಡು ನೋಟ' (0 = ಬೇಡ)
 MAX_AGE_HOURS = float(os.environ.get("SUDDI_MAX_AGE_HOURS", "12"))
+# ಫೀಡ್‌ನ ದಿನಾಂಕ ಹೊಸದಾಗಿದ್ದರೂ ಲೇಖನದ ಪುಟದಲ್ಲಿರುವ ಮೂಲ ಪ್ರಕಟಣೆ ದಿನಾಂಕ ಇದಕ್ಕಿಂತ ಹಳೆಯದಾದರೆ ಬಿಡಿ
+ARTICLE_MAX_AGE_HOURS = float(os.environ.get("SUDDI_ARTICLE_MAX_AGE_HOURS", "36"))
 KEEP_STORIES = int(os.environ.get("SUDDI_KEEP", "150"))
 MAX_CANDIDATES = 90
 
@@ -419,16 +421,69 @@ def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict] | 
 
 
 # ---------------------------------------------------------------- 3. ಲೇಖನದ ಪಠ್ಯ
-def article_text(url: str) -> str:
+_PUB_KEYS = ("article:published_time", "og:article:published_time", "article:published", "datepublished",
+             "publish-date", "publish_date", "publishdate", "pubdate", "dc.date.issued", "parsely-pub-date",
+             "sailthru.date", "date")
+_META_RE = re.compile(r"<meta\b[^>]*>", re.I)
+_ATTR_RE = re.compile(r'([a-zA-Z:_.-]+)\s*=\s*["\']([^"\']*)["\']')
+_JSONLD_RE = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
+_TIME_RE = re.compile(r'<time\b[^>]*itemprop=["\']datePublished["\'][^>]*datetime=["\']([^"\']+)', re.I)
+
+
+def _parse_dt(v: str) -> datetime | None:
+    v = (v or "").strip()
+    if not re.match(r"\d{4}-\d{2}-\d{2}", v):
+        return None
+    try:
+        d = datetime.fromisoformat(v.replace("Z", "+00:00").replace(" ", "T", 1))
+    except ValueError:
+        try:
+            d = datetime.fromisoformat(v[:10])
+        except ValueError:
+            return None
+    return d if d.tzinfo else d.replace(tzinfo=IST)
+
+
+def page_published(html_text: str) -> datetime | None:
+    """ಲೇಖನದ ಪುಟದಲ್ಲಿರುವ ಮೂಲ ಪ್ರಕಟಣೆ ದಿನಾಂಕ (ಮೆಟಾ, JSON-LD, time ಟ್ಯಾಗ್). ಹಲವು ಸಿಕ್ಕರೆ ಅತಿ ಹಳೆಯದು."""
+    found = []
+    for m in _META_RE.finditer(html_text[:300000]):
+        a = {k.lower(): v for k, v in _ATTR_RE.findall(m.group(0))}
+        key = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
+        if key in _PUB_KEYS and a.get("content"):
+            found.append(_parse_dt(a["content"]))
+    found = [d for d in found if d and d.year >= 1990]
+    if found:  # ಪುಟದ ಮೆಟಾ ದಿನಾಂಕಗಳು ಪುಟಕ್ಕೇ ಸೇರಿದವು
+        return min(found)
+    # ಇಲ್ಲದಿದ್ದರೆ ಮೊದಲ JSON-LD/time ದಿನಾಂಕ ಮಾತ್ರ (ಪಕ್ಕದ 'ಸಂಬಂಧಿತ ಸುದ್ದಿ'ಗಳ ದಿನಾಂಕ ಬೇಡ)
+    for rx in (_JSONLD_RE, _TIME_RE):
+        for x in rx.findall(html_text[:500000]):
+            d = _parse_dt(x)
+            if d and d.year >= 1990:
+                return d
+    return None
+
+
+def article_page(url: str) -> tuple[str, datetime | None]:
+    """ಲೇಖನದ ಪಠ್ಯ ಮತ್ತು ಪುಟದ ಮೂಲ ಪ್ರಕಟಣೆ ದಿನಾಂಕ."""
     try:
         host = (urlparse(url).hostname or "")
         ua = FEED_UA if any(host == h or host.endswith("." + h) for h in FEED_UA_HOSTS) else UA
         r = requests.get(url, headers={"User-Agent": ua}, timeout=25)
         if r.status_code != 200:
-            return ""
-        return (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "")[:7000]
+            return "", None
+        text = (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "")[:7000]
+        return text, page_published(r.text)
     except Exception:
-        return ""
+        return "", None
+
+
+def article_text(url: str) -> str:
+    return article_page(url)[0]
+
+
+def is_stale(published: datetime | None) -> bool:
+    return bool(published) and published < datetime.now(timezone.utc) - timedelta(hours=ARTICLE_MAX_AGE_HOURS)
 
 
 # ---------------------------------------------------------------- 4. ಕನ್ನಡ ವರದಿ
@@ -557,7 +612,14 @@ def place_ok(place_en: str, user: str) -> bool:
 def write_story(group: list[dict], pick: dict) -> dict | None:
     parts = []
     for i, c in enumerate(group[:3]):
-        text = article_text(c["link"]) if i < 2 else ""
+        text, published = article_page(c["link"]) if i < 2 else ("", None)
+        if i == 0 and is_stale(published):
+            # ಫೀಡ್‌ನಲ್ಲಿ ಹೊಸ ದಿನಾಂಕ ಇದ್ದರೂ ಲೇಖನ ಹಳೆಯದು (ಉದಾ: ಪತ್ರಿಕೆ ಹಳೆಯ ಲೇಖನವನ್ನು ಮತ್ತೆ ಫೀಡ್‌ಗೆ ಹಾಕಿದಾಗ)
+            print(f"  ! ಹಳೆಯ ಲೇಖನ (ಮೂಲ ದಿನಾಂಕ {published:%Y-%m-%d}); ಬಿಡಲಾಗಿದೆ: {c['title'][:60]}")
+            pick["_stale"] = True
+            return None
+        if i > 0 and is_stale(published):
+            continue
         parts.append(
             f"### Source {i + 1}: {c['source']}\nHeadline: {c['title']}\nPublished: {c['time']}\n"
             f"Feed summary: {c['summary'] or '-'}\n"
@@ -735,7 +797,8 @@ def main() -> int:
     seen: dict = state.get("seen", {})
 
     print(f"ಎಪಿಐ: {PROVIDER} | ಮಾದರಿ: {MODEL} | ಗರಿಷ್ಠ {MAX_NEW} ಸುದ್ದಿ")
-    cands = fetch_candidates(cfg, seen)
+    stale: dict = state.get("stale", {})  # ಹಳೆಯದೆಂದು ಕಂಡ ಲೇಖನಗಳು (30 ದಿನ ನೆನಪು)
+    cands = fetch_candidates(cfg, {**seen, **stale})
     print(f"ಒಟ್ಟು ಹೊಸ ತಲೆಬರಹಗಳು: {len(cands)}")
     new_stories = []
     views_tried = 0
@@ -772,7 +835,10 @@ def main() -> int:
         fails = state.setdefault("fails", {})
         for p in picks or []:
             keys = [cands[i]["key"] for i in p["items"] if 0 <= i < len(cands)]
-            if not p.get("_ok") and keys and fails.get(keys[0], 0) < 1:
+            if p.get("_stale"):
+                for k in keys[:1]:
+                    stale[k] = now_iso
+            if not p.get("_ok") and not p.get("_stale") and keys and fails.get(keys[0], 0) < 1:
                 fails[keys[0]] = fails.get(keys[0], 0) + 1
                 print(f"  ~ ಮುಂದಿನ ಓಟದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನ: {cands[p['items'][0]]['title'][:60]}")
                 continue
@@ -783,6 +849,8 @@ def main() -> int:
     # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
     old = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
     state["seen"] = {k: v for k, v in seen.items() if v >= old}
+    month = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+    state["stale"] = {k: v for k, v in stale.items() if v >= month}
     if len(state.get("fails", {})) > 200:
         state["fails"] = dict(list(state["fails"].items())[-200:])
     save_json(SEEN_FILE, state)
