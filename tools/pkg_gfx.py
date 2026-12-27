@@ -35,7 +35,7 @@ def make():
                 print("STOP credit cap", used); return
             body = {"inputText": c["text"], "textMode": "preserve", "format": "social", "numCards": 1, "cardSplit": "inputTextBreaks",
                     "imageOptions": {"source": "noImages"}, "cardOptions": {"dimensions": c.get("dims", "1x1")},
-                    "textOptions": {"language": "kn"}, "exportAs": "png", "additionalInstructions": RULES}
+                    "textOptions": {"language": "kn"}, "exportAs": "png", "additionalInstructions": RULES + " " + c.get("extra", "")}
             if t: body["themeId"] = t.strip()
             r = requests.post(f"{BASE}/generations", headers=H, json=body, timeout=60)
             if not r.ok:
