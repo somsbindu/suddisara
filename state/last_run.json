@@ -1,14 +1,12 @@
 {
-"at": "2026-12-27T17:42:17+05:30",
+"at": "2026-12-27T18:40:36+05:30",
 "provider": "openai",
 "model": "deepseek/deepseek-v4-pro",
 "headlines": 90,
 "new_stories": 5,
-"two_sided": 0,
-"tokens_in": 34276,
-"tokens_out": 20639,
-"cost_usd_estimate": 0.0928,
-"errors": [
-"! ಎಪಿಐ 500; ಸ್ವಲ್ಪ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನ."
-]
+"two_sided": 1,
+"tokens_in": 36446,
+"tokens_out": 23500,
+"cost_usd_estimate": 0.1035,
+"errors": []
 }
