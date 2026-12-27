@@ -8,7 +8,7 @@
   "name": "shares",
   "text": "# 22 ದಿನಗಳಲ್ಲಿ ಷೇರುಗಳ ಜಿಗಿತ\n\n| ಕಂಪನಿ | ಡಿ.2 | ಡಿ.24 | ಏರಿಕೆ |\n|---|---|---|---|\n| ಫೋರ್ಟಿನೆಟ್ | $147.84 | $202.14 | ಶೇ.36.73 |\n| ಪಾಲೋ ಆಲ್ಟೊ | $404.58 | $500.95 | ಶೇ.23.82 |\n| ಕ್ರೌಡ್‌ಸ್ಟ್ರೈಕ್ | $239.25 | $259.64 | ಶೇ.8.52 |\n| ನಾಸ್ಡಾಕ್-100 | 27,367.56 | 28,003.51 | ಶೇ.2.32 |",
   "dims": "1x1",
-  "extra": "In the table, make the first column (company names) much wider so that no name or number ever breaks across lines; keep the other three columns narrow."
+  "extra": "Use a smaller font size inside the table so that every company name and every number fits on one single line in its cell; never wrap or break any word or number. Columns sized to their content."
  },
  {
   "name": "dates",
