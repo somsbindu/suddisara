@@ -330,7 +330,7 @@ const sorted=()=>[...data.stories].sort((a,b)=>T(b)-T(a));
 function tickClock(){$("#today").textContent=longDate(new Date());$("#clock").textContent=` · ${hm(new Date())} IST`}
 
 function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`;
-  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+SECS.filter(([k])=>data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
+  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+SECS.filter(([k])=>k==="tech"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
 
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);

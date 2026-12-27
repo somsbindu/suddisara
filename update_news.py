@@ -357,7 +357,7 @@ You get a numbered list of fresh English headlines from Indian newspapers' RSS f
 Pick the most newsworthy distinct events for a Kannada reader. Group items that report the same event. Never pick an event the site already covers unless there is a clear new development.
 Priority: first, every major national or international event of wide importance (treaties and trade agreements, big government or Supreme Court decisions, elections, wars, major disasters, big economic news); always pick these and mark them hot=true. Then Karnataka and Bengaluru, then other national, international, business, sports, science/technology, health and cinema news. Skip opinion pieces, editorials, live blogs, quizzes, horoscopes, photo galleries and promotional content.
 Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), tech (new cars, bikes, scooters, EVs, phones, laptops and other gadgets), vishesha (features).
-tech is for consumer automobiles and gadgets: launches, prices, specifications, reviews and sales of cars, bikes, scooters, electric vehicles, phones, laptops, tablets, watches and similar devices. Science, space, AI policy and telecom regulation stay in vijnana. In every run, if the fresh items include such a launch or review, pick one tech event (not counted as a priority above), unless the only such items are shopping lists, discount deals or "best X under Rs" buying guides, which you skip.
+tech is for consumer automobiles and gadgets: launches, prices, specifications, reviews and sales of cars, bikes, scooters, electric vehicles, phones, laptops, tablets, watches and similar devices. Science, space, AI policy and telecom regulation stay in vijnana. In every run, if the fresh items include such a launch or review, pick one tech event (not counted as a priority above), Year-end roundups and "best X" or price-range guides are fine for tech; skip only sale, discount, coupon and shopping-deal posts.
 Mark hot=true only for major breaking news.
 Mark contested=true only when the items show a real public dispute with two sides that have both spoken (government and opposition, two countries, two parties in court, a policy and its critics). Accidents, crimes, weather, sport results, deaths and market reports are contested=false."""
 
@@ -418,7 +418,32 @@ def pick_stories(cands: list[dict], existing_titles: list[str]) -> list[dict] | 
     if res is None:
         return None  # ಎಪಿಐ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ: ತಲೆಬರಹಗಳನ್ನು 'ನೋಡಿದ' ಎಂದು ಗುರುತಿಸಬಾರದು
     picks = (res.get("picks") or [])[:MAX_NEW]
-    return [p for p in picks if p["items"] and all(0 <= i < len(cands) for i in p["items"])]
+    picks = [p for p in picks if p["items"] and all(0 <= i < len(cands) for i in p["items"])]
+    return ensure_tech(picks, cands)
+
+
+_PROMO_RE = re.compile(r"\b(deals?|discount|sale|coupon|offers?|cashback|amazon|flipkart|big billion|prime day)\b", re.I)
+
+
+def ensure_tech(picks: list[dict], cands: list[dict]) -> list[dict]:
+    """ಪ್ರತಿ ಓಟದಲ್ಲಿ ಒಂದು ಟೆಕ್ (ವಾಹನ/ಗ್ಯಾಜೆಟ್) ಸುದ್ದಿ: ಮಾದರಿ ಆರಿಸದಿದ್ದರೆ ಟೆಕ್ ಫೀಡ್‌ನ ಹೊಸ ಐಟಂ ಸೇರಿಸಿ.
+    ಒಟ್ಟು ಸುದ್ದಿಗಳ ಸಂಖ್ಯೆ MAX_NEW ಮೀರುವುದಿಲ್ಲ, ಹಾಗಾಗಿ ಖರ್ಚು ಬದಲಾಗುವುದಿಲ್ಲ."""
+    if any(p.get("sec") == "tech" for p in picks):
+        return picks
+    used = {i for p in picks for i in p["items"]}
+    pool = [i for i, c in enumerate(cands)
+            if c.get("sec_hint") == "tech" and i not in used and not _PROMO_RE.search(c["title"])]
+    if not pool:
+        return picks
+    i = max(pool, key=lambda j: cands[j]["time"])
+    tp = {"items": [i], "sec": "tech", "hot": False, "contested": False}
+    if len(picks) >= MAX_NEW:
+        cut = next((k for k in range(len(picks) - 1, -1, -1) if not picks[k].get("hot")), None)
+        if cut is None:
+            return picks
+        picks = picks[:cut] + picks[cut + 1:]
+    print(f"  + ಟೆಕ್ ಸುದ್ದಿ ಸೇರಿಸಲಾಗಿದೆ: {cands[i]['title'][:70]}")
+    return picks + [tp]
 
 
 # ---------------------------------------------------------------- 3. ಲೇಖನದ ಪಠ್ಯ
