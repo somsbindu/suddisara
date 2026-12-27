@@ -46,12 +46,14 @@ jobs:
           SAMAGRA_COUNT: ${{ inputs.count || '1' }}
           SAMAGRA_TOPIC: ${{ inputs.topic }}
           SAMAGRA_URL: ${{ inputs.url }}
+          XI_KEY: ${{ secrets.SOMU }}   # ಎಲೆವೆನ್ ಲ್ಯಾಬ್ಸ್ ಕನ್ನಡ ಧ್ವನಿ (ಪ್ಯಾಕೇಜ್‌ಗೆ ಸುಮಾರು 3,000 ಅಕ್ಷರ)
         run: python samagra.py
       - name: ಉಳಿಸಿ
         run: |
           git config user.name "suddisara-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in docs/samagra.json state/samagra_run.json; do [ -f "$f" ] && git add "$f"; done
+          git add -A docs/a 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ಬದಲಾವಣೆ ಇಲ್ಲ"
           else

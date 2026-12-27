@@ -244,6 +244,7 @@ footer b{color:#fff;font:800 25px/1 var(--h)}footer p{margin:8px 0 0;max-width:6
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ಪಾರ್ಟಿಕಲ್ ರೀತಿ */
+.listen{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.listen span{font-weight:700;color:#e8590c}.listen audio{width:100%;max-width:420px}
 .gfx{margin:14px 0;max-width:560px}.gfx img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.gfx figcaption{font-size:.8rem;color:#666;margin-top:4px}
 :root{--line:light-dark(#e3e5eb,#2e2e2c);--bg2:light-dark(#f3f4f7,#1a1a1a)}
 :root,:root[data-theme=dark]{color-scheme:light}
@@ -444,7 +445,7 @@ function pkgText(p){const L=[p.t,"",p.sub,"",`${p.dl}: `+p.what.join("\n\n")];
   return L.join("\n")}
 function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return W(`<p class="empty">ಈ ಪ್ಯಾಕೇಜ್ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a></p>`);
   const sec=(h,b)=>b?`<h3><i></i>${h}</h3>${b}`:"";
-  return `<article><div class="band"><div class="wrap"><div><a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a><h2>${esc(p.t)}</h2><p>${esc(p.sub)}</p><div class="meta" style="margin-top:14px"><span class="desk">${esc(p.dl)}</span><span>${esc(stamp(PK(p)))} IST</span><span>${esc(p.words||"")} ಪದಗಳು</span></div></div>${photo(p,"",true)}</div></div>
+  return `<article><div class="band"><div class="wrap"><div><a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a><h2>${esc(p.t)}</h2><p>${esc(p.sub)}</p><div class="meta" style="margin-top:14px"><span class="desk">${esc(p.dl)}</span><span>${esc(stamp(PK(p)))} IST</span><span>${esc(p.words||"")} ಪದಗಳು</span></div>${p.audio?`<div class="listen"><span>ಕೇಳಿ</span><audio controls preload="none" src="${esc(p.audio)}"></audio></div>`:""}</div>${photo(p,"",true)}</div></div>
   <div class="wrap cols"><div>
   ${sec("ಏನಾಗಿದೆ",`<div class="body">${paras(p.what)}</div>`)}
   ${sec("ಮುಖ್ಯಾಂಶಗಳು",p.keys.length?`<ul class="keys">${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`:"")}

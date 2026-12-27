@@ -262,6 +262,11 @@ def main() -> int:
             photos.add_photos(new)
         except Exception as e:
             print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
+        try:  # ಎಲೆವೆನ್ ಲ್ಯಾಬ್ಸ್ ಕನ್ನಡ ಧ್ವನಿ (ಪ್ಯಾಕೇಜ್‌ಗೆ ಮಾತ್ರ)
+            import tts
+            tts.add_audio(new)
+        except Exception as e:
+            print(f"  ! ಧ್ವನಿ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
         pk = sorted(new + data["packages"], key=lambda x: x["at"], reverse=True)[:KEEP]
         u.save_json(PKG_FILE, {"updated": datetime.now(u.IST).isoformat(timespec="seconds"), "packages": pk})
     pin, pout = u.PRICES.get(u.MODEL, (0.0, 0.0))
