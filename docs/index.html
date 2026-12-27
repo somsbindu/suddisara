@@ -255,19 +255,19 @@ header,.strip,.mast{background:var(--bg)}
 #nav a:hover{color:var(--ink)}#nav a[aria-current]{background:var(--brand);color:#fff}
 .wbar{border:0;padding:20px 0 12px}
 .pfeed{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;padding-bottom:20px}
-.pc{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
-.pc:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.pc .ph.sm,.pc .hc{border-radius:14px;overflow:hidden;aspect-ratio:1/1;align-self:start}
-.pc .ph.sm img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.pc h3{font:800 25px/1.28 var(--h);margin:6px 0 6px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.sc:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sc .ph.sm,.sc .hc{border-radius:14px;overflow:hidden;aspect-ratio:1/1;align-self:start}
+.sc .ph.sm img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sc h3{font:800 25px/1.28 var(--h);margin:6px 0 6px}
 .pk{display:flex;gap:10px;align-items:center}.pk .wsec{margin-top:0;border:0;padding:0;color:var(--acc);font-size:13.5px}
 .pbr{font:800 12px var(--h);color:#fff;background:var(--alt);border-radius:99px;padding:1px 9px}
 .pchip{display:inline-flex;align-items:center;gap:8px;font:700 13.5px var(--h);color:var(--mute)}
 .pd{display:inline-flex}.pd i{width:15px;height:15px;border-radius:50%;background:var(--brand);border:2px solid var(--bg);margin-left:-5px}.pd i:first-child{margin-left:0}.pd i:nth-child(2){background:var(--acc)}.pd i:nth-child(3){background:#7a8aa8}.pd i:nth-child(4){background:var(--alt)}
 .psub{color:var(--mute);margin:0 0 8px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ppts{margin:0 0 8px;padding-left:18px;font-size:15px}.ppts li{margin:3px 0}.ppts li::marker,.ov li::marker{color:var(--acc)}
-.pc .tm{font:600 13px var(--h);color:var(--mute)}
-.pc.sm{grid-template-columns:minmax(0,1fr) 110px;padding:14px 16px;margin:0}.pc.sm h3{font-size:19px}.pc.sm .psub{font-size:14.5px}
+.sc .tm{font:600 13px var(--h);color:var(--mute)}
+.sc.sm{grid-template-columns:minmax(0,1fr) 110px;padding:14px 16px;margin:0}.sc.sm h3{font-size:19px}.sc.sm .psub{font-size:14.5px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:14px}
 .pbox{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:sticky;top:76px}
 .pbox h4{font:800 16px var(--h);color:var(--brandt);margin:0 0 6px}
@@ -288,8 +288,8 @@ header,.strip,.mast{background:var(--bg)}
 .qa{border-top:1px solid var(--line);padding:10px 0}.qa:first-of-type{border-top:0;padding-top:0}.qa b{display:block;font:800 17.5px var(--h)}.qa p{margin:4px 0 0}
 .ppanel .slist a{display:block;padding:8px 0;border-top:1px solid var(--line)}.ppanel .slist a:first-child{border-top:0}
 @media(max-width:900px){.pfeed{grid-template-columns:minmax(0,1fr)}.pbox{position:static}.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.pc{grid-template-columns:minmax(0,1fr)}.pc .ph.sm,.pc .hc{order:-1;aspect-ratio:16/9}.pc.sm{grid-template-columns:minmax(0,1fr) 96px}.pc.sm .ph.sm,.pc.sm .hc{order:0;aspect-ratio:1/1}}
-.pc .hc{display:grid;place-items:center;border-bottom:5px solid var(--acc)}.pc .hc .ht,.pc .hc .hf{display:none}.pc .hc .hs{color:#fff;font:800 22px var(--h);position:static}
+@media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.sc .ph.sm,.sc .hc{order:-1;aspect-ratio:16/9}.sc.sm{grid-template-columns:minmax(0,1fr) 96px}.sc.sm .ph.sm,.sc.sm .hc{order:0;aspect-ratio:1/1}}
+.sc .hc{display:grid;place-items:center;border-bottom:5px solid var(--acc)}.sc .hc .ht,.sc .hc .hf{display:none}.sc .hc .hs{color:#fff;font:800 22px var(--h);position:static}
 </style>
 </head>
 <body>
@@ -356,16 +356,16 @@ const KN={"The Hindu":"ದಿ ಹಿಂದೂ","Deccan Herald":"ಡೆಕ್ಕ�
 const srcNames=s=>{const o=[];(s.links||[]).forEach(l=>{const k=KN[l.n]||l.n;if(!o.includes(k))o.push(k)});if(!o.length)(s.src||[]).forEach(x=>{const k=KN[x]||x;if(!o.includes(k))o.push(k)});return o};
 const pchip=s=>{const n=Math.max((s.links||[]).length,1);return `<span class="pchip"><span class="pd">${"<i></i>".repeat(Math.min(n,4))}</span>${n} ${n===1?"ಲೇಖನ":"ಲೇಖನಗಳು"} · ${esc(srcNames(s).join(" · "))}</span>`};
 const psub=s=>{if(s.sub)return s.sub;const t=String(s.lead||s.body[0]||"").replace(/^[^:：]{2,25}[:：]\s*/,"");const m=t.match(/^.*?\.(\s|$)/);return (m?m[0]:t).trim()};
-function pcard(s,small=false){const pts=(s.pts||[]).slice(0,3);
-  return `<a class="pc${small?" sm":""}" style="${scol(s)}" href="#story-${esc(s.id)}"><div class="pct"><div class="pk"><span class="wsec">${esc(SN[s.sec]||"")}</span>${s.hot?'<span class="pbr">ಬ್ರೇಕಿಂಗ್</span>':""}</div>${pchip(s)}<h3>${esc(s.t)}</h3><p class="psub">${esc(psub(s))}</p>${!small&&pts.length?`<ul class="ppts">${pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="tm">${esc(s.dl)} · ${esc(ago(T(s)))}</div></div>${photo(s,"",false,true)}</a>`}
+function scard(s,small=false){const pts=(s.pts||[]).slice(0,3);
+  return `<a class="sc${small?" sm":""}" style="${scol(s)}" href="#story-${esc(s.id)}"><div class="pct"><div class="pk"><span class="wsec">${esc(SN[s.sec]||"")}</span>${s.hot?'<span class="pbr">ಬ್ರೇಕಿಂಗ್</span>':""}</div>${pchip(s)}<h3>${esc(s.t)}</h3><p class="psub">${esc(psub(s))}</p>${!small&&pts.length?`<ul class="ppts">${pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="tm">${esc(s.dl)} · ${esc(ago(T(s)))}</div></div>${photo(s,"",false,true)}</a>`}
 function home(){
   const all=sorted();if(!all.length)return W(`<p class="empty">ಸುದ್ದಿಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</p>`);
   const fresh=all.filter(s=>T(s)>=Date.now()-6*3600e3);
   const lead=fresh.find(s=>s.hot&&wimg(s))||fresh.find(s=>wimg(s))||all.slice(0,12).find(s=>wimg(s))||all[0];
   const rest=all.filter(s=>s!==lead),feed=[lead,...rest.slice(0,11)],lat=rest.slice(11,19),used=new Set([...feed,...lat]);
   const lanes=SECS.map(([k,n])=>{const l=all.filter(s=>s.sec===k&&!used.has(s));const c=all.filter(s=>s.sec===k).length;
-    return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="pgrid">${l.slice(0,4).map(s=>pcard(s,true)).join("")}</div></section>`:""}).join("");
-  return `<div class="wrap pfeed"><div><div class="wbar"><i></i>ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ · ${esc(longDate(new Date()))}</div>${feed.map(s=>pcard(s)).join("")}</div>
+    return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="pgrid">${l.slice(0,4).map(s=>scard(s,true)).join("")}</div></section>`:""}).join("");
+  return `<div class="wrap pfeed"><div><div class="wbar"><i></i>ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ · ${esc(longDate(new Date()))}</div>${feed.map(s=>scard(s)).join("")}</div>
   <aside class="pside"><div class="pbox"><h4>ಇತ್ತೀಚಿನದು</h4>${lat.map(s=>`<a href="#story-${esc(s.id)}">${esc(s.t)}<small>${esc(SN[s.sec]||"")} · ${esc(ago(T(s)))}</small></a>`).join("")}</div></aside></div>
   ${duoBand()}${pkgBlock()}<div class="wrap" style="padding-bottom:50px">${lanes}</div>`;
 }
