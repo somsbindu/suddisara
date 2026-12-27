@@ -22,6 +22,7 @@ for p in picks:
     if not st:
         print(f"  ! ಬರೆಯಲಾಗಲಿಲ್ಲ: {group[0]['title']}")
         continue
+    st["sec"] = p["sec"]  # ಬಳಕೆದಾರರು ಹೇಳಿದ ವಿಭಾಗ
     u.fix_us_lawmakers(st, pick.get("_src", ""))
     new.append(st)
     print(f"  ✓ [{st['sec']}] {st['t']} ({u.kannada_words(st['body'])} ಪದಗಳು)")
