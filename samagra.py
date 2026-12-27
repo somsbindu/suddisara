@@ -27,7 +27,7 @@ PICK_SYSTEM = """You are the editor of ಸುದ್ದಿ ಸಮಗ್ರ (news 
 From a numbered list of today's English headlines from Indian newspapers, choose the biggest stories of the day that deserve a full explainer package for a Kannada reader: major national or international events of wide importance (treaties and trade deals, big government or court decisions, elections, wars, disasters, major economic news), then big Karnataka stories.
 For each choice, list ALL item numbers that report the same story (from different newspapers, or different angles of the same story), because the package is built from several sources. Prefer stories reported by at least 2 newspapers. Skip opinion pieces, live blogs, quizzes and promotional content.
 Never choose a story that already has a package (list given), unless there is a major new development.
-Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), vishesha (features)."""
+Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), tech (cars, bikes, phones, gadgets), vishesha (features)."""
 
 PICK_SCHEMA = {
     "type": "object",

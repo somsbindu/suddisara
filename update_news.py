@@ -51,7 +51,7 @@ KEEP_STORIES = int(os.environ.get("SUDDI_KEEP", "150"))
 MAX_CANDIDATES = 90
 
 IST = timezone(timedelta(hours=5, minutes=30))
-SECTIONS = ["karnataka", "desha", "videsha", "vanijya", "kride", "vijnana", "cinema", "arogya", "vishesha"]
+SECTIONS = ["karnataka", "desha", "videsha", "vanijya", "kride", "vijnana", "cinema", "arogya", "tech", "vishesha"]
 KN_MONTH_SHORT = ["ಜ", "ಫೆ", "ಮಾ", "ಏ", "ಮೇ", "ಜೂ", "ಜು", "ಆ", "ಸೆ", "ಅ", "ನ", "ಡಿ"]
 UA = "Mozilla/5.0 (compatible; SuddisaraBot/1.0; personal non-commercial news reader)"
 # ಫೀಡ್‌ಗಳಿಗೆ ನಮ್ಮ ಸ್ಪಷ್ಟ ಗುರುತು (ನ್ಯೂಸ್18 ಹಳೆಯ ಗುರುತನ್ನು ತಡೆಯುತ್ತದೆ, ಇದನ್ನು ಒಪ್ಪುತ್ತದೆ; ಉಳಿದವಕ್ಕೂ ಸರಿ)
@@ -356,7 +356,8 @@ PICK_SYSTEM = """You are the night editor of ಸುದ್ದಿಸಾರ, a Kann
 You get a numbered list of fresh English headlines from Indian newspapers' RSS feeds, and the headlines the site already carries.
 Pick the most newsworthy distinct events for a Kannada reader. Group items that report the same event. Never pick an event the site already covers unless there is a clear new development.
 Priority: first, every major national or international event of wide importance (treaties and trade agreements, big government or Supreme Court decisions, elections, wars, major disasters, big economic news); always pick these and mark them hot=true. Then Karnataka and Bengaluru, then other national, international, business, sports, science/technology, health and cinema news. Skip opinion pieces, editorials, live blogs, quizzes, horoscopes, photo galleries and promotional content.
-Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), vishesha (features).
+Sections: karnataka, desha (national), videsha (international), vanijya (business), kride (sports), vijnana (science and technology), cinema, arogya (health), tech (new cars, bikes, scooters, EVs, phones, laptops and other gadgets), vishesha (features).
+tech is for consumer automobiles and gadgets: launches, prices, specifications, reviews and sales of cars, bikes, scooters, electric vehicles, phones, laptops, tablets, watches and similar devices. Science, space, AI policy and telecom regulation stay in vijnana. In every run, if the fresh items include such a launch or review, pick one tech event (not counted as a priority above), unless the only such items are shopping lists, discount deals or "best X under Rs" buying guides, which you skip.
 Mark hot=true only for major breaking news.
 Mark contested=true only when the items show a real public dispute with two sides that have both spoken (government and opposition, two countries, two parties in court, a policy and its critics). Accidents, crimes, weather, sport results, deaths and market reports are contested=false."""
 
