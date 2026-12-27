@@ -244,6 +244,7 @@ footer b{color:#fff;font:800 25px/1 var(--h)}footer p{margin:8px 0 0;max-width:6
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ಪಾರ್ಟಿಕಲ್ ರೀತಿ */
+.gfx{margin:14px 0;max-width:560px}.gfx img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.gfx figcaption{font-size:.8rem;color:#666;margin-top:4px}
 :root{--line:light-dark(#e3e5eb,#2e2e2c);--bg2:light-dark(#f3f4f7,#1a1a1a)}
 :root,:root[data-theme=dark]{color-scheme:light}
 body{background:var(--bg2)}
@@ -417,6 +418,7 @@ function story(id){
   <p class="stand">${esc(psub(s))}</p>
   <div class="meta by"><span class="desk">ಸುದ್ದಿಸಾರ ವರದಿ</span><span>${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span>${chips(s)}</div>
   ${photo(s,"")}
+  ${s.gfx?`<figure class="gfx"><img src="${esc(s.gfx)}" alt="${esc(s.t)}" loading="lazy"><figcaption>ಸುದ್ದಿಸಾರ ಗ್ರಾಫಿಕ್</figcaption></figure>`:""}
   <div class="ptabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join("")}</div>
   ${tabs.map((t,i)=>`<section class="ppanel" data-panel="${t[0]}" ${i===0?"":"hidden"}><h2>${t[1]}</h2>${t[2]}</section>`).join("")}</div>
   <aside class="side">${tools("ಸುದ್ದಿ ನಕಲಿಸಿ","")}<div class="most"><h3>ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳು</h3><ol>${rel.map(x=>`<li><a href="#story-${esc(x.id)}">${esc(x.t)}</a></li>`).join("")}</ol></div></aside></article>`;

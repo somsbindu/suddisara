@@ -972,7 +972,18 @@ def main() -> int:
             photos.add_photos(new_stories)
         except Exception as e:
             print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
+        try:  # ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಗ್ರಾಫಿಕ್ (ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 10); ದೋಷವಾದರೆ ಸುದ್ದಿ ಉಳಿಯುತ್ತದೆ
+            import gfx
+            if gfx.add_graphics(new_stories, state):
+                save_json(SEEN_FILE, state)  # ದಿನದ ಗ್ರಾಫಿಕ್ ಎಣಿಕೆ ಉಳಿಸಿ
+        except Exception as e:
+            print(f"  ! ಗ್ರಾಫಿಕ್ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
         news = {"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": stories[:KEEP_STORIES]}
+        try:
+            import gfx
+            gfx.prune(news["stories"])
+        except Exception:
+            pass
         save_json(NEWS_FILE, news)
 
     pin, pout = PRICES.get(MODEL, (0.0, 0.0))

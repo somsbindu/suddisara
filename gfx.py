@@ -1,0 +1,92 @@
+"""ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಎಪಿಐಯಿಂದ ಒಂದು ಕನ್ನಡ ಗ್ರಾಫಿಕ್ (1x1, ಚಿತ್ರಗಳಿಲ್ಲ, ಕೇಸರಿ-ಕಡುನೀಲಿ).
+ಕೀ: GAMMA_KEY (GitHub ರಹಸ್ಯ SWARAS). ದಿನಕ್ಕೆ ಗರಿಷ್ಠ SUDDI_GFX_PER_DAY (ಮೂಲ 10).
+ಕಾರ್ಡ್‌ನಲ್ಲಿ ಸುದ್ದಿಯ ತಲೆಬರಹ ಮತ್ತು 3 ಮುಖ್ಯಾಂಶಗಳು ಮಾತ್ರ. ದೋಷವಾದರೆ ಸುದ್ದಿ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ."""
+import io, os, time, zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import requests
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "docs" / "g"
+BASE = "https://public-api.gamma.app/v1.0"
+IST = timezone(timedelta(hours=5, minutes=30))
+PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "10"))
+RULES = ("Use ONLY the exact Kannada text given, word for word. Do not add, translate or invent any other words: "
+         "no extra headings, labels, captions, footers, taglines, emojis or icons with text. "
+         "One card. Saffron (#e8590c) and dark blue (#13315c) colours on white. No pictures.")
+
+
+def make(story: dict, key: str) -> bytes | None:
+    pts = [p for p in (story.get("pts") or []) if p][:3]
+    text = story["t"] + ("\n\n" + "\n".join(f"- {p}" for p in pts) if pts else "")
+    h = {"X-API-KEY": key, "Content-Type": "application/json"}
+    body = {"inputText": text, "textMode": "preserve", "format": "social", "numCards": 1, "cardSplit": "auto",
+            "imageOptions": {"source": "noImages"}, "cardOptions": {"dimensions": "1x1"},
+            "textOptions": {"language": "kn"}, "exportAs": "png", "additionalInstructions": RULES}
+    r = requests.post(f"{BASE}/generations", headers=h, json=body, timeout=60)
+    if not r.ok:
+        print(f"  ! ಗ್ರಾಫಿಕ್ ಕರೆ ದೋಷ {r.status_code}")
+        return None
+    gid = r.json().get("generationId")
+    g = {}
+    for _ in range(30):
+        time.sleep(8)
+        g = requests.get(f"{BASE}/generations/{gid}", headers=h, timeout=30).json()
+        if g.get("status") in ("completed", "failed"):
+            break
+    print(f"  ~ ಗ್ರಾಫಿಕ್: {g.get('status')} | ಕ್ರೆಡಿಟ್ {g.get('credits')}")
+    url = g.get("exportUrl")
+    if g.get("status") != "completed" or not url:
+        return None
+    b = requests.get(url, timeout=60).content
+    if b[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(b))
+        b = z.read(sorted(z.namelist())[0])
+    try:  # ಸೈಟ್ ಹಗುರವಾಗಿರಲು 1080px JPEG
+        from PIL import Image
+        im = Image.open(io.BytesIO(b)).convert("RGB")
+        im.thumbnail((1080, 1080))
+        o = io.BytesIO()
+        im.save(o, "JPEG", quality=85, optimize=True)
+        b = o.getvalue()
+    except Exception as e:
+        print(f"  ! ಚಿತ್ರ ಕುಗ್ಗಿಸಲು ಆಗಲಿಲ್ಲ: {e}")
+    return b
+
+
+def add_graphics(new_stories: list[dict], state: dict) -> int:
+    """ಈ ಓಟದ ಮುಖ್ಯ ಸುದ್ದಿಗೆ (ಬ್ರೇಕಿಂಗ್ ಇದ್ದರೆ ಅದು, ಇಲ್ಲದಿದ್ದರೆ ಮೊದಲ ಸುದ್ದಿ) ಒಂದು ಗ್ರಾಫಿಕ್."""
+    key = os.environ.get("GAMMA_KEY", "").strip()
+    if not key or not new_stories:
+        return 0
+    today = datetime.now(IST).strftime("%Y-%m-%d")
+    c = state.setdefault("gfx", {})
+    if c.get("date") != today:
+        c.clear(); c.update({"date": today, "n": 0})
+    if c["n"] >= PER_DAY:
+        return 0
+    s = next((x for x in new_stories if x.get("hot")), new_stories[0])
+    try:
+        b = make(s, key)
+    except Exception as e:
+        print(f"  ! ಗ್ರಾಫಿಕ್ ಹಂತ ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
+        return 0
+    if not b:
+        return 0
+    OUT.mkdir(parents=True, exist_ok=True)
+    ext = "jpg" if b[:3] == b"\xff\xd8\xff" else "png"
+    (OUT / f"{s['id']}.{ext}").write_bytes(b)
+    s["gfx"] = f"g/{s['id']}.{ext}"
+    c["n"] += 1
+    print(f"  ✓ ಗ್ರಾಫಿಕ್ ಸೇರಿಸಲಾಗಿದೆ: {s['t'][:60]} ({len(b) // 1024} KB)")
+    return 1
+
+
+def prune(stories: list[dict]) -> None:
+    """ಸೈಟಿನಿಂದ ಹೋದ ಸುದ್ದಿಗಳ ಗ್ರಾಫಿಕ್ ಕಡತಗಳನ್ನು ತೆಗೆಯಿರಿ."""
+    if not OUT.exists():
+        return
+    keep = {Path(s["gfx"]).name for s in stories if s.get("gfx")}
+    for f in OUT.iterdir():
+        if f.is_file() and f.name not in keep:
+            f.unlink()
