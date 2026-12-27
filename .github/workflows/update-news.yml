@@ -26,7 +26,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -55,6 +55,11 @@ jobs:
           SUDDI_AUTO: ${{ inputs.auto }}
           GAMMA_KEY: ${{ secrets.SWARAS }}   # ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಗ್ರಾಫಿಕ್ (ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 10)
           SUDDI_GFX_PER_DAY: "10"
+          # ಡೀಪ್‌ಸೀಕ್ ವಿಫಲವಾದಾಗ ಮಾತ್ರ ಎಕ್ಸ್‌ಎಐ ಗ್ರಾಕ್ 4.5 ಬದಲಿ (ರಹಸ್ಯ SAMITE; ಸುದ್ದಿಗೆ ~4 ಸೆಂಟ್)
+          SUDDI_BACKUP_BASE_URL: https://api.x.ai/v1
+          SUDDI_BACKUP_MODEL: grok-4.5
+          SUDDI_BACKUP_API_KEY: ${{ secrets.SAMITE }}
+          SUDDI_BACKUP_MAX_CALLS: "6"
         run: python update_news.py
 
       - name: ಹೊಸ ಸುದ್ದಿಗಳನ್ನು ಉಳಿಸಿ

@@ -43,6 +43,8 @@ MODEL = os.environ.get("SUDDI_MODEL") or DEFAULT_MODEL
 # ಬದಲಿ ಬರಹಗಾರ (ಐಚ್ಛಿಕ): ಮುಖ್ಯ ಎಪಿಐ ಕೆಲಸ ಮಾಡದಿದ್ದಾಗ ಮಾತ್ರ. ಕೀ ಇಲ್ಲದಿದ್ದರೆ ಬಳಸುವುದಿಲ್ಲ.
 BACKUP_BASE_URL = os.environ.get("SUDDI_BACKUP_BASE_URL", "https://integrate.api.nvidia.com/v1").rstrip("/")
 BACKUP_MODEL = os.environ.get("SUDDI_BACKUP_MODEL", "")
+BACKUP_MAX_CALLS = int(os.environ.get("SUDDI_BACKUP_MAX_CALLS", "6"))  # ಒಂದು ಓಟದಲ್ಲಿ ಬದಲಿ ಕರೆಗಳ ಮಿತಿ (ಖರ್ಚು, ಸಮಯ)
+_backup_used = 0
 EFFORT = os.environ.get("SUDDI_EFFORT", "medium")          # low | medium | high (Claude ಗೆ)
 REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐಗೆ reasoning_effort (ಖಾಲಿ = ಕಳುಹಿಸುವುದಿಲ್ಲ)
 MAX_NEW = int(os.environ.get("SUDDI_MAX_STORIES", "6"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಗರಿಷ್ಠ ಹೊಸ ಸುದ್ದಿ
@@ -273,8 +275,11 @@ def ask_claude(system: str, user: str, schema: dict, max_tokens: int = 8000) -> 
     """ಮಾದರಿಗೆ ಒಂದು ಕರೆ; JSON ಉತ್ತರ ಹಿಂದಿರುಗಿಸುತ್ತದೆ. ನಿರಾಕರಣೆ/ದೋಷವಾದರೆ None."""
     if PROVIDER != "anthropic":
         res = ask_openai_compat(system, user, schema, max_tokens)
-        if res is None and BACKUP_MODEL and os.environ.get("SUDDI_BACKUP_API_KEY", "").strip():
-            print(f"  ~ ಮುಖ್ಯ ಎಪಿಐ ವಿಫಲ; ಬದಲಿ ಮಾದರಿ ({BACKUP_MODEL}) ಬಳಸಲಾಗುತ್ತಿದೆ.")
+        global _backup_used
+        if (res is None and BACKUP_MODEL and os.environ.get("SUDDI_BACKUP_API_KEY", "").strip()
+                and _backup_used < BACKUP_MAX_CALLS):
+            _backup_used += 1
+            print(f"  ~ ಮುಖ್ಯ ಎಪಿಐ ವಿಫಲ; ಬದಲಿ ಮಾದರಿ ({BACKUP_MODEL}) ಬಳಸಲಾಗುತ್ತಿದೆ ({_backup_used}/{BACKUP_MAX_CALLS}).")
             res = ask_openai_compat(system, user, schema, max_tokens, base_url=BACKUP_BASE_URL,
                                     key_env="SUDDI_BACKUP_API_KEY", model=BACKUP_MODEL)
         return res
