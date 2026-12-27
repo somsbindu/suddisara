@@ -46,6 +46,7 @@ jobs:
           SAMAGRA_COUNT: ${{ inputs.count || '1' }}
           SAMAGRA_TOPIC: ${{ inputs.topic }}
           SAMAGRA_URL: ${{ inputs.url }}
+          XI_VOICE: hk5MOeftFsp844OxemT5   # ಸುಬ್ಬಣ್ಣ (ಕನ್ನಡ ವಿವರಣೆ ಧ್ವನಿ)
           XI_KEY: ${{ secrets.SOMU }}   # ಎಲೆವೆನ್ ಲ್ಯಾಬ್ಸ್ ಕನ್ನಡ ಧ್ವನಿ (ಪ್ಯಾಕೇಜ್‌ಗೆ ಸುಮಾರು 3,000 ಅಕ್ಷರ)
         run: python samagra.py
       - name: ಉಳಿಸಿ
