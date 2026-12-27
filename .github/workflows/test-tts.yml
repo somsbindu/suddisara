@@ -1,0 +1,27 @@
+name: ಧ್ವನಿ ಪರೀಕ್ಷೆ
+# ಎಲೆವೆನ್ ಲ್ಯಾಬ್ಸ್ (ರಹಸ್ಯ SOMU) ಪರೀಕ್ಷೆ. ಸೈಟ್ ಬದಲಾಗುವುದಿಲ್ಲ; ಧ್ವನಿ preview/ ಗೆ.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        default: "eleven_v3"
+      voice:
+        default: ""
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env:
+          XI_KEY: ${{ secrets.SOMU }}
+          MODELS: ${{ inputs.models }}
+          VOICE: ${{ inputs.voice }}
+        run: python tools/test_tts.py
+      - run: |
+          git config user.name "suddisara-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/*.mp3 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "ಧ್ವನಿ ಪರೀಕ್ಷೆ" && git pull --rebase && git push)
