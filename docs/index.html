@@ -244,6 +244,7 @@ footer b{color:#fff;font:800 25px/1 var(--h)}footer p{margin:8px 0 0;max-width:6
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ಪಾರ್ಟಿಕಲ್ ರೀತಿ */
+.body h3.sh{font-size:1.1rem;margin:22px 0 8px;color:#13315c;border-left:4px solid #e8590c;padding-left:8px}.body .xp{margin:6px 0}.tw{overflow-x:auto;margin:10px 0 16px}table.st{border-collapse:collapse;width:100%;font-size:.92rem}table.st th{background:#13315c;color:#fff;text-align:left;padding:6px 8px;white-space:nowrap}table.st td{border-bottom:1px solid #e3e3e3;padding:6px 8px}table.st tr:nth-child(even) td{background:#fafafa}
 .listen{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.listen span{font-weight:700;color:#e8590c}.listen audio{width:100%;max-width:420px}
 .gfx{margin:14px 0;max-width:560px}.gfx img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.gfx figcaption{font-size:.8rem;color:#666;margin-top:4px}
 :root{--line:light-dark(#e3e5eb,#2e2e2c);--bg2:light-dark(#f3f4f7,#1a1a1a)}
@@ -401,12 +402,14 @@ const tools=(a,b)=>`<div class="panel"><button class="btn y" id="cp">${a}</butto
 function axBody(s){if(!(s.keys&&s.keys.length))return `<div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
   const L=(h,t)=>t?`<p><span class="lb">${h}:</span> ${esc(String(t).replace(new RegExp("^\\s*"+h+"\\s*[:：]\\s*"),""))}</p>`:"";
   return `<div class="axs"><p class="lead">${esc(s.lead)}</p>${L("ಏಕೆ ಮುಖ್ಯ",s.why)}<div class="lb">ಮುಖ್ಯಾಂಶಗಳು:</div><ul>${s.keys.map(k=>`<li>${keyHtml(k)}</li>`).join("")}</ul>${L("ಅವರು ಹೇಳಿದ್ದು",s.said)}${L("ಮುಂದೇನು",s.next)}</div>`}
-function axText(s){if(!(s.keys&&s.keys.length))return s.body.join("\n\n");
+function axText(s){if(!(s.keys&&s.keys.length))return s.body.map(p=>p.replace(/^## /,"")).join("\n\n");
   return [s.lead,s.why?"ಏಕೆ ಮುಖ್ಯ: "+s.why:"","ಮುಖ್ಯಾಂಶಗಳು:\n"+s.keys.map(k=>"• "+k).join("\n"),s.said?"ಅವರು ಹೇಳಿದ್ದು: "+s.said:"",s.next?"ಮುಂದೇನು: "+s.next:""].filter(Boolean).join("\n\n")}
 function story(id){
   const s=data.stories.find(x=>x.id===id);if(!s)return W(`<p class="empty">ಈ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#">← ಮುಖಪುಟ</a></p>`);
   const ax=!!(s.keys&&s.keys.length),has=!!(s.pts&&s.pts.length),qa=(s.qa||[]).filter(x=>x&&x.q&&x.a);
-  const full=ax?axBody(s):`<div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  const bp=p=>p.startsWith("## ")?`<h3 class="sh">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`;
+  const xb=(s.extra||[]).map(b=>b.h?`<h3 class="sh">${esc(b.h)}</h3>`:b.p?`<p class="xp">${esc(b.p)}</p>`:b.tbl?`<div class="tw"><table class="st"><thead><tr>${b.tbl[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"").join("");
+  const full=ax?axBody(s):`<div class="body">${s.body.map(bp).join("")}${xb}</div>`;
   const tabs=[];
   if(has)tabs.push(["sum","ಸಾರಾಂಶ",`<ul class="ov">${s.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn o" data-tab="full">ಪೂರ್ಣ ವರದಿ ಓದಿ</button>`]);
   tabs.push(["full","ಪೂರ್ಣ ವರದಿ",full]);
