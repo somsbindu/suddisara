@@ -40,6 +40,9 @@ PROVIDER = os.environ.get("SUDDI_PROVIDER", "anthropic").strip().lower()
 BASE_URL = os.environ.get("SUDDI_BASE_URL", "https://api.tensorfactory.ai/v1").rstrip("/")
 DEFAULT_MODEL = "claude-opus-5-5" if PROVIDER == "anthropic" else "deepseek/deepseek-v4-pro"
 MODEL = os.environ.get("SUDDI_MODEL") or DEFAULT_MODEL
+# ಬದಲಿ ಬರಹಗಾರ (ಐಚ್ಛಿಕ): ಮುಖ್ಯ ಎಪಿಐ ಕೆಲಸ ಮಾಡದಿದ್ದಾಗ ಮಾತ್ರ. ಕೀ ಇಲ್ಲದಿದ್ದರೆ ಬಳಸುವುದಿಲ್ಲ.
+BACKUP_BASE_URL = os.environ.get("SUDDI_BACKUP_BASE_URL", "https://integrate.api.nvidia.com/v1").rstrip("/")
+BACKUP_MODEL = os.environ.get("SUDDI_BACKUP_MODEL", "")
 EFFORT = os.environ.get("SUDDI_EFFORT", "medium")          # low | medium | high (Claude ಗೆ)
 REASONING = os.environ.get("SUDDI_REASONING", "")          # openai ಎಪಿಐಗೆ reasoning_effort (ಖಾಲಿ = ಕಳುಹಿಸುವುದಿಲ್ಲ)
 MAX_NEW = int(os.environ.get("SUDDI_MAX_STORIES", "6"))     # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಗರಿಷ್ಠ ಹೊಸ ಸುದ್ದಿ
@@ -86,7 +89,7 @@ run_errors: list[str] = []  # ಈ ಓಟದ ಎಪಿಐ ದೋಷಗಳು; sta
 
 def note_error(msg: str) -> None:
     """ದೋಷವನ್ನು ತೋರಿಸಿ, ಓಟದ ವರದಿಗೂ ಸೇರಿಸುತ್ತದೆ (ಕೀ ಇದ್ದರೆ ಮರೆಮಾಡಿ)."""
-    for k in ("SUDDI_API_KEY", "ANTHROPIC_API_KEY"):
+    for k in ("SUDDI_API_KEY", "ANTHROPIC_API_KEY", "SUDDI_BACKUP_API_KEY"):
         v = os.environ.get(k)
         if v and len(v) > 6:
             msg = msg.replace(v, "***")
@@ -190,10 +193,13 @@ def _unflat(val, sch):
     return val
 
 
-def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
-    """OpenAI ಮಾದರಿಯ /chat/completions ಎಪಿಐಗೆ (ಉದಾ: TensorFactory) ಒಂದು ಕರೆ."""
+def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 8000,
+                      base_url: str | None = None, key_env: str = "SUDDI_API_KEY",
+                      model: str | None = None) -> dict | None:
+    """OpenAI ಮಾದರಿಯ /chat/completions ಎಪಿಐಗೆ (ಉದಾ: TensorFactory, NVIDIA) ಒಂದು ಕರೆ."""
     global _schema_ok
-    key = os.environ.get("SUDDI_API_KEY", "").strip()  # ಅಂಟಿಸುವಾಗ ಬಂದ ಖಾಲಿ ಜಾಗ ತೆಗೆಯಿರಿ
+    key = os.environ.get(key_env, "").strip()  # ಅಂಟಿಸುವಾಗ ಬಂದ ಖಾಲಿ ಜಾಗ ತೆಗೆಯಿರಿ
+    base_url = base_url or BASE_URL
     orig_schema, schema = schema, _flat_schema(schema)
     user_msg = (
         user
@@ -201,7 +207,7 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
         + json.dumps(schema, ensure_ascii=False)
     )
     body = {
-        "model": MODEL,
+        "model": model or MODEL,
         "max_tokens": max_tokens,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_msg}],
     }
@@ -215,7 +221,7 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
             body.pop("response_format", None)
         try:
             r = requests.post(
-                f"{BASE_URL}/chat/completions",
+                f"{base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                 json=body,
                 timeout=300,
@@ -266,7 +272,12 @@ def ask_openai_compat(system: str, user: str, schema: dict, max_tokens: int = 80
 def ask_claude(system: str, user: str, schema: dict, max_tokens: int = 8000) -> dict | None:
     """ಮಾದರಿಗೆ ಒಂದು ಕರೆ; JSON ಉತ್ತರ ಹಿಂದಿರುಗಿಸುತ್ತದೆ. ನಿರಾಕರಣೆ/ದೋಷವಾದರೆ None."""
     if PROVIDER != "anthropic":
-        return ask_openai_compat(system, user, schema, max_tokens)
+        res = ask_openai_compat(system, user, schema, max_tokens)
+        if res is None and BACKUP_MODEL and os.environ.get("SUDDI_BACKUP_API_KEY", "").strip():
+            print(f"  ~ ಮುಖ್ಯ ಎಪಿಐ ವಿಫಲ; ಬದಲಿ ಮಾದರಿ ({BACKUP_MODEL}) ಬಳಸಲಾಗುತ್ತಿದೆ.")
+            res = ask_openai_compat(system, user, schema, max_tokens, base_url=BACKUP_BASE_URL,
+                                    key_env="SUDDI_BACKUP_API_KEY", model=BACKUP_MODEL)
+        return res
     client = claude_client()
     kwargs = dict(
         model=MODEL,
