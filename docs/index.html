@@ -241,6 +241,55 @@ footer{background:var(--blk);color:#d5d5d0;font-size:14.5px;padding:30px 0;borde
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff;font:800 25px/1 var(--h)}footer p{margin:8px 0 0;max-width:640px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ಪಾರ್ಟಿಕಲ್ ರೀತಿ */
+body{background:var(--bg2)}
+header,.strip,.mast{background:var(--bg)}
+.strip{border-bottom:1px solid var(--line);color:var(--mute)}
+.mast{padding-block:10px 8px}
+.brand{background:none;border:0;padding:0;color:var(--brandt);font:800 clamp(36px,5vw,48px)/1.2 var(--h);font-stretch:85%}
+.mast .tag{color:var(--mute)}.mast .tag b{color:var(--ink)}
+.nav{background:var(--bg);border:0;border-bottom:1px solid var(--line)}
+#nav{gap:8px;padding-block:10px}
+#nav a{flex:0 0 auto;min-height:38px;border:0;border-radius:99px;background:var(--bg2);color:var(--mute);padding:4px 15px 0;font:700 15.5px var(--h)}
+#nav a:hover{color:var(--ink)}#nav a[aria-current]{background:var(--brand);color:#fff}
+.wbar{border:0;padding:20px 0 12px}
+.pfeed{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;padding-bottom:20px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.pc:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pc .ph.sm,.pc .hc{border-radius:14px;overflow:hidden;aspect-ratio:1/1;align-self:start}
+.pc .ph.sm img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pc h3{font:800 25px/1.28 var(--h);margin:6px 0 6px}
+.pk{display:flex;gap:10px;align-items:center}.pk .wsec{margin-top:0;border:0;padding:0;color:var(--acc);font-size:13.5px}
+.pbr{font:800 12px var(--h);color:#fff;background:var(--alt);border-radius:99px;padding:1px 9px}
+.pchip{display:inline-flex;align-items:center;gap:8px;font:700 13.5px var(--h);color:var(--mute)}
+.pd{display:inline-flex}.pd i{width:15px;height:15px;border-radius:50%;background:var(--brand);border:2px solid var(--bg);margin-left:-5px}.pd i:first-child{margin-left:0}.pd i:nth-child(2){background:var(--acc)}.pd i:nth-child(3){background:#7a8aa8}.pd i:nth-child(4){background:var(--alt)}
+.psub{color:var(--mute);margin:0 0 8px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ppts{margin:0 0 8px;padding-left:18px;font-size:15px}.ppts li{margin:3px 0}.ppts li::marker,.ov li::marker{color:var(--acc)}
+.pc .tm{font:600 13px var(--h);color:var(--mute)}
+.pc.sm{grid-template-columns:minmax(0,1fr) 110px;padding:14px 16px;margin:0}.pc.sm h3{font-size:19px}.pc.sm .psub{font-size:14.5px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:14px}
+.pbox{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:sticky;top:76px}
+.pbox h4{font:800 16px var(--h);color:var(--brandt);margin:0 0 6px}
+.pbox a{display:block;padding:10px 0;border-top:1px solid var(--line);font:700 16.5px/1.36 var(--h)}
+.pbox a small{display:block;font:600 12.5px var(--h);color:var(--mute);margin-top:2px}
+.lane>h2{border-bottom:0;padding:0}
+.part h1{font:800 clamp(30px,3.6vw,44px)/1.22 var(--h);font-stretch:normal;margin:8px 0}
+.part .kk{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.part .kk .wsec{margin:0}
+.part .stand{color:var(--mute)}
+.part .ph{border-radius:16px;overflow:hidden}
+.ptabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px;margin:18px 0 14px;overflow-x:auto;scrollbar-width:none;scroll-margin-top:70px}
+.ptabs button{flex:0 0 auto;border:0;background:none;cursor:pointer;font:700 15.5px var(--h);padding:7px 16px 4px;border-radius:99px;color:var(--mute)}
+.ptabs button[aria-selected=true]{background:var(--brand);color:#fff}
+.ppanel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:16px}
+.ppanel>h2{font:800 20px var(--h);color:var(--brandt);margin:0 0 10px}
+.ov{margin:0 0 14px;padding-left:20px;font-size:17.5px;line-height:1.75}.ov li{margin:6px 0}
+.ppanel .body>p:first-child::first-letter{font:inherit;float:none;margin:0;color:inherit}
+.qa{border-top:1px solid var(--line);padding:10px 0}.qa:first-of-type{border-top:0;padding-top:0}.qa b{display:block;font:800 17.5px var(--h)}.qa p{margin:4px 0 0}
+.ppanel .slist a{display:block;padding:8px 0;border-top:1px solid var(--line)}.ppanel .slist a:first-child{border-top:0}
+@media(max-width:900px){.pfeed{grid-template-columns:minmax(0,1fr)}.pbox{position:static}.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pc{grid-template-columns:minmax(0,1fr)}.pc .ph.sm,.pc .hc{order:-1;aspect-ratio:16/9}.pc.sm{grid-template-columns:minmax(0,1fr) 96px}.pc.sm .ph.sm,.pc.sm .hc{order:0;aspect-ratio:1/1}}
+.pc .hc{display:grid;place-items:center;border-bottom:5px solid var(--acc)}.pc .hc .ht,.pc .hc .hf{display:none}.pc .hc .hs{color:#fff;font:800 22px var(--h);position:static}
 </style>
 </head>
 <body>
@@ -303,16 +352,21 @@ function duo(s){const v=s.views,c=(l,x)=>`<div><b>${esc(l)}</b>${esc(x.said)}<sm
   return `<a class="duo" href="#story-${esc(s.id)}"><h4>${esc(s.t)}</h4><div class="vs">${c(v.pl,v.pro[0])}${c(v.cl,v.con[0])}</div></a>`}
 function duoBand(){const l=two();if(!l.length)return "";return `<section class="yb"><div class="wrap"><div class="head"><h2>ಎರಡು ನೋಟ, ತೀರ್ಮಾನ ನಿಮ್ಮದು</h2><a href="#eradu-nota">ಎಲ್ಲವೂ (${l.length})</a></div><div class="duos">${l.slice(0,2).map(duo).join("")}</div></div></section>`}
 
+const KN={"The Hindu":"ದಿ ಹಿಂದೂ","Deccan Herald":"ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್","Times of India":"ಟೈಮ್ಸ್ ಆಫ್ ಇಂಡಿಯಾ","News18":"ನ್ಯೂಸ್18","NDTV":"ಎನ್‌ಡಿಟಿವಿ","The Indian Express":"ಇಂಡಿಯನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್","India Today":"ಇಂಡಿಯಾ ಟುಡೇ"};
+const srcNames=s=>{const o=[];(s.links||[]).forEach(l=>{const k=KN[l.n]||l.n;if(!o.includes(k))o.push(k)});if(!o.length)(s.src||[]).forEach(x=>{const k=KN[x]||x;if(!o.includes(k))o.push(k)});return o};
+const pchip=s=>{const n=Math.max((s.links||[]).length,1);return `<span class="pchip"><span class="pd">${"<i></i>".repeat(Math.min(n,4))}</span>${n} ${n===1?"ಲೇಖನ":"ಲೇಖನಗಳು"} · ${esc(srcNames(s).join(" · "))}</span>`};
+const psub=s=>{if(s.sub)return s.sub;const t=String(s.lead||s.body[0]||"").replace(/^[^:：]{2,25}[:：]\s*/,"");const m=t.match(/^.*?\.(\s|$)/);return (m?m[0]:t).trim()};
+function pcard(s,small=false){const pts=(s.pts||[]).slice(0,3);
+  return `<a class="pc${small?" sm":""}" style="${scol(s)}" href="#story-${esc(s.id)}"><div class="pct"><div class="pk"><span class="wsec">${esc(SN[s.sec]||"")}</span>${s.hot?'<span class="pbr">ಬ್ರೇಕಿಂಗ್</span>':""}</div>${pchip(s)}<h3>${esc(s.t)}</h3><p class="psub">${esc(psub(s))}</p>${!small&&pts.length?`<ul class="ppts">${pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="tm">${esc(s.dl)} · ${esc(ago(T(s)))}</div></div>${photo(s,"",false,true)}</a>`}
 function home(){
   const all=sorted();if(!all.length)return W(`<p class="empty">ಸುದ್ದಿಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</p>`);
   const fresh=all.filter(s=>T(s)>=Date.now()-6*3600e3);
   const lead=fresh.find(s=>s.hot&&wimg(s))||fresh.find(s=>wimg(s))||all.slice(0,12).find(s=>wimg(s))||all[0];
-  const rest=all.filter(s=>s!==lead),lat=rest.slice(0,7),three=rest.slice(7,10),four=rest.slice(10,14),used=new Set([lead,...lat,...three,...four]);
+  const rest=all.filter(s=>s!==lead),feed=[lead,...rest.slice(0,11)],lat=rest.slice(11,19),used=new Set([...feed,...lat]);
   const lanes=SECS.map(([k,n])=>{const l=all.filter(s=>s.sec===k&&!used.has(s));const c=all.filter(s=>s.sec===k).length;
-    return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="g4">${l.slice(0,4).map((s,i)=>gc(s,{pic:i===0,p:i===0})).join("")}</div></section>`:""}).join("");
-  return `<div class="wrap"><div class="wbar"><i></i>ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ · ${esc(longDate(new Date()))}</div>
-  <section class="whero"><div>${gc(lead)}</div><aside class="wlat"><h4>ಇತ್ತೀಚಿನದು</h4>${lat.map(s=>`<a href="#story-${esc(s.id)}"><span class="wsec">${esc(SN[s.sec]||"")}</span><h5>${esc(s.t)}</h5></a>`).join("")}</aside></section>
-  ${three.length?`<div class="w3">${three.map(s=>gc(s)).join("")}</div>`:""}${four.length?`<div class="g4">${four.map(s=>gc(s,{p:false})).join("")}</div>`:""}</div>
+    return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="pgrid">${l.slice(0,4).map(s=>pcard(s,true)).join("")}</div></section>`:""}).join("");
+  return `<div class="wrap pfeed"><div><div class="wbar"><i></i>ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ · ${esc(longDate(new Date()))}</div>${feed.map(s=>pcard(s)).join("")}</div>
+  <aside class="pside"><div class="pbox"><h4>ಇತ್ತೀಚಿನದು</h4>${lat.map(s=>`<a href="#story-${esc(s.id)}">${esc(s.t)}<small>${esc(SN[s.sec]||"")} · ${esc(ago(T(s)))}</small></a>`).join("")}</div></aside></div>
   ${duoBand()}${pkgBlock()}<div class="wrap" style="padding-bottom:50px">${lanes}</div>`;
 }
 
@@ -346,17 +400,28 @@ function axText(s){if(!(s.keys&&s.keys.length))return s.body.join("\n\n");
   return [s.lead,s.why?"ಏಕೆ ಮುಖ್ಯ: "+s.why:"","ಮುಖ್ಯಾಂಶಗಳು:\n"+s.keys.map(k=>"• "+k).join("\n"),s.said?"ಅವರು ಹೇಳಿದ್ದು: "+s.said:"",s.next?"ಮುಂದೇನು: "+s.next:""].filter(Boolean).join("\n\n")}
 function story(id){
   const s=data.stories.find(x=>x.id===id);if(!s)return W(`<p class="empty">ಈ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#">← ಮುಖಪುಟ</a></p>`);
-  const[k,h]=ksplit(s.t);const ax=!!(s.keys&&s.keys.length);
-  const stand=ax?s.lead:s.body[0];
-  const body=ax?axBody({...s,lead:""}).replace('<p class="lead"></p>',""):`<div class="body">${s.body.slice(1).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  const ax=!!(s.keys&&s.keys.length),has=!!(s.pts&&s.pts.length),qa=(s.qa||[]).filter(x=>x&&x.q&&x.a);
+  const full=ax?axBody(s):`<div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  const tabs=[];
+  if(has)tabs.push(["sum","ಸಾರಾಂಶ",`<ul class="ov">${s.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn o" data-tab="full">ಪೂರ್ಣ ವರದಿ ಓದಿ</button>`]);
+  tabs.push(["full","ಪೂರ್ಣ ವರದಿ",full]);
+  tabs.push(["src","ಮೂಲಗಳು",srcPanel(s).replace('<div class="panel"><h3>ಮೂಲಗಳು</h3>','<div>')]);
+  if(hasV(s))tabs.push(["two","ಹೇಳಿಕೆಗಳು",viewsHtml(s)]);
+  if(qa.length)tabs.push(["qa","ಪ್ರಶ್ನೆಗಳು",qa.map(x=>`<div class="qa"><b>${esc(x.q)}</b><p>${esc(x.a)}</p></div>`).join("")]);
   const rel=sorted().filter(x=>x.id!==s.id).slice(0,6);
-  return `<article class="wrap cols art" style="${scol(s)}"><div>
-  <div class="kk"><a class="wsec" href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a></div><h1>${esc(s.t)}</h1>
-  <p class="stand">${esc(stand)}</p>
-  <div class="meta by"><span class="desk">ಸುದ್ದಿಸಾರ ವರದಿ</span><span>${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span>${nsrc(s)}${chips(s)}</div>
-  ${photo(s,"")}${body}${viewsHtml(s)}</div>
-  <aside class="side">${tools("ಸುದ್ದಿ ನಕಲಿಸಿ","")}${srcPanel(s)}<div class="most"><h3>ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳು</h3><ol>${rel.map(x=>`<li><a href="#story-${esc(x.id)}">${esc(x.t)}</a></li>`).join("")}</ol></div></aside></article>`;
+  return `<article class="wrap cols art part" style="${scol(s)}"><div>
+  <div class="kk"><a class="wsec" href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a> ${pchip(s)}</div><h1>${esc(s.t)}</h1>
+  <p class="stand">${esc(psub(s))}</p>
+  <div class="meta by"><span class="desk">ಸುದ್ದಿಸಾರ ವರದಿ</span><span>${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span>${chips(s)}</div>
+  ${photo(s,"")}
+  <div class="ptabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join("")}</div>
+  ${tabs.map((t,i)=>`<section class="ppanel" data-panel="${t[0]}" ${i===0?"":"hidden"}><h2>${t[1]}</h2>${t[2]}</section>`).join("")}</div>
+  <aside class="side">${tools("ಸುದ್ದಿ ನಕಲಿಸಿ","")}<div class="most"><h3>ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳು</h3><ol>${rel.map(x=>`<li><a href="#story-${esc(x.id)}">${esc(x.t)}</a></li>`).join("")}</ol></div></aside></article>`;
 }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const art=b.closest(".part");if(!art)return;const k=b.dataset.tab;
+  art.querySelectorAll(".ptabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===k));
+  art.querySelectorAll(".ppanel").forEach(x=>x.hidden=x.dataset.panel!==k);
+  if(!b.closest(".ptabs"))art.querySelector(".ptabs").scrollIntoView({behavior:"smooth",block:"start"})});
 
 const PK=p=>new Date(p.at);
 const pkSorted=()=>[...pk.packages].sort((a,b)=>PK(b)-PK(a));

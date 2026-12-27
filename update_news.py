@@ -498,6 +498,9 @@ Rules:
 - Length: follow the length target given with the sources. Paragraph 1 is the lead: who, what, where, when. Middle paragraphs: details, figures and attributed statements in order of importance. Last paragraph: background or what happens next, only from the sources.
 - Never pad or guess to reach the length. If the facts run out, write a shorter report (at least 100 words). If the sources do not have enough facts for 100 words, set skip=true.
 - Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam. Reservation (quota) is ಮೀಸಲಾತಿ or ಮೀಸಲು (e.g. ಮೀಸಲಾತಿ ರಹಿತ, ಮೀಸಲು ಕ್ಷೇತ್ರ), never ಆರಕ್ಷಣ/ಆರಕ್ಷಣೆ. Members of the US Congress or Senate, and of any other country's national parliament (Bangladesh, UK, Pakistan and so on), are ಸಂಸದರು or ಸದಸ್ಯರು (e.g. ಅಮೆರಿಕದ ಸಂಸದರು, ಸೆನೆಟ್ ಸದಸ್ಯ, ಅವಾಮಿ ಲೀಗ್ ಸಂಸದರು), never ಶಾಸಕರು; ಶಾಸಕ is only for members of an Indian state assembly.
+- sub: ONE short Kannada sentence (at most 20 words) that sums up the news for a reader who sees only the headline; do not repeat the headline or the first sentence of the report, and no dateline.
+- pts: exactly 5 short Kannada summary points (8 to 16 words each), most important first, each one fact from the report (who did what, figures, reactions, what next). No dateline, no repetition, only facts in the report.
+- qa_q and qa_a: 3 questions a Kannada reader would ask about this news (qa_q) and their answers (qa_a, 1 or 2 sentences each, in the same order), answered ONLY from the source material. If the sources cannot answer a question, ask a different one; if fewer than 3 can be answered, give fewer.
 - Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
 - If it happened in a small town or village, use the well-known city or state as the dateline (e.g. ಗೋವಾ, ಮೈಸೂರು) and name the small place in the body.
@@ -518,10 +521,14 @@ WRITE_SCHEMA = {
         "sec": {"type": "string", "enum": SECTIONS},
         "hot": {"type": "boolean"},
         "body": {"type": "array", "items": {"type": "string"}},
+        "sub": {"type": "string"},
+        "pts": {"type": "array", "items": {"type": "string"}},
+        "qa_q": {"type": "array", "items": {"type": "string"}},
+        "qa_a": {"type": "array", "items": {"type": "string"}},
         "wiki": {"type": "string"},
         "role": {"type": "string"},
     },
-    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body", "wiki"],
+    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body", "sub", "pts", "qa_q", "qa_a", "wiki"],
     "additionalProperties": False,
 }
 
@@ -631,10 +638,37 @@ def fix_us_lawmakers(story: dict, sources_en: str) -> int:
             return {k: (v if k in ("links", "en", "img", "id", "wiki", "role", "src") else walk(v)) for k, v in x.items()}
         return x
 
-    for key in ("t", "body", "views", "lead", "why", "keys", "said", "next"):
+    for key in ("t", "body", "views", "lead", "why", "keys", "said", "next", "sub", "pts", "qa"):
         if key in story:
             story[key] = walk(story[key])
     return n
+
+
+def _clean_line(t) -> str:
+    t = re.sub(r"^\s*(?:[-•*·]|\d+[.)])\s*", "", str(t or "")).strip()
+    t = t.translate(str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789"))
+    t = fix_terms(fix_zwnj(t))
+    return "" if (not t or script_problem(t)) else t
+
+
+def summary_extras(res: dict) -> dict:
+    """ಪಾರ್ಟಿಕಲ್ ರೀತಿಯ ಒಂದು ಸಾಲಿನ ಸಾರ, 5 ಅಂಶಗಳು, 3 ಪ್ರಶ್ನೋತ್ತರ. ದೋಷವಿರುವ ಸಾಲು ಬಿಡಲಾಗುತ್ತದೆ, ವರದಿ ಉಳಿಯುತ್ತದೆ."""
+    out = {}
+    sub = _clean_line(res.get("sub"))
+    if sub:
+        out["sub"] = sub
+    pts = [x for x in (_clean_line(p) for p in (res.get("pts") or [])) if x][:6]
+    if len(pts) >= 3:
+        out["pts"] = pts
+    qs, ans = res.get("qa_q") or [], res.get("qa_a") or []
+    qa = []
+    for q, a in zip(qs, ans):
+        q, a = _clean_line(q), _clean_line(a)
+        if q and a:
+            qa.append({"q": q, "a": a})
+    if qa:
+        out["qa"] = qa[:3]
+    return out
 
 
 def place_ok(place_en: str, user: str) -> bool:
@@ -696,6 +730,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         body = [p.translate(tr) for p in body]
     res["t"] = fix_terms(fix_zwnj(res["t"]))
     body = [fix_terms(fix_zwnj(p)) for p in body]
+    extra = summary_extras(res)
     place = fix_zwnj(res["place"].strip())
     now = datetime.now(IST)
     date = f"{KN_MONTH_SHORT[now.month - 1]}.{now.day}"
@@ -707,6 +742,7 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         "dl": f"{place}, {date}" if place else date,
         "t": res["t"].strip(),
         "body": body,
+        **extra,
         "src": sorted({c["source"] for c in group}),
         "links": [{"n": c["source"], "u": c["link"], "t": c["title"]} for c in group][:5],
         **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),

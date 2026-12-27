@@ -24,3 +24,7 @@ print("ಫಲಿತಾಂಶ:", "ಸಿಕ್ಕಿತು" if st else "ಇಲ್
 if st:
     print("ತಲೆಬರಹ:", st["t"], "| ಪ್ಯಾರಾ:", len(st["body"]), "| ಪದಗಳು:", u.kannada_words(st["body"]), "| wiki:", st.get("wiki"))
 print("ಟೋಕನ್:", u.usage_total)
+if st:
+    print("ಸಾರ:", st.get("sub"))
+    for x in st.get("pts", []): print("  •", x)
+    for x in st.get("qa", []): print("  ಪ್ರ:", x["q"], "| ಉ:", x["a"])
