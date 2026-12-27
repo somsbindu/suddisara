@@ -46,6 +46,12 @@ def make(story: dict, key: str) -> bytes | None:
         from PIL import Image
         im = Image.open(io.BytesIO(b)).convert("RGB")
         im.thumbnail((1080, 1080))
+        # ಸೈಟಿನ ಬಣ್ಣ: ಮೇಲೆ ಕೇಸರಿ ಪಟ್ಟಿ, ಕೆಳಗೆ ಕಡುನೀಲಿ ಪಟ್ಟಿ (ಯಾವುದೇ ಹೊಸ ಮಾತು ಇಲ್ಲ)
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(im)
+        w, h = im.size
+        d.rectangle([0, 0, w, max(8, h // 60)], fill="#e8590c")
+        d.rectangle([0, h - max(14, h // 40), w, h], fill="#13315c")
         o = io.BytesIO()
         im.save(o, "JPEG", quality=85, optimize=True)
         b = o.getvalue()
