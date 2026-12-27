@@ -7,6 +7,8 @@ on:
         default: "eleven_v3"
       voice:
         default: ""
+      maxc:
+        default: "1400"
 permissions:
   contents: write
 jobs:
@@ -20,6 +22,7 @@ jobs:
           XI_KEY: ${{ secrets.SOMU }}
           MODELS: ${{ inputs.models }}
           VOICE: ${{ inputs.voice }}
+          MAXC: ${{ inputs.maxc }}
         run: python tools/test_tts.py
       - run: |
           git config user.name "suddisara-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -25,7 +25,7 @@ s = json.load(open("docs/news.json", encoding="utf-8"))["stories"]
 st = next(x for x in s if x.get("body"))
 paras = st["body"] if isinstance(st["body"], list) else [st["body"]]
 text = st["t"] + ".\n\n" + "\n\n".join(paras)
-text = text[:1400]
+text = text[:int(os.environ.get("MAXC") or 1400)]
 print("STORY", st["id"], st["t"])
 print("CHARS", len(text))
 out = Path("preview"); out.mkdir(exist_ok=True)
@@ -34,7 +34,7 @@ for model in os.environ.get("MODELS", "eleven_v3").split(","):
     r = requests.post(f"{B}/text-to-speech/{vid}?output_format=mp3_44100_128", headers=H, json=body, timeout=180)
     print("TTS", model, vid, r.status_code, r.headers.get("character-cost") or r.headers.get("x-character-count"), len(r.content))
     if r.ok and r.headers.get("content-type", "").startswith("audio"):
-        (out / f"tts-{model}.mp3").write_bytes(r.content)
+        (out / f"tts-{model}-{vid}.mp3").write_bytes(r.content)
     else:
         print("TTS body", r.text[:400])
 r = requests.get(f"{B}/user/subscription", headers=H, timeout=30)
