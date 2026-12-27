@@ -497,7 +497,7 @@ Rules:
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
 - Length: follow the length target given with the sources. Paragraph 1 is the lead: who, what, where, when. Middle paragraphs: details, figures and attributed statements in order of importance. Last paragraph: background or what happens next, only from the sources.
 - Never pad or guess to reach the length. If the facts run out, write a shorter report (at least 100 words). If the sources do not have enough facts for 100 words, set skip=true.
-- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam. Reservation (quota) is ಮೀಸಲಾತಿ or ಮೀಸಲು (e.g. ಮೀಸಲಾತಿ ರಹಿತ, ಮೀಸಲು ಕ್ಷೇತ್ರ), never ಆರಕ್ಷಣ/ಆರಕ್ಷಣೆ. Members of the US Congress, Senate or House of Representatives are ಸಂಸದರು or ಸದಸ್ಯರು (e.g. ಅಮೆರಿಕದ ಸಂಸದರು, ಸೆನೆಟ್ ಸದಸ್ಯ), never ಶಾಸಕರು; ಶಾಸಕ is only for members of an Indian state assembly.
+- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam. Reservation (quota) is ಮೀಸಲಾತಿ or ಮೀಸಲು (e.g. ಮೀಸಲಾತಿ ರಹಿತ, ಮೀಸಲು ಕ್ಷೇತ್ರ), never ಆರಕ್ಷಣ/ಆರಕ್ಷಣೆ. Members of the US Congress or Senate, and of any other country's national parliament (Bangladesh, UK, Pakistan and so on), are ಸಂಸದರು or ಸದಸ್ಯರು (e.g. ಅಮೆರಿಕದ ಸಂಸದರು, ಸೆನೆಟ್ ಸದಸ್ಯ, ಅವಾಮಿ ಲೀಗ್ ಸಂಸದರು), never ಶಾಸಕರು; ಶಾಸಕ is only for members of an Indian state assembly.
 - Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
 - If it happened in a small town or village, use the well-known city or state as the dateline (e.g. ಗೋವಾ, ಮೈಸೂರು) and name the small place in the body.
@@ -606,13 +606,16 @@ def fix_terms(text: str) -> str:
 
 _US_RE = re.compile(r"\bU\.?S\.?\b|United States|\bAmerica|Washington|\bCongress(?:man|woman|men|women|ional)\b|"
                     r"\bSenat(?:e|or)|House of Representatives|Republican|Democrat|White House")
-_IN_HOUSE_RE = re.compile(r"\bMLAs?\b|Assembly|Vidhan|Legislative Council|state legislat", re.I)
+_IN_HOUSE_RE = re.compile(r"\bMLAs?\b|(?<!National )Assembly|Vidhan|Legislative Council|state legislat", re.I)
+_FOREIGN_HOUSE_RE = re.compile(r"\bMPs?\b|lawmakers?|legislators?|[Pp]arliament|Senat(?:e|or)|Congress(?:man|woman)|"
+                               r"National Assembly|Duma|Knesset|Bundestag|Jatiya Sangsad")
 _SHASAKA_RE = re.compile(r"ಶಾಸಕ(?!ಾಂಗ)")
 
 
 def fix_us_lawmakers(story: dict, sources_en: str) -> int:
-    """ಅಮೆರಿಕದ ಸುದ್ದಿಗಳಲ್ಲಿ ಮಾತ್ರ ಶಾಸಕ → ಸಂಸದ (ಭಾರತದ ವಿಧಾನಸಭೆ ಸುದ್ದಿಗಳಲ್ಲಿ ಶಾಸಕ ಸರಿ)."""
-    if not _US_RE.search(sources_en) or _IN_HOUSE_RE.search(sources_en):
+    """ಅಮೆರಿಕ ಮತ್ತು ವಿದೇಶಿ ಸಂಸತ್ತಿನ ಸುದ್ದಿಗಳಲ್ಲಿ ಮಾತ್ರ ಶಾಸಕ → ಸಂಸದ (ಭಾರತದ ವಿಧಾನಸಭೆ ಸುದ್ದಿಗಳಲ್ಲಿ ಶಾಸಕ ಸರಿ)."""
+    foreign = _US_RE.search(sources_en) or (story.get("sec") == "videsha" and _FOREIGN_HOUSE_RE.search(sources_en))
+    if not foreign or _IN_HOUSE_RE.search(sources_en):
         return 0
     n = 0
 
