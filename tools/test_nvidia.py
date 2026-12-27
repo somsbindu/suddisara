@@ -17,16 +17,35 @@ for i in ids:
         print("MODEL", i)
 order = [m for m in os.environ.get("NV_TRY", "").split(",") if m.strip()]
 if not order:
-    pref = ["moonshotai/kimi", "z-ai/glm", "deepseek-ai/deepseek", "qwen/qwen3", "minimaxai/minimax", "nvidia/nemotron-3-ultra"]
+    pref = ["z-ai/glm", "minimaxai/minimax", "qwen/qwen4", "moonshotai/kimi", "nvidia/nemotron-3-ultra"]
     for p in pref:
         hit = next((i for i in ids if i.lower().startswith(p)), None)
         if hit and hit not in order:
             order.append(hit)
-for m in order[:3]:
+def run(base, k, m):
     print(f"\n===== TRY {m}")
-    env = dict(os.environ, SUDDI_PROVIDER="openai", SUDDI_BASE_URL=BASE, SUDDI_API_KEY=key, SUDDI_MODEL=m)
+    env = dict(os.environ, SUDDI_PROVIDER="openai", SUDDI_BASE_URL=base, SUDDI_API_KEY=k, SUDDI_MODEL=m)
     t = time.time()
-    p = subprocess.run([sys.executable, "tools/debug_call.py"], env=env, capture_output=True, text=True, timeout=900)
-    out = (p.stdout + "\n" + p.stderr).replace(key, "***")
-    print(out[-3500:])
+    try:
+        p = subprocess.run([sys.executable, "tools/debug_call.py"], env=env, capture_output=True, text=True, timeout=420)
+        out = (p.stdout + "\n" + p.stderr)
+    except subprocess.TimeoutExpired as e:
+        out = ((e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or "")) + "\nTIMEOUT 420s"
+    print(out.replace(k, "***")[-3500:])
     print(f"TIME {time.time() - t:.0f}s")
+
+
+for m in order[:3]:
+    run(BASE, key, m)
+
+gk = os.environ.get("GROQ_API_KEY", "").strip()
+print("\nGROQ key present:", bool(gk))
+if gk:
+    GB = "https://api.groq.com/openai/v1"
+    r = requests.get(f"{GB}/models", headers={"Authorization": f"Bearer {gk}"}, timeout=30)
+    print("GROQ MODELS status", r.status_code)
+    gids = sorted(m["id"] for m in (r.json().get("data") or [])) if r.ok else []
+    for i in gids:
+        print("GMODEL", i)
+    for m in [x for x in os.environ.get("GROQ_TRY", "openai/gpt-oss-120b,qwen/qwen3.8-27b").split(",") if x in gids][:2]:
+        run(GB, gk, m)
