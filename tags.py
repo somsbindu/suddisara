@@ -93,6 +93,8 @@ def fill(items: list[dict], batch: int = 8, limit: int = 400) -> int:
             print("  ! ಟ್ಯಾಗ್ ಕರೆ ವಿಫಲ:", type(e).__name__)
             continue
         by = {x.get("id"): x for x in (res or {}).get("items", []) if isinstance(x, dict)}
+        if os.environ.get("TAGS_DEBUG"):
+            print("  ~ ಮಾದರಿ ಉತ್ತರ:", json.dumps(res, ensure_ascii=False)[:1500])
         for s in chunk:
             r = by.get(s["id"])
             if r:

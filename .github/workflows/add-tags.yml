@@ -23,6 +23,7 @@ jobs:
           SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
           SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
           SUDDI_MODEL: deepseek/deepseek-v4-pro
+          TAGS_DEBUG: "1"
         run: python tags.py
       - run: |
           git config user.name "suddisara-bot"
