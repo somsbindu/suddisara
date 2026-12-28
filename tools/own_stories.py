@@ -54,7 +54,7 @@ try:
     print("ಚಿತ್ರ:", photos.add_photos(new))
 except Exception as e:
     print("  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
-for s in [x for x in new if x.get("hot")]:
+for s in [x for x in new if x.get("hot") or not x.get("img")]:  # ಮುಖ್ಯ ಸುದ್ದಿ ಮತ್ತು ಫೋಟೋ ಇಲ್ಲದವಕ್ಕೆ
     gfx.add_graphics([s], state)
 gfx.prune(news["stories"])
 from datetime import datetime
