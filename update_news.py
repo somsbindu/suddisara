@@ -982,7 +982,7 @@ def main() -> int:
             photos.add_photos(new_stories)
         except Exception as e:
             print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
-        try:  # ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಗ್ರಾಫಿಕ್ (ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 10); ದೋಷವಾದರೆ ಸುದ್ದಿ ಉಳಿಯುತ್ತದೆ
+        try:  # ಮುಖ್ಯ ಸುದ್ದಿ ಮತ್ತು ಚಿತ್ರವಿಲ್ಲದ ಸುದ್ದಿಗಳಿಗೆ ಗಾಮಾ ಗ್ರಾಫಿಕ್ (ಓಟಕ್ಕೆ 4, ದಿನಕ್ಕೆ 40); ದೋಷವಾದರೆ ಸುದ್ದಿ ಉಳಿಯುತ್ತದೆ
             import gfx
             if gfx.add_graphics(new_stories, state):
                 save_json(SEEN_FILE, state)  # ದಿನದ ಗ್ರಾಫಿಕ್ ಎಣಿಕೆ ಉಳಿಸಿ

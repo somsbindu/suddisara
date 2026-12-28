@@ -1,5 +1,5 @@
 """ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಎಪಿಐಯಿಂದ ಒಂದು ಕನ್ನಡ ಗ್ರಾಫಿಕ್ (1x1, ಚಿತ್ರಗಳಿಲ್ಲ, ಕೇಸರಿ-ಕಡುನೀಲಿ).
-ಕೀ: GAMMA_KEY (GitHub ರಹಸ್ಯ SWARAS). ದಿನಕ್ಕೆ ಗರಿಷ್ಠ SUDDI_GFX_PER_DAY (ಮೂಲ 10).
+ಕೀ: GAMMA_KEY (GitHub ರಹಸ್ಯ SWARAS). ದಿನಕ್ಕೆ ಗರಿಷ್ಠ SUDDI_GFX_PER_DAY (ಮೂಲ 40), ಓಟಕ್ಕೆ SUDDI_GFX_PER_RUN (ಮೂಲ 4).
 ಕಾರ್ಡ್‌ನಲ್ಲಿ ಸುದ್ದಿಯ ತಲೆಬರಹ ಮತ್ತು 3 ಮುಖ್ಯಾಂಶಗಳು ಮಾತ್ರ. ದೋಷವಾದರೆ ಸುದ್ದಿ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ."""
 import io, os, time, zipfile
 from datetime import datetime, timedelta, timezone
@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "g"
 BASE = "https://public-api.gamma.app/v1.0"
 IST = timezone(timedelta(hours=5, minutes=30))
-PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "10"))
+PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "40"))  # ಸಂಪಾದಕರು ಹೆಚ್ಚು ಬಳಸಲು ಹೇಳಿದರು (ಡಿ.28): ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 40 ಕಾರ್ಡ್ = 120 ಕ್ರೆಡಿಟ್
+PER_RUN = int(os.environ.get("SUDDI_GFX_PER_RUN", "4"))
 RULES = ("Use ONLY the exact Kannada text given, word for word. Do not add, translate or invent any other words: "
          "no extra headings, labels, captions, footers, taglines, emojis or icons with text. "
          "One card. Saffron (#e8590c) and dark blue (#13315c) colours on white. No pictures.")
@@ -87,7 +88,7 @@ def make(story: dict, key: str) -> bytes | None:
 
 
 def add_graphics(new_stories: list[dict], state: dict) -> int:
-    """ಈ ಓಟದ ಮುಖ್ಯ ಸುದ್ದಿಗೆ (ಬ್ರೇಕಿಂಗ್ ಇದ್ದರೆ ಅದು, ಇಲ್ಲದಿದ್ದರೆ ಮೊದಲ ಸುದ್ದಿ) ಒಂದು ಗ್ರಾಫಿಕ್."""
+    """ಈ ಓಟದ ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಮತ್ತು ವಿಕಿಮೀಡಿಯಾ ಚಿತ್ರ ಸಿಗದ ಸುದ್ದಿಗಳಿಗೆ ಗ್ರಾಫಿಕ್ (ಚಿತ್ರವಿಲ್ಲದಲ್ಲಿ ಅದೇ ಮುಖ್ಯ ಚಿತ್ರ)."""
     key = os.environ.get("GAMMA_KEY", "").strip()
     if not key or not new_stories:
         return 0
@@ -95,23 +96,35 @@ def add_graphics(new_stories: list[dict], state: dict) -> int:
     c = state.setdefault("gfx", {})
     if c.get("date") != today:
         c.clear(); c.update({"date": today, "n": 0})
-    if c["n"] >= PER_DAY:
+    room = min(PER_RUN, PER_DAY - c["n"])
+    if room <= 0:
         return 0
-    s = next((x for x in new_stories if x.get("hot")), new_stories[0])
+    main = next((x for x in new_stories if x.get("hot")), new_stories[0])
+    want = [main] + [x for x in new_stories if x is not main and not x.get("img")]
+    want = [x for x in want if not x.get("gfx")][:room]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        res = list(ex.map(lambda s: _safe_make(s, key), want))
+    n = 0
+    for s, b in zip(want, res):
+        if not b:
+            continue
+        OUT.mkdir(parents=True, exist_ok=True)
+        ext = "jpg" if b[:3] == b"\xff\xd8\xff" else "png"
+        (OUT / f"{s['id']}.{ext}").write_bytes(b)
+        s["gfx"] = f"g/{s['id']}.{ext}"
+        n += 1
+        print(f"  ✓ ಗ್ರಾಫಿಕ್ ಸೇರಿಸಲಾಗಿದೆ: {s['t'][:60]} ({len(b) // 1024} KB)")
+    c["n"] += n
+    return n
+
+
+def _safe_make(s: dict, key: str):
     try:
-        b = make(s, key)
+        return make(s, key)
     except Exception as e:
         print(f"  ! ಗ್ರಾಫಿಕ್ ಹಂತ ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
-        return 0
-    if not b:
-        return 0
-    OUT.mkdir(parents=True, exist_ok=True)
-    ext = "jpg" if b[:3] == b"\xff\xd8\xff" else "png"
-    (OUT / f"{s['id']}.{ext}").write_bytes(b)
-    s["gfx"] = f"g/{s['id']}.{ext}"
-    c["n"] += 1
-    print(f"  ✓ ಗ್ರಾಫಿಕ್ ಸೇರಿಸಲಾಗಿದೆ: {s['t'][:60]} ({len(b) // 1024} KB)")
-    return 1
+        return None
 
 
 def prune(stories: list[dict]) -> None:
