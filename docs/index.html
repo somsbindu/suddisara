@@ -359,7 +359,7 @@ header,.strip,.mast{background:var(--bg)}
 
 <script>
 {
-const SECS=[["karnataka","ಕರ್ನಾಟಕ"],["desha","ದೇಶ"],["videsha","ವಿದೇಶ"],["vanijya","ವಾಣಿಜ್ಯ"],["kride","ಕ್ರೀಡೆ"],["vijnana","ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ"],["cinema","ಸಿನಿಮಾ"],["arogya","ಆರೋಗ್ಯ"],["tech","ಟೆಕ್"],["automobile","ಆಟೋಮೊಬೈಲ್"],["vishesha","ವಿಶೇಷ"]];
+const SECS=[["karnataka","ಕರ್ನಾಟಕ"],["desha","ದೇಶ"],["videsha","ವಿದೇಶ"],["vanijya","ವಾಣಿಜ್ಯ"],["kride","ಕ್ರೀಡೆ"],["vijnana","ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ"],["cinema","ಸಿನಿಮಾ"],["arogya","ಆರೋಗ್ಯ"],["tech","ಟೆಕ್"],["automobile","ಆಟೋಮೊಬೈಲ್"],["vishesha","ವಿಶೇಷ"],["viral","ವೈರಲ್"]];
 const SN=Object.fromEntries(SECS);
 const MON=["ಜನವರಿ","ಫೆಬ್ರುವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"];
 const DAY=["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ","ಬುಧವಾರ","ಗುರುವಾರ","ಶುಕ್ರವಾರ","ಶನಿವಾರ"];
@@ -381,7 +381,7 @@ const sorted=()=>[...data.stories].sort((a,b)=>T(b)-T(a));
 function tickClock(){$("#today").textContent=longDate(new Date());$("#clock").textContent=` · ${hm(new Date())} IST`}
 
 function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`;
-  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+SECS.filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
+  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+a("viral","ವೈರಲ್")+SECS.filter(([k])=>k!=="viral").filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
 
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);
@@ -397,7 +397,7 @@ const sum=s=>s.lead||s.body[0];
 const keyHtml=k=>{const m=String(k).match(/^([^:：]{2,40})[:：]\s*(.+)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(k)};
 function item(s){const ks=(s.keys||[]).slice(0,2);const pic=wimg(s)?photo(s,"",false,true):"";
   return `<a class="item${pic?"":" np"}" href="#story-${esc(s.id)}"><div>${meta(s)}<h4>${esc(s.t)}</h4><p>${esc(sum(s))}</p>${ks.length?`<ul>${ks.map(k=>`<li>${keyHtml(k)}</li>`).join("")}</ul>`:""}</div>${pic}</a>`}
-const SC={karnataka:"#c2410c",desha:"#13315c",videsha:"#0f6e74",vanijya:"#8a5a00",kride:"#1f7a3a",vijnana:"#5b3a8c",cinema:"#a3195b",arogya:"#0b6e99",tech:"#3b4fa8",automobile:"#9c4221",vishesha:"#555"};
+const SC={karnataka:"#c2410c",desha:"#13315c",videsha:"#0f6e74",vanijya:"#8a5a00",kride:"#1f7a3a",vijnana:"#5b3a8c",cinema:"#a3195b",arogya:"#0b6e99",tech:"#3b4fa8",automobile:"#9c4221",vishesha:"#555",viral:"#b91c1c"};
 const scol=s=>`--sc:light-dark(${SC[s.sec]||"#13315c"},#ffb35c)`;
 const ksplit=t=>{const m=String(t).match(/^([^:：]{2,28})[:：]\s*(.+)$/);return m?[m[1],m[2]]:["",t]};
 const kick=s=>{const[k,h]=ksplit(s.t);return `<span class="k">${esc(k||SN[s.sec]||"")} /</span> ${esc(h)}`};
