@@ -1,6 +1,15 @@
 name: ಪರೀಕ್ಷಾ ಕರೆ (ದೋಷ ಹುಡುಕಲು)
 on:
   workflow_dispatch:
+    inputs:
+      model:
+        description: "ಮಾದರಿ"
+        required: false
+        default: "deepseek/deepseek-v4-pro"
+      word:
+        description: "ತಲೆಬರಹದಲ್ಲಿ ಇರುವ ಪದ"
+        required: false
+        default: ""
 jobs:
   call:
     runs-on: ubuntu-latest
@@ -16,5 +25,7 @@ jobs:
           SUDDI_PROVIDER: openai
           SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
           SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
-          SUDDI_MODEL: deepseek/deepseek-v4-pro
+          SUDDI_MODEL: ${{ inputs.model || 'deepseek/deepseek-v4-pro' }}
+          DEBUG_WORD: ${{ inputs.word }}
+          SHOW_BODY: "1"
         run: python tools/debug_call.py

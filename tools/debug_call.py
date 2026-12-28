@@ -5,7 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import requests
 import update_news as u
 
-WORD = os.environ.get("DEBUG_WORD", "squash").lower()
+WORD = (os.environ.get("DEBUG_WORD") or "squash").lower()
+import time; T0 = time.time()
 cands = u.fetch_candidates(u.load_json(u.FEEDS_FILE, {"feeds": []}), {})
 c = next((x for x in cands if WORD in x["title"].lower()), None)
 print("ಒಟ್ಟು ತಲೆಬರಹ:", len(cands))
@@ -28,3 +29,8 @@ if st:
     print("ಸಾರ:", st.get("sub"))
     for x in st.get("pts", []): print("  •", x)
     for x in st.get("qa", []): print("  ಪ್ರ:", x["q"], "| ಉ:", x["a"])
+if st and os.environ.get("SHOW_BODY"):
+    for i, para in enumerate(st["body"], 1): print(f"P{i}:", para)
+print("MODEL:", u.MODEL, "| TIME:", int(time.time() - T0), "s")
+pin, pout = u.PRICES.get(u.MODEL, (0, 0))
+print("COST:", round((u.usage_total["in"] * pin + u.usage_total["out"] * pout) / 1e6, 5))
