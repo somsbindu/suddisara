@@ -1,0 +1,28 @@
+name: ಕಿಮಿ ಕೀ ಪರೀಕ್ಷೆ
+# NEWSAPI ರಹಸ್ಯದಲ್ಲಿರುವ ಕಿಮಿ (ಮೂನ್‌ಶಾಟ್) ಕೀ ಪರೀಕ್ಷೆ: ಮಾದರಿ ಪಟ್ಟಿ ಮತ್ತು ಒಂದು ಕನ್ನಡ ಸುದ್ದಿ. ಸೈಟ್ ಬದಲಾಗುವುದಿಲ್ಲ.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "ಮಾದರಿಗಳು (ಖಾಲಿ ಬಿಟ್ಟರೆ ತಾನಾಗಿ)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          TEST_KEY: ${{ secrets.NEWSAPI }}
+          SVC: kimi
+          TRY: ${{ inputs.models }}
+          DEBUG_WORD: ola
+        run: python tools/test_key.py

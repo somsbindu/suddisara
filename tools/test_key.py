@@ -4,8 +4,10 @@ import os, re, subprocess, sys, time
 import requests
 key = os.environ.get("TEST_KEY", "").strip()
 if not key:
-    print("KEY ಸಿಗಲಿಲ್ಲ (SAMITE)"); sys.exit(0)
-if key.startswith("gsk_"):
+    print("KEY ಸಿಗಲಿಲ್ಲ"); sys.exit(0)
+if os.environ.get("SVC") == "kimi":  # ಸಂಪಾದಕರು ತಿಳಿಸಿದಂತೆ ಕಿಮಿ (ಮೂನ್‌ಶಾಟ್) ಕೀ; ಆ ಸೇವೆಗೆ ಮಾತ್ರ
+    svc, base, pref = "Kimi (Moonshot)", "https://api.moonshot.ai/v1", ["kimi-k2.6", "kimi-k2.5", "kimi-k2-turbo", "kimi-k2", "kimi-latest"]
+elif key.startswith("gsk_"):
     svc, base, pref = "Groq", "https://api.groq.com/openai/v1", ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "moonshotai/kimi", "llama"]
 elif key.startswith("xai-"):
     svc, base, pref = "xAI Grok", "https://api.x.ai/v1", ["grok-4.5", "grok-4", "grok-3"]
