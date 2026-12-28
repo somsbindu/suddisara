@@ -373,6 +373,16 @@ header,.strip,.mast{background:var(--bg)}
 .fbox li b{font-family:"Anek Kannada",sans-serif;font-size:26px;line-height:1.1;color:#fff}
 .fbox li span{font-size:14px;color:#cfd8e3}
 @media(max-width:520px){.fbox ul{grid-template-columns:1fr 1fr;gap:8px}.fbox li b{font-size:22px}}
+
+/* ರೈಲು ರಡಾರ್ */
+.rrs{display:flex;flex-direction:column;gap:14px;max-width:820px}
+.rr{background:#fff;border:1px solid #e3e8ef;border-left:5px solid #13315c;border-radius:12px;padding:14px 16px}
+.rr-e{border-left-color:#1c4378}.rr-a{border-left-color:#dc2626;background:#fff7f7}
+.rrh{display:flex;align-items:center;gap:10px;font-size:13px;color:#5b6675}
+.rrb{font-weight:700;border-radius:999px;padding:2px 10px;background:#e8eef7;color:#13315c}
+.rr-a .rrb{background:#dc2626;color:#fff}
+.rr h3{margin:6px 0 8px;font-family:"Anek Kannada",sans-serif;font-size:19px;color:#0d1b2a}
+.rr h4{margin:10px 0 4px;font-size:16px;color:#13315c}.rr p{margin:0 0 8px;line-height:1.6}.rr ul{margin:0 0 8px;padding-left:20px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -395,7 +405,7 @@ const DAY=["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ",
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const unq=v=>String(v??"").replace(/\\+(["'])/g,"$1"); // ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ \" ಎಂದು ಬರೆಯುತ್ತದೆ
-let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},ss={updated:null,editions:[]},query="";
+let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},ss={updated:null,editions:[]},rr={updated:null,posts:[]},query="";
 
 const ist=d=>{const p={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",weekday:"short",hourCycle:"h23"}).formatToParts(d))p[x.type]=x.value;return p};
 const WK={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
@@ -410,7 +420,7 @@ const sorted=()=>[...data.stories].sort((a,b)=>T(b)-T(a));
 function tickClock(){$("#today").textContent=longDate(new Date());$("#clock").textContent=` · ${hm(new Date())} IST`}
 
 function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`;
-  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+a("viral","ವೈರಲ್")+a("sanskriti","ಸಂಸ್ಕೃತಿ ಸುತ್ತಾಟ")+SECS.filter(([k])=>k!=="viral").filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
+  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+a("viral","ವೈರಲ್")+a("sanskriti","ಸಂಸ್ಕೃತಿ ಸುತ್ತಾಟ")+a("railu","ರೈಲು ರಡಾರ್")+SECS.filter(([k])=>k!=="viral").filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
 
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);
@@ -524,6 +534,11 @@ function podcard(x){const p=x.p;if(x.k==="ep")return `<div class="pod ep" id="ep
 function vids(){return (vid.videos||[]).filter(v=>(typeof v.src==="string"&&/^v\/[\w-]+\.mp4$/.test(v.src))||(typeof v.yt==="string"&&/^[\w-]{11}$/.test(v.yt))).sort((x,y)=>new Date(y.at)-new Date(x.at))}
 function vcard(v){const vert=v.ratio==="9:16";const pl=v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0" title="${esc(v.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(v.src)}"${v.poster&&/^v\/[\w-]+\.(jpg|png)$/.test(v.poster)?` poster="${esc(v.poster)}"`:""}></video>`;
   return `<div class="vid${vert?" vert":""}" id="vid-${esc(v.id)}"><div class="pl">${pl}</div><div class="vb"><div class="meta"><span class="desk">ಸುದ್ದಿಸಾರ ವಿಡಿಯೋ</span><span>${esc(stamp(new Date(v.at)))} IST</span>${v.dur?`<span>${esc(v.dur)}</span>`:""}</div><h4>${esc(v.t)}</h4>${v.sub?`<p>${esc(v.sub)}</p>`:""}</div></div>`}
+const RRK={morning:["ಬೆಳಗಿನ ನೋಟ","m"],evening:["ಸಂಜೆಯ ನೋಟ","e"],alert:["ವ್ಯತ್ಯಯ","a"]};
+function rrPost(x){const k=RRK[x.kind]||RRK.morning;const b=(x.blocks||[]).map(v=>v.h?`<h4>${esc(v.h)}</h4>`:v.li?`<ul>${v.li.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:v.p?`<p>${esc(v.p)}</p>`:"").join("");
+  return `<article class="rr rr-${k[1]}"><div class="rrh"><span class="rrb">${k[0]}</span><time>${esc(stamp(new Date(x.at)))} IST</time></div><h3>${esc(x.t)}</h3>${b}</article>`}
+function rrPage(){const l=(rr.posts||[]).filter(x=>x&&x.t).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,60);
+  return listPage("ರೈಲು ರಡಾರ್","ರೈಲು ಸಂಚಾರ: ಬೆಳಗಿನ ಮತ್ತು ಸಂಜೆಯ ನೋಟ, ವ್ಯತ್ಯಯದ ತಕ್ಷಣದ ಮಾಹಿತಿ",l.length?`<div class="rrs">${l.map(rrPost).join("")}</div>`:"","ಮೊದಲ ರೈಲು ಮಾಹಿತಿ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.")}
 const SSNOTE="ಕರ್ನಾಟಕದ ಕಲಾ ಕ್ಯಾಲೆಂಡರ್: ನಾಟಕ, ಸಂಗೀತ, ನೃತ್ಯ, ಜಾಮಿಂಗ್, ಕಲೆ, ಉತ್ಸವ";
 function ssItem(i){return `<article class="ev"><div class="evd">${esc(i.when)}</div><div class="evb"><div class="evm"><span class="evc">${esc(i.city)}</span>${i.type?" · "+esc(i.type):""}</div><h4>${esc(i.t)}</h4>${i.line?`<p class="evl">${esc(i.line)}</p>`:""}<dl><dt>ಸಮಯ</dt><dd>${esc(i.time)}</dd><dt>ಸ್ಥಳ</dt><dd>${esc(i.venue)}</dd><dt>ಟಿಕೆಟ್</dt><dd>${esc(i.fee)}</dd></dl>${/^https:\/\/[^\s"'<>]+$/.test(i.url||"")?`<a class="evu" href="${esc(i.url)}" target="_blank" rel="noopener nofollow">ವಿವರ</a>`:""}</div></article>`}
 function ssPage(dt){const eds=(ss.editions||[]).filter(e=>e&&Array.isArray(e.groups));const e=dt?eds.find(x=>x.date===dt):eds[0];
@@ -581,6 +596,7 @@ function render(){
   else if(h==="samagra"){app.innerHTML=pkgList();cur="samagra"}
   else if(h==="podcast"){app.innerHTML=podList();cur="podcast"}
   else if(h==="video"){app.innerHTML=vidList();cur="video"}
+  else if(h==="railu"){app.innerHTML=rrPage();cur="railu"}
   else if(h==="sanskriti"||h.startsWith("sanskriti-")){app.innerHTML=ssPage(h.slice(10));cur="sanskriti"}
   else if(h.startsWith("pkg-")){app.innerHTML=pkgView(h.slice(4));cur="samagra";const p=pk.packages.find(x=>x.id===h.slice(4));
     if(p){$("#cp").onclick=()=>copy(pkgText(p));$("#cpt").onclick=()=>copy(p.t)}}
@@ -593,12 +609,13 @@ function render(){
 }
 
 function playing(){return [...document.querySelectorAll("audio,video")].some(a=>!a.paused)}
+async function loadRr(){try{const r=await fetch("railu.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===rr.updated)return false;rr=d;return true}catch(e){return false}}
 async function loadSs(){try{const r=await fetch("sanskriti.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===ss.updated)return false;ss=d;return true}catch(e){return false}}
 async function loadVid(){try{const r=await fetch("videos.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===vid.updated)return false;vid=d;return true}catch(e){return false}}
 async function loadPod(){try{const r=await fetch("podcast.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pod.updated)return false;pod=d;return true}catch(e){return false}}
 async function loadPk(){try{const r=await fetch("samagra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pk.updated)return false;pk=d;return true}catch(e){return false}}
 async function load(first){
-  const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs());
+  const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs())|(await loadRr());
   try{
     const r=await fetch("news.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
     const d=await r.json();for(const s of d.stories){s.t=unq(s.t);s.body=s.body.map(unq);if(s.keys)s.keys=s.keys.map(unq);for(const k of["lead","why","said","next"])if(s[k])s[k]=unq(s[k])}const changed=d.updated!==data.updated;
