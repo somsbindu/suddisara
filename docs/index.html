@@ -306,26 +306,30 @@ header,.strip,.mast{background:var(--bg)}
 @media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.sc .ph.sm,.sc .hc{order:-1;aspect-ratio:16/9}.sc.sm{grid-template-columns:minmax(0,1fr) 96px}.sc.sm .ph.sm,.sc.sm .hc{order:0;aspect-ratio:1/1}}
 .sc .hc{display:grid;place-items:center;border-bottom:5px solid var(--acc)}.sc .hc .ht,.sc .hc .hf{display:none}.sc .hc .hs{color:#fff;font:800 22px var(--h);position:static}
 
-/* ಮೇಲ್ಭಾಗ: ದೊಡ್ಡ ಶೀರ್ಷಿಕೆ ಎಡಕ್ಕೆ, ದಿನದ ಫಲಕ ಬಲಕ್ಕೆ */
-.mast{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;text-align:left;padding-block:14px 14px}
-.mast .mleft{flex:0 0 auto}
-.mast .brand{font-size:clamp(60px,10vw,104px);line-height:1.1}
-.mast .tag{justify-content:flex-start}
+/* ಮೇಲ್ಭಾಗ: ಗಾರ್ಡಿಯನ್ ರೀತಿ, ಶೀರ್ಷಿಕೆ ಬಲಕ್ಕೆ, ಕಡುನೀಲಿ ಪಟ್ಟಿ */
+.mastband{background:linear-gradient(115deg,#0d1b2a 0%,#13315c 62%,#1c4378 100%);border-bottom:4px solid #f5a623}
+.mastband .mast{background:none;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-block:16px 18px;text-align:right}
+.mast .mleft{flex:0 0 auto;text-align:right}
+.mastband .mast .brand{color:#fff;font-size:clamp(72px,12.5vw,140px);line-height:1.05;letter-spacing:-.01em}
+.mastband .mast .tag{justify-content:flex-end;color:#c9d6ea;margin-top:2px}.mastband .mast .tag b{color:#fff}
 .mast .tag::before,.mast .tag::after{display:none}
-.daily{flex:1 1 480px;max-width:640px;display:grid;grid-template-columns:1.1fr 1.4fr .9fr;gap:10px;font-size:13.5px;line-height:1.5}
-.daily>div{border-left:3px solid var(--acc);background:var(--bg2);padding:7px 11px;border-radius:0 6px 6px 0}
-.daily h3{font:700 13px/1.3 var(--h);color:var(--brandt);margin:0 0 3px}
-.daily p{margin:0}.daily p+p{margin-top:4px}.daily .y{font-weight:700;color:var(--ink)}
-.daily .t{font:800 22px/1.2 var(--h);color:var(--ink)}.daily small{color:var(--mute)}
-@media(max-width:820px){.daily{grid-template-columns:1fr 1fr;max-width:none}.daily>.dh{grid-column:1/-1}}
-@media(max-width:520px){.daily{grid-template-columns:1fr}.mast .brand{font-size:64px}}
+.daily{flex:1 1 520px;max-width:680px;display:grid;grid-template-columns:1.1fr 1.5fr 1fr;gap:12px;text-align:left;font:500 14.5px/1.5 "Anek Kannada",var(--h),sans-serif;color:#eef3fb}
+.daily>div{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-top:3px solid #f5a623;border-radius:8px;padding:10px 12px 11px}
+.daily h3{display:flex;align-items:center;gap:7px;font:700 12.5px/1.3 "Anek Kannada",var(--h),sans-serif;letter-spacing:.02em;color:#f5a623;margin:0 0 6px}
+.daily h3 svg{width:16px;height:16px;flex:none;stroke:#f5a623;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.daily p{margin:0;color:#eef3fb}.daily p+p{margin-top:5px}.daily .y{font-weight:800;color:#fff}
+.daily .lead{font:700 16px/1.35 "Anek Kannada",var(--h),sans-serif;color:#fff}
+.daily .t{font:800 28px/1.1 "Anek Kannada",var(--h),sans-serif;color:#fff}.daily .t small{font-size:16px;font-weight:600;color:#c9d6ea}
+.daily .c{color:#c9d6ea;font-size:13.5px;margin-top:3px}
+@media(max-width:900px){.mastband .mast{flex-direction:column;align-items:stretch}.mast .mleft{text-align:left}.mastband .mast .tag{justify-content:flex-start}.daily{max-width:none;grid-template-columns:1fr 1fr}.daily>.dh{grid-column:1/-1;order:3}}
+@media(max-width:520px){.daily{grid-template-columns:1fr}.mastband .mast .brand{font-size:76px}}
 </style>
 </head>
 <body>
 <header>
 <div class="strip"><div class="wrap"><span><span id="today">&nbsp;</span><span class="clock" id="clock"></span></span>
 <form class="find" id="find" role="search"><input id="q" type="search" placeholder="ಹುಡುಕಿ" aria-label="ಸುದ್ದಿ ಹುಡುಕಿ"><button aria-label="ಹುಡುಕು"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 5 5"/></svg></button></form></div></div>
-<div class="wrap mast"><div class="mleft"><a class="brand" href="#">ಸುದ್ದಿಸಾರ</a><div class="tag"><span>ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: <b id="upd">—</b></span></div></div><aside class="daily" id="daily" hidden aria-label="ಇಂದಿನ ದಿನ"></aside></div>
+<div class="mastband"><div class="wrap mast"><div class="mleft"><a class="brand" href="#">ಸುದ್ದಿಸಾರ</a><div class="tag"><span>ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: <b id="upd">—</b></span></div></div><aside class="daily" id="daily" hidden aria-label="ಇಂದಿನ ದಿನ"></aside></div></div>
 </header>
 <div class="nav"><nav class="wrap scroll" id="nav" aria-label="ವಿಭಾಗಗಳು"></nav></div>
 <main id="app"><p class="wrap pad">ಸುದ್ದಿಗಳನ್ನು ತರಲಾಗುತ್ತಿದೆ…</p></main>
@@ -548,10 +552,7 @@ setInterval(()=>{if(!location.hash.startsWith("#story-")&&!location.hash.startsW
 fetch("daily.json?t="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
 if(!d)return;var now=new Date(Date.now()+330*60000).toISOString().slice(0,10);if(d.date!==now)return;
 var h=[];
-if(d.special)h.push('<div class="ds"><h3>ಇಂದಿನ ದಿನ ವಿಶೇಷ</h3><p>'+E(d.special.kn)+'</p></div>');
-if(d.history&&d.history.length)h.push('<div class="dh"><h3>ಇತಿಹಾಸದಲ್ಲಿ ಇಂದು</h3>'+d.history.map(function(x){return '<p><span class="y">'+E(x.year)+':</span> '+E(x.kn)+'</p>'}).join("")+'</div>');
-var w=d.weather;if(w)h.push('<div class="dw"><h3>ಹವಾಮಾನ: '+E(w.city)+'</h3><p class="t">'+E(w.max)+'° / '+E(w.min)+'°</p><p>'+E(w.cond)+(w.rain!=null?' · ಮಳೆ ಸಾಧ್ಯತೆ '+E(w.rain)+'%':'')+'</p></div>');
-if(!h.length)return;var el=document.getElementById("daily");el.innerHTML=h.join("");el.hidden=false;}).catch(function(){})})();
+var I={"cal": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>", "his": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "wx": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z\"/></svg>"};if(d.special)h.push('<div class="ds"><h3>'+I.cal+'ಇಂದಿನ ದಿನ ವಿಶೇಷ</h3><p class="lead">'+E(d.special.kn)+'</p></div>');if(d.history&&d.history.length)h.push('<div class="dh"><h3>'+I.his+'ಇತಿಹಾಸದಲ್ಲಿ ಇಂದು</h3>'+d.history.map(function(x){return '<p><span class="y">'+E(x.year)+':</span> '+E(x.kn)+'</p>'}).join("")+'</div>');var w=d.weather;if(w)h.push('<div class="dw"><h3>'+I.wx+'ಬೆಂಗಳೂರು ಹವಾಮಾನ</h3><p class="t">'+E(w.max)+'°<small> / '+E(w.min)+'°</small></p><p class="c">'+E(w.cond)+(w.rain!=null?' · ಮಳೆ ಸಾಧ್ಯತೆ '+E(w.rain)+'%':'')+'</p></div>');if(!h.length)return;var el=document.getElementById("daily");el.innerHTML=h.join("");el.hidden=false;}).catch(function(){})})();
 </script>
 </body>
 </html>
