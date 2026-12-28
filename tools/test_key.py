@@ -23,6 +23,13 @@ for i in ids:
     print("MODEL", i)
 lim = {k: v for k, v in r.headers.items() if "ratelimit" in k.lower()}
 print("RATELIMIT headers", lim)
+if os.environ.get("PING"):  # ಒಂದು ಚಿಕ್ಕ ಕರೆ: ದೋಷದ ಕಾರಣ ನೋಡಲು (ಕೀ ಮುದ್ರಿಸುವುದಿಲ್ಲ)
+    for m in [x for x in os.environ["PING"].split(",") if x]:
+        r = requests.post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"},
+                          json={"model": m, "messages": [{"role": "user", "content": "Reply with: ok"}], "max_tokens": 5}, timeout=60)
+        print("PING", m, r.status_code, r.text[:400].replace(key, "***"))
+        print("PINGHDR", {k: v for k, v in r.headers.items() if any(w in k.lower() for w in ("limit", "remain", "retry"))})
+    sys.exit(0)
 order = [m for m in os.environ.get("TRY", "").split(",") if m.strip()]
 if not order:
     for p in pref:

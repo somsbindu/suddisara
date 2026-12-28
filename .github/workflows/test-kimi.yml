@@ -7,6 +7,10 @@ on:
         description: "ಮಾದರಿಗಳು (ಖಾಲಿ ಬಿಟ್ಟರೆ ತಾನಾಗಿ)"
         required: false
         default: ""
+      ping:
+        description: "ಚಿಕ್ಕ ಕರೆ ಮಾದರಿಗಳು"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -24,5 +28,6 @@ jobs:
           TEST_KEY: ${{ secrets.NEWSAPI }}
           SVC: kimi
           TRY: ${{ inputs.models }}
+          PING: ${{ inputs.ping }}
           DEBUG_WORD: ola
         run: python tools/test_key.py
