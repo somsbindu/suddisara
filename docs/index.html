@@ -403,6 +403,13 @@ header,.strip,.mast{background:var(--bg)}
 #nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}
 #nav a{min-height:34px;padding:3px 12px 0;font-size:15px}
 }
+
+/* ಚಿತ್ರ ಜಗಲಿ ಸಂಚಿಕೆ */
+.cj{margin-bottom:26px}.cjk{font-size:13px;color:#ffe2a8;margin-bottom:2px}.cjrange{font-size:14px;color:#dbe4f1;margin-top:4px}
+.cjr{display:flex;gap:12px;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px}
+.cjr h4{margin:0 0 4px;font-family:"Anek Kannada",sans-serif;font-size:17px;color:#0d1b2a}
+.cjs p{margin:0 0 10px;line-height:1.65}.cjs p a{color:#c2410c}
+.cjmore{font-family:"Anek Kannada",sans-serif;font-size:20px;color:#13315c;border-top:2px solid #e3e8ef;padding-top:16px;margin:10px 0 12px}
 </style>
 </head>
 <body>
@@ -425,7 +432,7 @@ const DAY=["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ",
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const unq=v=>String(v??"").replace(/\\+(["'])/g,"$1"); // ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ \" ಎಂದು ಬರೆಯುತ್ತದೆ
-let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},ss={updated:null,editions:[]},rr={updated:null,posts:[]},query="";
+let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},ss={updated:null,editions:[]},rr={updated:null,posts:[]},cj={updated:null,editions:[]},query="";
 
 const ist=d=>{const p={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",weekday:"short",hourCycle:"h23"}).formatToParts(d))p[x.type]=x.value;return p};
 const WK={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
@@ -497,7 +504,16 @@ return `<figure class="ph">${img}<figcaption>ಸಂಗ್ರಹ ಚಿತ್ರ$
 const listPage=(h,note,l,none)=>W(`<div class="head"><h2>${h}</h2><span class="meta">${note}</span></div>${l||`<p class="empty">${none}</p>`}`);
 const grid=l=>l.length?`<div class="grid">${l.map(card).join("")}</div>`:"";
 const items=l=>l.length?`<div class="g4">${l.map((s,i)=>gc(s,{p:true})).join("")}</div>`:"";
-function section(k){const l=sorted().filter(s=>s.sec===k);return listPage(esc(SN[k]),`${l.length} ಸುದ್ದಿಗಳು`,items(l),"ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.")}
+function cjEd(e,eds){const row=r=>`<article class="cjr"><div class="evd">${esc(r.when)}</div><div class="evb"><h4>${esc(r.t)}</h4><p class="evl">${esc(r.line)}</p>${okU(r.u)?`<a class="evu" href="${esc(r.u)}" target="_blank" rel="noopener nofollow">ವಿವರ</a>`:""}</div></article>`;
+  return `<section class="cj"><div class="sshead"><div class="cjk">ಚಿತ್ರ ಜಗಲಿ ಸಂಚಿಕೆ · ${esc(stamp(new Date(e.at)))}</div><div class="ssday">${esc(e.t)}</div>${e.range?`<div class="cjrange">${esc(e.range)}</div>`:""}${e.hl?`<div class="sspick"><b>ಈ ವಾರದ ಹೈಲೈಟ್:</b> ${esc(e.hl)}</div>`:""}</div>`
+  +(e.langs||[]).map(g=>`<section class="ssg"><h3>${esc(g.h)}</h3><div class="evs">${(g.rows||[]).map(row).join("")}</div></section>`).join("")
+  +(e.secs||[]).map(x=>`<section class="ssg cjs"><h3>${esc(x.h)}</h3>${(x.p||[]).map(t=>`<p>${lnk(t)}</p>`).join("")}</section>`).join("")
+  +(e.note?`<p class="ssnote">${esc(e.note)}</p>`:"")
+  +(eds.length>1?`<div class="ssarc"><b>ಇತರ ಸಂಚಿಕೆಗಳು:</b> ${eds.filter(x=>x!==e).slice(0,30).map(x=>`<a href="#chitra-${esc(x.id)}">${esc(x.t)} (${esc(stamp(new Date(x.at)))})</a>`).join(" · ")}</div>`:"")+`</section>`}
+function cjEds(){return (cj.editions||[]).filter(e=>e&&Array.isArray(e.langs))}
+function cjPage(id){const eds=cjEds(),e=eds.find(x=>x.id===id)||eds[0];return listPage(esc(SN.cinema),"ಸಿನಿಮಾ ಬಿಡುಗಡೆ, ವಿಮರ್ಶೆ, ಒಟಿಟಿ",e?cjEd(e,eds):"","ಸಂಚಿಕೆ ಲಭ್ಯವಿಲ್ಲ.")}
+function section(k){const l=sorted().filter(s=>s.sec===k);const eds=k==="cinema"?cjEds():[];
+  return listPage(esc(SN[k]),`${l.length} ಸುದ್ದಿಗಳು`,(eds.length?cjEd(eds[0],eds)+(l.length?`<h3 class="cjmore">ಚಿತ್ರ ಜಗಲಿ ಸುದ್ದಿಗಳು</h3>`:""):"")+items(l),"ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.")}
 function twoPage(){const l=two();return listPage("ಎರಡು ನೋಟ","ವಿವಾದದ ಸುದ್ದಿಗಳಲ್ಲಿ ಎರಡೂ ಕಡೆಯ ವಾದ ಅಕ್ಕಪಕ್ಕ",grid(l),"ಸದ್ಯ ಇಂಥ ಸುದ್ದಿ ಇಲ್ಲ.")}
 function tagPage(t){const tl=t.toLowerCase();const l=sorted().filter(s=>(s.tags||[]).some(x=>x.toLowerCase()===tl));return listPage(`#${esc(t)}`,`${l.length} ಸುದ್ದಿಗಳು`,items(l),"ಈ ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್‌ನ ಸುದ್ದಿ ಸದ್ಯ ಇಲ್ಲ.")} function results(q){const ql=q.replace(/^#/,"").toLowerCase();const l=sorted().filter(s=>(s.t+" "+s.body.join(" ")+" "+s.dl+" "+(s.tags||[]).join(" ")+" "+(s.ens||"")).toLowerCase().includes(ql));return listPage(`“${esc(q)}”`,`${l.length} ಫಲಿತಾಂಶಗಳು`,items(l),"ಯಾವುದೇ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ.")}
 
@@ -622,6 +638,7 @@ function render(){
   else if(h==="samagra"){app.innerHTML=pkgList();cur="samagra"}
   else if(h==="podcast"){app.innerHTML=podList();cur="podcast"}
   else if(h==="video"){app.innerHTML=vidList();cur="video"}
+  else if(h.startsWith("chitra-")){app.innerHTML=cjPage(h.slice(7));cur="cinema"}
   else if(h==="railu"){app.innerHTML=rrPage();cur="railu"}
   else if(h==="sanskriti"||h.startsWith("sanskriti-")){app.innerHTML=ssPage(h.slice(10));cur="sanskriti"}
   else if(h.startsWith("pkg-")){app.innerHTML=pkgView(h.slice(4));cur="samagra";const p=pk.packages.find(x=>x.id===h.slice(4));
@@ -635,13 +652,14 @@ function render(){
 }
 
 function playing(){return [...document.querySelectorAll("audio,video")].some(a=>!a.paused)}
+async function loadCj(){try{const r=await fetch("chitra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===cj.updated)return false;cj=d;return true}catch(e){return false}}
 async function loadRr(){try{const r=await fetch("railu.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===rr.updated)return false;rr=d;return true}catch(e){return false}}
 async function loadSs(){try{const r=await fetch("sanskriti.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===ss.updated)return false;ss=d;return true}catch(e){return false}}
 async function loadVid(){try{const r=await fetch("videos.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===vid.updated)return false;vid=d;return true}catch(e){return false}}
 async function loadPod(){try{const r=await fetch("podcast.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pod.updated)return false;pod=d;return true}catch(e){return false}}
 async function loadPk(){try{const r=await fetch("samagra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pk.updated)return false;pk=d;return true}catch(e){return false}}
 async function load(first){
-  const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs())|(await loadRr());
+  const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs())|(await loadRr())|(await loadCj());
   try{
     const r=await fetch("news.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
     const d=await r.json();for(const s of d.stories){s.t=unq(s.t);s.body=s.body.map(unq);if(s.keys)s.keys=s.keys.map(unq);for(const k of["lead","why","said","next"])if(s[k])s[k]=unq(s[k])}const changed=d.updated!==data.updated;
