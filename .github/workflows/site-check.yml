@@ -1,0 +1,14 @@
+name: ಸೈಟ್‌ಮ್ಯಾಪ್ ಪರಿಶೀಲನೆ (ಓದುವುದು ಮಾತ್ರ)
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y -qq libxml2-utils >/dev/null 2>&1 || true
+          for u in robots.txt sitemap.xml news-sitemap.xml; do
+            echo "URL $u $(curl -sS -o /tmp/f -w '%{http_code} %{content_type} %{size_download}' https://suddisara.com/$u)"
+            echo "HEAD3 $(head -c 3 /tmp/f | xxd -p)"
+            case $u in *.xml) xmllint --noout /tmp/f && echo "XMLOK $u";; esac
+          done
+          curl -sS -o /tmp/sm.xsd https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd && curl -sS https://suddisara.com/sitemap.xml -o /tmp/sm.xml && xmllint --noout --schema /tmp/sm.xsd /tmp/sm.xml 2>&1 | tail -3 | sed 's/^/XSD /'
