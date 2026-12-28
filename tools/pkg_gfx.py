@@ -14,7 +14,7 @@ RULES = ("Use ONLY the exact Kannada text given, word for word, including every 
          "colourful table header and rows, large clear Kannada text. No pictures or photos.")
 
 def themes():
-    r = requests.get(f"{BASE}/themes", headers=H, params={"limit": 50}, timeout=30)
+    r = requests.get(f"{BASE}/themes", headers=H, params={"limit": 50, "type": "custom"}, timeout=30)
     print("THEMES", r.status_code)
     d = r.json()
     items = d.get("data", d) if isinstance(d, dict) else d
