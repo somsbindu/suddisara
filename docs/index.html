@@ -338,8 +338,8 @@ function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="p
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);
 const W=h=>`<div class="wrap pad">${h}</div>`;
-const mine=s=>!!(s&&(s.own||/-mail\d+$/.test(s.id||"")||(s.src||[]).includes("ಸುದ್ದಿಸಾರ")));
-function srcLine(s){const ok=(s.links||[]).filter(l=>/^https?:\/\//.test(l.u||"")&&l.n!=="ಸುದ್ದಿಸಾರ");const seen=new Set();const L=[];ok.forEach(x=>{if(seen.has(x.u))return;seen.add(x.u);L.push(`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`)});if(!L.length)(s.src||[]).filter(x=>x!=="ಸುದ್ದಿಸಾರ").forEach(x=>L.push(`<span>${esc(x)}</span>`));return L.length?`<p class="srcl">ಮೂಲ: ${L.join(", ")}</p>`:""}
+const mine=s=>!!(s&&!s.grok&&(s.own||/-mail\d+$/.test(s.id||"")||(s.src||[]).includes("ಸುದ್ದಿಸಾರ")));
+function srcLine(s){if(mine(s))return "";const ok=(s.links||[]).filter(l=>/^https?:\/\//.test(l.u||"")&&l.n!=="ಸುದ್ದಿಸಾರ");const seen=new Set();const L=[];ok.forEach(x=>{if(seen.has(x.u))return;seen.add(x.u);L.push(`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`)});if(!L.length)(s.src||[]).filter(x=>x!=="ಸುದ್ದಿಸಾರ").forEach(x=>L.push(`<span>${esc(x)}</span>`));return L.length?`<p class="srcl">ಮೂಲ: ${L.join(", ")}</p>`:""}
 const nsrc=s=>{if(mine(s))return `<span>ಸುದ್ದಿಸಾರ ವರದಿ</span>`;const n=(s.src||[]).length;return `<span>${n} ${n===1?"ಮೂಲ":"ಮೂಲಗಳು"}</span>`};
 const chips=s=>(s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':"")+(hasV(s)?'<span class="chip two">ಎರಡು ನೋಟ</span>':"");
 const meta=s=>`<div class="meta"><span class="desk">${esc(SN[s.sec]||"")}</span><span>${esc(s.dl)}</span><span>${esc(ago(T(s)))}</span>${nsrc(s)}${chips(s)}</div>`;
