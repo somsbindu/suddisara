@@ -57,9 +57,10 @@ def grok(today):
         f"Today is {en_date} {today.year} (India). Return JSON only, no prose:\n"
         '{"date":"<day> <Month>","special":{"kn":"","en":"","sure":true},"history":[{"year":0,"kn":"","en":"","sure":true}]}\n'
         f"special: one observance or notable day that is officially or widely marked on {en_date} every year "
-        "(prefer Indian or Karnataka observances, else an international UN day). If none is well established, set special to null.\n"
-        f"history: 2 well-known, verifiable historical events that happened on {en_date} (exact day and month), "
-        "India or Karnataka first, else major world events. Year must be exact.\n"
+        "Check in this order: days the Karnataka government marks (for example the jayanti of a Kannada poet or saint, observed as a state day), "
+        "Indian national days, then international UN days. If none is well established, set special to null.\n"
+        f"history: 2 well-known, verifiable events that happened on {en_date} (exact day and month), including births or deaths of "
+        "famous people. Karnataka first, then India, then major world events. Year must be exact.\n"
         "kn: one short Kannada sentence (max 14 words), plain newspaper Kannada, English numerals only (0-9), "
         "no Kannada digits. en: the same fact in English. sure: false if you are not certain of the date or facts. "
         "Never invent. If unsure about an item, leave it out."
