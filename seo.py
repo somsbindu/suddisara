@@ -141,7 +141,7 @@ def story_page(s):
     sid, sec = s["id"], s.get("sec", "")
     canon = f"{SITE}/s/{sid}.html"
     body = [p for p in (s.get("body") or []) if isinstance(p, str)]
-    desc = (s.get("sub") or next((p for p in body if not p.startswith("## ")), s["t"]))[:300]
+    desc = (s.get("sub") or next((p for p in body if not p.startswith(("## ","!img "))), s["t"]))[:300]
     img, cr = _img_of(s)
     tags = [t for t in (s.get("tags") or []) if isinstance(t, str)]
     own = s.get("own") or bool(MINE.search(sid))
@@ -168,7 +168,12 @@ def story_page(s):
     hl = [x for x in (s.get("hl") or []) if isinstance(x, str)]
     if hl:
         h.append('<p class="m">' + " | ".join(e(x) for x in hl) + "</p>")
-    h += [f"<h2>{e(p[3:])}</h2>" if p.startswith("## ") else f"<p>{e(p)}</p>" for p in body]
+    for p in body:
+        m = re.match(r"^!img (p/[\w-]+\.jpg)\|(.*)$", p)
+        if m and (DOCS / m.group(1)).exists():
+            h.append(f'<figure><img src="{e(_abs(m.group(1)))}" alt="" loading="lazy"><figcaption>{e(m.group(2))}</figcaption></figure>')
+        elif not p.startswith("!img "):
+            h.append(f"<h2>{e(p[3:])}</h2>" if p.startswith("## ") else f"<p>{e(p)}</p>")
     for b in s.get("extra") or []:
         if isinstance(b, dict) and b.get("box"):
             h.append(f'<div class="box"><b>{e(b["box"])}</b><ul>' + "".join(f"<li>{e(x)}</li>" for x in b.get("items") or [] if isinstance(x, str)) + "</ul></div>")

@@ -410,6 +410,7 @@ header,.strip,.mast{background:var(--bg)}
 .cjr h4{margin:0 0 4px;font-family:"Anek Kannada",sans-serif;font-size:17px;color:#0d1b2a}
 .cjs p{margin:0 0 10px;line-height:1.65}.cjs p a{color:#c2410c}
 .cjmore{font-family:"Anek Kannada",sans-serif;font-size:20px;color:#13315c;border-top:2px solid #e3e8ef;padding-top:16px;margin:10px 0 12px}
+.bfig{margin:18px 0}.bfig img{display:block;width:100%;height:auto;border-radius:6px}.bfig figcaption{font-size:13px;color:#6b7280;margin-top:4px}
 </style>
 </head>
 <body>
@@ -529,12 +530,12 @@ const tools=(a,b)=>`<div class="panel"><button class="btn y" id="cp">${a}</butto
 function axBody(s){if(!(s.keys&&s.keys.length))return `<div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
   const L=(h,t)=>t?`<p><span class="lb">${h}:</span> ${esc(String(t).replace(new RegExp("^\\s*"+h+"\\s*[:：]\\s*"),""))}</p>`:"";
   return `<div class="axs"><p class="lead">${esc(s.lead)}</p>${L("ಏಕೆ ಮುಖ್ಯ",s.why)}<div class="lb">ಮುಖ್ಯಾಂಶಗಳು:</div><ul>${s.keys.map(k=>`<li>${keyHtml(k)}</li>`).join("")}</ul>${L("ಅವರು ಹೇಳಿದ್ದು",s.said)}${L("ಮುಂದೇನು",s.next)}</div>`}
-function axText(s){if(!(s.keys&&s.keys.length))return s.body.map(p=>p.replace(/^## /,"")).join("\n\n");
+function axText(s){if(!(s.keys&&s.keys.length))return s.body.filter(p=>!p.startsWith("!img ")).map(p=>p.replace(/^## /,"")).join("\n\n");
   return [s.lead,s.why?"ಏಕೆ ಮುಖ್ಯ: "+s.why:"","ಮುಖ್ಯಾಂಶಗಳು:\n"+s.keys.map(k=>"• "+k).join("\n"),s.said?"ಅವರು ಹೇಳಿದ್ದು: "+s.said:"",s.next?"ಮುಂದೇನು: "+s.next:""].filter(Boolean).join("\n\n")}
 function story(id){
   const s=data.stories.find(x=>x.id===id);if(!s)return W(`<p class="empty">ಈ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#">← ಮುಖಪುಟ</a></p>`);
   const ax=!!(s.keys&&s.keys.length),has=!!(s.pts&&s.pts.length),qa=(s.qa||[]).filter(x=>x&&x.q&&x.a);
-  const bp=p=>p.startsWith("## ")?`<h3 class="sh">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`;
+  const bp=p=>{const m=/^!img (p\/[\w-]+\.jpg)\|(.*)$/.exec(p);if(m)return `<figure class="bfig"><img src="${m[1]}" alt="" loading="lazy"><figcaption>${esc(m[2])}</figcaption></figure>`;return p.startsWith("## ")?`<h3 class="sh">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`};
   const xb=(s.extra||[]).map(b=>b.box?`<aside class="fbox"><h4>${esc(b.box)}</h4><ul>${(b.items||[]).map(x=>{const m=String(x).match(/^(.{1,14}?)\s+[–-]\s+(.+)$/);return m?`<li><b>${esc(m[1])}</b><span>${esc(m[2])}</span></li>`:`<li><span>${esc(x)}</span></li>`}).join("")}</ul></aside>`:b.ig&&/^p\/[\w-]+\.jpg$/.test(b.ig)?`<figure class="gfx ig"><img src="${esc(b.ig)}" alt="${esc(b.alt||"")}" loading="lazy"></figure>`:b.h?`<h3 class="sh">${esc(b.h)}</h3>`:b.p?`<p class="xp">${esc(b.p)}</p>`:b.tbl?`<div class="tw"><table class="st"><thead><tr>${b.tbl[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"").join("");
   const full=ax?axBody(s):`<div class="body">${s.body.map(bp).join("")}${xb}</div>`;
   const tabs=[];
