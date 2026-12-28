@@ -7,6 +7,22 @@ sys.path.insert(0, str(ROOT))
 import update_news as u
 import photos, gfx
 
+GFX_IDS = [x for x in os.environ.get("GFX_IDS", "").split(",") if x.strip()]
+if GFX_IDS:
+    # ಸಂಪಾದಕರು ಕೇಳಿದ ಸುದ್ದಿಗಳಿಗೆ ಮಾತ್ರ ಗ್ರಾಫಿಕ್ (ದಿನದ ಮಿತಿ ಮೀರಿ, ಅವರ ಒಪ್ಪಿಗೆಯಂತೆ)
+    news = u.load_json(u.NEWS_FILE, {"stories": []})
+    key = os.environ.get("GAMMA_KEY", "").strip()
+    for s in news["stories"]:
+        if s["id"] in GFX_IDS and not s.get("gfx"):
+            b = gfx.make(s, key)
+            if b:
+                gfx.OUT.mkdir(parents=True, exist_ok=True)
+                ext = "jpg" if b[:3] == b"\xff\xd8\xff" else "png"
+                (gfx.OUT / f"{s['id']}.{ext}").write_bytes(b)
+                s["gfx"] = f"g/{s['id']}.{ext}"
+                print("  ✓ ಗ್ರಾಫಿಕ್:", s["t"][:60])
+    u.save_json(u.NEWS_FILE, news)
+    sys.exit(0)
 items = json.loads((ROOT / os.environ["OWN_FILE"]).read_text(encoding="utf-8"))
 news = u.load_json(u.NEWS_FILE, {"stories": []})
 state = u.load_json(u.SEEN_FILE, {})

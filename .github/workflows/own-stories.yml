@@ -5,7 +5,12 @@ on:
     inputs:
       file:
         description: "preview/own/ ಒಳಗಿನ ಕಡತ"
-        required: true
+        required: false
+        default: ""
+      gfx_ids:
+        description: "ಗ್ರಾಫಿಕ್ ಬೇಕಾದ ಸುದ್ದಿ id ಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -24,6 +29,7 @@ jobs:
       - run: pip install -r requirements.txt
       - env:
           OWN_FILE: ${{ inputs.file }}
+          GFX_IDS: ${{ inputs.gfx_ids }}
           GAMMA_KEY: ${{ secrets.SWARAS }}
           GAMMA_THEME: padt4szltx8vtmo
         run: python tools/own_stories.py
