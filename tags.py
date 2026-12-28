@@ -33,8 +33,9 @@ def clean_tags(tags) -> list[str]:
             continue
         seen.add(t.lower())
         out.append(t)
-    out.sort(key=lambda x: bool(re.search(r"[\u0C80-\u0CFF]", x)))  # ಇಂಗ್ಲಿಷ್ ಮೊದಲು, ಕನ್ನಡ ಆಮೇಲೆ
-    return out[:6]
+    kn = [x for x in out if re.search(r"[\u0C80-\u0CFF]", x)]
+    en = [x for x in out if x not in kn]
+    return en[:5] + kn[:2]  # ಇಂಗ್ಲಿಷ್ ಮೊದಲು, ಕನ್ನಡ ಆಮೇಲೆ
 
 
 def clean_ens(s) -> str:
