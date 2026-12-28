@@ -22,6 +22,10 @@ jobs:
           A=$(dig +short A suddisara.com @8.8.8.8 | sort | tr '\n' ' ')
           W=$(dig +short www.suddisara.com @8.8.8.8 | tr '\n' ' ')
           echo "A: $A"; echo "www: $W"
+          echo "A_1.1.1.1: $(dig +short A suddisara.com @1.1.1.1 | sort | tr '\n' ' ')"
+          echo "NS: $(dig +short NS suddisara.com @8.8.8.8 | tr '\n' ' ')"
+          echo "AUTH_A: $(dig +short A suddisara.com @$(dig +short NS suddisara.com @8.8.8.8 | head -1) | sort | tr '\n' ' ')"
+          echo "AUTH_WWW: $(dig +short www.suddisara.com @$(dig +short NS suddisara.com @8.8.8.8 | head -1) | tr '\n' ' ')"
           ok=yes
           for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do
             case " $A " in *" $ip "*) ;; *) ok=no;; esac
