@@ -1,0 +1,25 @@
+name: ಸರ್ವಂ ಕೀ ಪರೀಕ್ಷೆ
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          SUDDI_PROVIDER: openai
+          SARVAM_KEY: ${{ secrets.NEWSOAPI }}
+          TF_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
+        run: python tools/test_sarvam.py
+      - run: |
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/sarvam
+          git diff --cached --quiet || { git commit -m "ಸರ್ವಂ ಪರೀಕ್ಷೆ ಫಲಿತಾಂಶ"; for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done; }
