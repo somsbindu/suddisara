@@ -28,7 +28,7 @@
     {"name": "News18", "url": "https://www.news18.com/rss/business.xml", "sec": "vanijya"},
     {"name": "News18", "url": "https://www.news18.com/rss/sports.xml", "sec": "kride"},
     {"name": "News18", "url": "https://www.news18.com/rss/tech.xml", "sec": "tech"},
-    {"name": "News18", "url": "https://www.news18.com/rss/auto.xml", "sec": "tech"},
+    {"name": "News18", "url": "https://www.news18.com/rss/auto.xml", "sec": "automobile"},
     {"name": "NDTV", "url": "https://feeds.feedburner.com/gadgets360-latest", "sec": "tech"},
     {"name": "The Hindu", "url": "https://www.thehindu.com/sci-tech/technology/gadgets/feeder/default.rss", "sec": "tech"}
   ],

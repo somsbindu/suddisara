@@ -334,6 +334,16 @@ header,.strip,.mast{background:var(--bg)}
 #nav a[aria-current]{background:#f5a623;color:#0d1b2a}
 @media(max-width:900px){.mastband .mast .brand{margin-top:6px}}
 @media(max-width:520px){.mastband .mast .brand{font-size:64px}}
+
+/* ವಿಡಿಯೋ ವಿಭಾಗ: ಒಂದು ನಿಮಿಷದ ಮೋಷನ್ ಗ್ರಾಫಿಕ್ಸ್ */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;align-items:start}
+.vid{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vid .pl{aspect-ratio:16/9;background:#0d1b2a;border-bottom:3px solid #f5a623}
+.vid.vert .pl{aspect-ratio:9/16;max-height:620px;margin-inline:auto}
+.vid .pl video,.vid .pl iframe{display:block;width:100%;height:100%;border:0;object-fit:contain;background:#0d1b2a}
+.vid .vb{padding:14px 16px 18px}
+.vid h4{font:700 19px/1.35 var(--h);margin:8px 0 4px}
+.vid p{color:var(--mute);margin:0}
 </style>
 </head>
 <body>
@@ -349,14 +359,14 @@ header,.strip,.mast{background:var(--bg)}
 
 <script>
 {
-const SECS=[["karnataka","ಕರ್ನಾಟಕ"],["desha","ದೇಶ"],["videsha","ವಿದೇಶ"],["vanijya","ವಾಣಿಜ್ಯ"],["kride","ಕ್ರೀಡೆ"],["vijnana","ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ"],["cinema","ಸಿನಿಮಾ"],["arogya","ಆರೋಗ್ಯ"],["tech","ಟೆಕ್"],["vishesha","ವಿಶೇಷ"]];
+const SECS=[["karnataka","ಕರ್ನಾಟಕ"],["desha","ದೇಶ"],["videsha","ವಿದೇಶ"],["vanijya","ವಾಣಿಜ್ಯ"],["kride","ಕ್ರೀಡೆ"],["vijnana","ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ"],["cinema","ಸಿನಿಮಾ"],["arogya","ಆರೋಗ್ಯ"],["tech","ಟೆಕ್"],["automobile","ಆಟೋಮೊಬೈಲ್"],["vishesha","ವಿಶೇಷ"]];
 const SN=Object.fromEntries(SECS);
 const MON=["ಜನವರಿ","ಫೆಬ್ರುವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"];
 const DAY=["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ","ಬುಧವಾರ","ಗುರುವಾರ","ಶುಕ್ರವಾರ","ಶನಿವಾರ"];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const unq=v=>String(v??"").replace(/\\+(["'])/g,"$1"); // ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ \" ಎಂದು ಬರೆಯುತ್ತದೆ
-let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},query="";
+let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},query="";
 
 const ist=d=>{const p={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",weekday:"short",hourCycle:"h23"}).formatToParts(d))p[x.type]=x.value;return p};
 const WK={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
@@ -371,7 +381,7 @@ const sorted=()=>[...data.stories].sort((a,b)=>T(b)-T(a));
 function tickClock(){$("#today").textContent=longDate(new Date());$("#clock").textContent=` · ${hm(new Date())} IST`}
 
 function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`;
-  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+SECS.filter(([k])=>k==="tech"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
+  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+SECS.filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
 
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);
@@ -387,7 +397,7 @@ const sum=s=>s.lead||s.body[0];
 const keyHtml=k=>{const m=String(k).match(/^([^:：]{2,40})[:：]\s*(.+)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(k)};
 function item(s){const ks=(s.keys||[]).slice(0,2);const pic=wimg(s)?photo(s,"",false,true):"";
   return `<a class="item${pic?"":" np"}" href="#story-${esc(s.id)}"><div>${meta(s)}<h4>${esc(s.t)}</h4><p>${esc(sum(s))}</p>${ks.length?`<ul>${ks.map(k=>`<li>${keyHtml(k)}</li>`).join("")}</ul>`:""}</div>${pic}</a>`}
-const SC={karnataka:"#c2410c",desha:"#13315c",videsha:"#0f6e74",vanijya:"#8a5a00",kride:"#1f7a3a",vijnana:"#5b3a8c",cinema:"#a3195b",arogya:"#0b6e99",tech:"#3b4fa8",vishesha:"#555"};
+const SC={karnataka:"#c2410c",desha:"#13315c",videsha:"#0f6e74",vanijya:"#8a5a00",kride:"#1f7a3a",vijnana:"#5b3a8c",cinema:"#a3195b",arogya:"#0b6e99",tech:"#3b4fa8",automobile:"#9c4221",vishesha:"#555"};
 const scol=s=>`--sc:light-dark(${SC[s.sec]||"#13315c"},#ffb35c)`;
 const ksplit=t=>{const m=String(t).match(/^([^:：]{2,28})[:：]\s*(.+)$/);return m?[m[1],m[2]]:["",t]};
 const kick=s=>{const[k,h]=ksplit(s.t);return `<span class="k">${esc(k||SN[s.sec]||"")} /</span> ${esc(h)}`};
@@ -413,7 +423,7 @@ function home(){
     return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="pgrid">${l.slice(0,4).map(s=>scard(s,true)).join("")}</div></section>`:""}).join("");
   return `<div class="wrap pfeed"><div><div class="wbar"><i></i>ಇಂದಿನ ಪ್ರಮುಖ ಸುದ್ದಿ · ${esc(longDate(new Date()))}</div>${feed.map(s=>scard(s)).join("")}</div>
   <aside class="pside"><div class="pbox"><h4>ಇತ್ತೀಚಿನದು</h4>${lat.map(s=>`<a href="#story-${esc(s.id)}">${esc(s.t)}<small>${esc(SN[s.sec]||"")} · ${esc(ago(T(s)))}</small></a>`).join("")}</div></aside></div>
-  ${duoBand()}${pkgBlock()}${podBlock()}<div class="wrap" style="padding-bottom:50px">${lanes}</div>`;
+  ${duoBand()}${pkgBlock()}${podBlock()}${vidBlock()}<div class="wrap" style="padding-bottom:50px">${lanes}</div>`;
 }
 
 function own(x){const i=x&&x.pic;return i&&/^p\/[\w-]+\.jpg$/.test(i.u||"")?i:null}
@@ -482,6 +492,11 @@ function pods(){const a=pkSorted().filter(p=>typeof p.audio==="string"&&/^a\/[\w
   return a.concat(b).sort((x,y)=>y.at-x.at)}
 function podcard(x){const p=x.p;if(x.k==="ep")return `<div class="pod ep" id="ep-${esc(p.id)}"><div class="eph"><span>ಸುದ್ದಿಸಾರ</span><b>ಸುದ್ದಿ ಬುಲೆಟಿನ್</b></div><div class="pb"><div class="meta"><span class="desk">ಬುಲೆಟಿನ್</span><span>${esc(stamp(x.at))} IST</span>${p.dur?`<span>${esc(p.dur)} ನಿಮಿಷ</span>`:""}</div><h4>${esc(p.t)}</h4><audio controls preload="none" src="${esc(p.audio)}"></audio>${(p.notes||[]).length?`<details class="pn"><summary>ಈ ಸಂಚಿಕೆಯ ಶೀರ್ಷಿಕೆಗಳು (${p.notes.length})</summary><ol>${p.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol></details>`:""}<div class="pf"><a href="${esc(p.audio)}" download>ಡೌನ್‌ಲೋಡ್</a></div></div></div>`;
   return `<div class="pod">${photo(p,"",true,true)}<div class="pb"><div class="meta"><span class="desk">ಸುದ್ದಿ ಸಮಗ್ರ · ${esc(SN[p.sec]||"")}</span><span>${esc(stamp(PK(p)))} IST</span><span>ಎಐ ಧ್ವನಿ</span></div><h4><a href="#pkg-${esc(p.id)}">${esc(p.t)}</a></h4><p>${esc(p.sub)}</p><audio controls preload="none" src="${esc(p.audio)}"></audio><div class="pf"><a href="#pkg-${esc(p.id)}">ಪೂರ್ಣ ಪಠ್ಯ ಓದಿ</a><a href="${esc(p.audio)}" download>ಡೌನ್‌ಲೋಡ್</a></div></div></div>`}
+function vids(){return (vid.videos||[]).filter(v=>(typeof v.src==="string"&&/^v\/[\w-]+\.mp4$/.test(v.src))||(typeof v.yt==="string"&&/^[\w-]{11}$/.test(v.yt))).sort((x,y)=>new Date(y.at)-new Date(x.at))}
+function vcard(v){const vert=v.ratio==="9:16";const pl=v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0" title="${esc(v.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(v.src)}"${v.poster&&/^v\/[\w-]+\.(jpg|png)$/.test(v.poster)?` poster="${esc(v.poster)}"`:""}></video>`;
+  return `<div class="vid${vert?" vert":""}" id="vid-${esc(v.id)}"><div class="pl">${pl}</div><div class="vb"><div class="meta"><span class="desk">ಸುದ್ದಿಸಾರ ವಿಡಿಯೋ</span><span>${esc(stamp(new Date(v.at)))} IST</span>${v.dur?`<span>${esc(v.dur)}</span>`:""}</div><h4>${esc(v.t)}</h4>${v.sub?`<p>${esc(v.sub)}</p>`:""}</div></div>`}
+function vidList(){const l=vids();return listPage("ವಿಡಿಯೋ","ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಸುದ್ದಿ: ಸುದ್ದಿಸಾರದ ಮೋಷನ್ ಗ್ರಾಫಿಕ್ಸ್ ವಿಡಿಯೋಗಳು",l.length?`<div class="vids">${l.map(vcard).join("")}</div>`:"","ಮೊದಲ ವಿಡಿಯೋ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.")}
+function vidBlock(){const l=vids();if(!l.length)return "";return `<section class="kb"><div class="wrap"><div class="head"><h2>ವಿಡಿಯೋ</h2><a href="#video">ಎಲ್ಲ ವಿಡಿಯೋ (${l.length})</a></div><div class="vids">${l.slice(0,3).map(vcard).join("")}</div></div></section>`}
 function podList(){const l=pods();return listPage("ಪಾಡ್‌ಕಾಸ್ಟ್","ಸುದ್ದಿಸಾರ ಕೇಳಿ: ದಿನದ ಸುದ್ದಿ ಬುಲೆಟಿನ್ ಮತ್ತು ದೊಡ್ಡ ಸುದ್ದಿಗಳ ಧ್ವನಿ ವಿವರಣೆ",l.length?`<div class="pods">${l.map(podcard).join("")}</div>`:"","ಇನ್ನೂ ಸಂಚಿಕೆ ಇಲ್ಲ.")}
 function podBlock(){const l=pods();if(!l.length)return "";return `<section class="kb"><div class="wrap"><div class="head"><h2>ಪಾಡ್‌ಕಾಸ್ಟ್</h2><a href="#podcast">ಎಲ್ಲ ಸಂಚಿಕೆ (${l.length})</a></div><div class="pods">${l.slice(0,2).map(podcard).join("")}</div></div></section>`}
 function pkgList(){const l=pkSorted();return listPage("ಸುದ್ದಿ ಸಮಗ್ರ","ದೊಡ್ಡ ಸುದ್ದಿಗಳು, ಒಂದೇ ಕಡೆ ಸಂಪೂರ್ಣವಾಗಿ",l.length?`<div class="grid">${l.map(pcard).join("")}</div>`:"","ಇನ್ನೂ ಪ್ಯಾಕೇಜ್ ಇಲ್ಲ.")}
@@ -527,6 +542,7 @@ function render(){
   else if(h==="eradu-nota"){app.innerHTML=twoPage();cur=h}
   else if(h==="samagra"){app.innerHTML=pkgList();cur="samagra"}
   else if(h==="podcast"){app.innerHTML=podList();cur="podcast"}
+  else if(h==="video"){app.innerHTML=vidList();cur="video"}
   else if(h.startsWith("pkg-")){app.innerHTML=pkgView(h.slice(4));cur="samagra";const p=pk.packages.find(x=>x.id===h.slice(4));
     if(p){$("#cp").onclick=()=>copy(pkgText(p));$("#cpt").onclick=()=>copy(p.t)}}
   else if(SN[h]){app.innerHTML=section(h);cur=h}
@@ -537,11 +553,12 @@ function render(){
   $("#count").textContent=`ಒಟ್ಟು ${data.stories.length} ಸುದ್ದಿಗಳು`;
 }
 
-function playing(){return [...document.querySelectorAll("audio")].some(a=>!a.paused)}
+function playing(){return [...document.querySelectorAll("audio,video")].some(a=>!a.paused)}
+async function loadVid(){try{const r=await fetch("videos.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===vid.updated)return false;vid=d;return true}catch(e){return false}}
 async function loadPod(){try{const r=await fetch("podcast.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pod.updated)return false;pod=d;return true}catch(e){return false}}
 async function loadPk(){try{const r=await fetch("samagra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pk.updated)return false;pk=d;return true}catch(e){return false}}
 async function load(first){
-  const pc=(await loadPk())|(await loadPod());
+  const pc=(await loadPk())|(await loadPod())|(await loadVid());
   try{
     const r=await fetch("news.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
     const d=await r.json();for(const s of d.stories){s.t=unq(s.t);s.body=s.body.map(unq);if(s.keys)s.keys=s.keys.map(unq);for(const k of["lead","why","said","next"])if(s[k])s[k]=unq(s[k])}const changed=d.updated!==data.updated;
