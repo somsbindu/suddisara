@@ -383,6 +383,16 @@ header,.strip,.mast{background:var(--bg)}
 .rr-a .rrb{background:#dc2626;color:#fff}
 .rr h3{margin:6px 0 8px;font-family:"Anek Kannada",sans-serif;font-size:19px;color:#0d1b2a}
 .rr h4{margin:10px 0 4px;font-size:16px;color:#13315c}.rr p{margin:0 0 8px;line-height:1.6}.rr ul{margin:0 0 8px;padding-left:20px;line-height:1.6}
+
+.rr-f{border-left-color:#f5a623}.rr-f .rrb{background:#f5a623;color:#0d1b2a}
+.rrsum{color:#5b6675;font-size:14px}.rr h4{margin-top:16px}
+.rrd{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.rdi{display:flex;gap:10px;background:#fff7f7;border:1px solid #fbd0d0;border-radius:10px;padding:10px 12px}
+.rdl{flex:none;align-self:flex-start;background:#dc2626;color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:4px 8px;max-width:120px;text-align:center;line-height:1.35}
+.rdb{min-width:0}.rdb p{margin:2px 0;font-size:14.5px}.rdd{color:#5b6675}.rdu{font-weight:700;color:#c2410c;font-size:14px}
+.rrt{font-size:14px}.rrt td a{font-weight:700;color:#13315c}
+.rr p a{color:#c2410c}
+@media(max-width:520px){.rdi{flex-direction:column}.rdl{max-width:none}}
 </style>
 </head>
 <body>
@@ -534,9 +544,15 @@ function podcard(x){const p=x.p;if(x.k==="ep")return `<div class="pod ep" id="ep
 function vids(){return (vid.videos||[]).filter(v=>(typeof v.src==="string"&&/^v\/[\w-]+\.mp4$/.test(v.src))||(typeof v.yt==="string"&&/^[\w-]{11}$/.test(v.yt))).sort((x,y)=>new Date(y.at)-new Date(x.at))}
 function vcard(v){const vert=v.ratio==="9:16";const pl=v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0" title="${esc(v.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(v.src)}"${v.poster&&/^v\/[\w-]+\.(jpg|png)$/.test(v.poster)?` poster="${esc(v.poster)}"`:""}></video>`;
   return `<div class="vid${vert?" vert":""}" id="vid-${esc(v.id)}"><div class="pl">${pl}</div><div class="vb"><div class="meta"><span class="desk">ಸುದ್ದಿಸಾರ ವಿಡಿಯೋ</span><span>${esc(stamp(new Date(v.at)))} IST</span>${v.dur?`<span>${esc(v.dur)}</span>`:""}</div><h4>${esc(v.t)}</h4>${v.sub?`<p>${esc(v.sub)}</p>`:""}</div></div>`}
-const RRK={morning:["ಬೆಳಗಿನ ನೋಟ","m"],evening:["ಸಂಜೆಯ ನೋಟ","e"],alert:["ವ್ಯತ್ಯಯ","a"]};
-function rrPost(x){const k=RRK[x.kind]||RRK.morning;const b=(x.blocks||[]).map(v=>v.h?`<h4>${esc(v.h)}</h4>`:v.li?`<ul>${v.li.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:v.p?`<p>${esc(v.p)}</p>`:"").join("");
-  return `<article class="rr rr-${k[1]}"><div class="rrh"><span class="rrb">${k[0]}</span><time>${esc(stamp(new Date(x.at)))} IST</time></div><h3>${esc(x.t)}</h3>${b}</article>`}
+const RRK={morning:["ಬೆಳಗಿನ ನೋಟ","m"],evening:["ಸಂಜೆಯ ನೋಟ","e"],alert:["ವ್ಯತ್ಯಯ","a"],first:["ಮೊದಲ ಸಂಚಿಕೆ","f"]};
+const okU=u=>/^https:\/\/[^\s"'<>]+$/.test(u||"");
+const lnk=t=>esc(t).replace(/https:\/\/[^\s<>"')]+/g,u=>`<a href="${u}" target="_blank" rel="noopener nofollow">${u.replace(/^https:\/\/(www\.)?/,"").split("/")[0]}</a>`);
+function rrBlock(v){if(v.h)return `<h4>${esc(v.h)}</h4>`;if(v.p)return `<p>${lnk(v.p)}</p>`;if(v.li)return `<ul>${v.li.map(i=>`<li>${lnk(i)}</li>`).join("")}</ul>`;
+  if(v.dl)return `<div class="rrd">${v.dl.map(i=>`<div class="rdi">${i.d?`<span class="rdl">${esc(i.d)}</span>`:""}<div class="rdb">${i.no?`<b>${esc(i.no)} · ${esc(i.n)}</b>`:""}<p>${lnk(i.x)}</p>${i.dest?`<p class="rdd">${esc(i.dest)}</p>`:""}${okU(i.u)?`<a class="rdu" href="${esc(i.u)}" target="_blank" rel="noopener nofollow">ಲೈವ್ ಸ್ಥಿತಿ</a>`:""}</div></div>`).join("")}</div>`;
+  if(v.tbl&&v.tbl.length>1){const ru=v.rowu||[];return `<div class="tw"><table class="st rrt"><thead><tr>${v.tbl[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${v.tbl.slice(1).map((r,k)=>`<tr>${r.map((c,n)=>`<td>${n===0&&okU(ru[k+1])?`<a href="${esc(ru[k+1])}" target="_blank" rel="noopener nofollow">${esc(c)}</a>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+  return ""}
+function rrPost(x){const k=RRK[x.kind]||RRK.morning;
+  return `<article class="rr rr-${k[1]}"><div class="rrh"><span class="rrb">${k[0]}</span><time>${esc(stamp(new Date(x.at)))} IST</time></div><h3>${esc(x.t)}</h3>${(x.sum||[]).length?`<p class="rrsum">${x.sum.map(esc).join("<br>")}</p>`:""}${(x.blocks||[]).map(rrBlock).join("")}</article>`}
 function rrPage(){const l=(rr.posts||[]).filter(x=>x&&x.t).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,60);
   return listPage("ರೈಲು ರಡಾರ್","ರೈಲು ಸಂಚಾರ: ಬೆಳಗಿನ ಮತ್ತು ಸಂಜೆಯ ನೋಟ, ವ್ಯತ್ಯಯದ ತಕ್ಷಣದ ಮಾಹಿತಿ",l.length?`<div class="rrs">${l.map(rrPost).join("")}</div>`:"","ಮೊದಲ ರೈಲು ಮಾಹಿತಿ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.")}
 const SSNOTE="ಕರ್ನಾಟಕದ ಕಲಾ ಕ್ಯಾಲೆಂಡರ್: ನಾಟಕ, ಸಂಗೀತ, ನೃತ್ಯ, ಜಾಮಿಂಗ್, ಕಲೆ, ಉತ್ಸವ";
