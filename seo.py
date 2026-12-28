@@ -188,7 +188,7 @@ def story_page(s):
 def pkg_page(p):
     pid = p["id"]
     canon = f"{SITE}/k/{pid}.html"
-    h = ['<a class="k" href="/#samagra">ಸುದ್ದಿ ಸಮಗ್ರ</a>', f"<h1>{e(p['t'])}</h1>"]
+    h = ['<a class="k" href="/#samagra">ನ್ಯೂಸ್+</a>', f"<h1>{e(p['t'])}</h1>"]
     if p.get("sub"):
         h.append(f'<p class="m" style="font-size:18px">{e(p["sub"])}</p>')
     h.append(f'<div class="m"><time datetime="{e(_dt(p["at"]).isoformat())}">{e(_kdate(p["at"]))}</time></div>')

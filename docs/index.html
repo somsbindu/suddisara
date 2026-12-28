@@ -80,7 +80,7 @@ button,input{font:inherit}
 .blk .head{border-bottom:3px solid var(--brand);padding-bottom:6px;margin-bottom:2px}.blk .head h3{font-size:24px}
 .row{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
 .row h4{font-size:18px;line-height:1.4;margin-top:2px}
-/* ಎರಡು ನೋಟ */
+/* ದ್ವಿನೋಟ */
 .yb{background:var(--acc);color:var(--blk)}.yb .wrap{padding-block:34px 38px}
 .yb .head a{color:var(--blk);text-decoration:underline;text-underline-offset:4px}
 .duo{display:block;background:#fff;color:var(--blk);border-radius:16px;padding:20px}
@@ -93,7 +93,7 @@ button,input{font:inherit}
 .vs small{display:block;font-size:14px;font-weight:600}
 .duos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
 @media(max-width:520px){.vs{grid-template-columns:minmax(0,1fr)}}
-/* ಸುದ್ದಿ ಸಮಗ್ರ */
+/* ನ್ಯೂಸ್+ */
 .kb{background:var(--blk);color:#f1f1ee;margin-top:0}.kb .wrap{padding-block:34px 38px}
 .kb .head a{color:var(--acc)}.kb .card{background:#222;border-color:#333;color:#f1f1ee}.kb .card p,.kb .meta{color:#c4c4be}.kb .desk,.kb .card:hover h4{color:var(--acc)}
 /* ಚಿಕ್ಕ ರೂಪ (ಸುದ್ದಿ ಪಟ್ಟಿ ಮತ್ತು ಸುದ್ದಿ ಪುಟ) */
@@ -345,7 +345,7 @@ header,.strip,.mast{background:var(--bg)}
 .vid h4{font:700 19px/1.35 var(--h);margin:8px 0 4px}
 .vid p{color:var(--mute);margin:0}
 
-/* ಸಂಸ್ಕೃತಿ ಸುತ್ತಾಟ */
+/* ಸುತ್ತಾಟ */
 .sshead{background:linear-gradient(135deg,#13315c,#1c4378);color:#fff;border-radius:14px;padding:16px 20px;margin:4px 0 18px;border-bottom:4px solid #f5a623}
 .ssday{font-family:"Anek Kannada",sans-serif;font-weight:700;font-size:20px}
 .sspick{margin-top:6px;color:#ffe2a8}.sspick b{color:#f5a623}
@@ -447,7 +447,7 @@ const sorted=()=>[...data.stories].sort((a,b)=>T(b)-T(a));
 function tickClock(){$("#today").textContent=longDate(new Date());$("#clock").textContent=` · ${hm(new Date())} IST`}
 
 function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="page"':""}>${esc(n)}</a>`;
-  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ಎರಡು ನೋಟ"):"")+(pk.packages.length?a("samagra","ಸುದ್ದಿ ಸಮಗ್ರ"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+a("viral","ವೈರಲ್")+a("sanskriti","ಸಂಸ್ಕೃತಿ ಸುತ್ತಾಟ")+a("railu","ರೈಲು ರಡಾರ್")+SECS.filter(([k])=>k!=="viral").filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
+  return a("","ಮುಖಪುಟ")+(two().length?a("eradu-nota","ದ್ವಿನೋಟ"):"")+(pk.packages.length?a("samagra","ನ್ಯೂಸ್+"):"")+(pods().length?a("podcast","ಪಾಡ್‌ಕಾಸ್ಟ್"):"")+a("video","ವಿಡಿಯೋ")+a("viral","ವೈರಲ್")+a("sanskriti","ಸುತ್ತಾಟ")+a("railu","ರೈಲು ರಡಾರ್")+SECS.filter(([k])=>k!=="viral").filter(([k])=>k==="tech"||k==="automobile"||data.stories.some(s=>s.sec===k)).map(([k,n])=>a(k,n)).join("")}
 
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);
@@ -455,9 +455,9 @@ const W=h=>`<div class="wrap pad">${h}</div>`;
 const mine=s=>!!(s&&!s.grok&&(s.own||/-(mail|nav)\d+$/.test(s.id||"")||(s.src||[]).includes("ಸುದ್ದಿಸಾರ")));
 function srcLine(s){if(mine(s))return "";const ok=(s.links||[]).filter(l=>/^https?:\/\//.test(l.u||"")&&l.n!=="ಸುದ್ದಿಸಾರ");const seen=new Set();const L=[];ok.forEach(x=>{if(seen.has(x.u))return;seen.add(x.u);L.push(`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`)});if(!L.length)(s.src||[]).filter(x=>x!=="ಸುದ್ದಿಸಾರ").forEach(x=>L.push(`<span>${esc(x)}</span>`));return L.length?`<p class="srcl">ಮೂಲ: ${L.join(", ")}</p>`:""}
 const enBox=s=>s&&s.ens?`<div class="ens" lang="en"><h4>In English</h4><p>${esc(s.ens)}</p></div>`:""; const tagLine=s=>s&&s.tags&&s.tags.length?`<p class="tags">${s.tags.map(t=>`<a href="#tag-${encodeURIComponent(t)}">#${esc(t)}</a>`).join("")}</p>`:""; function setMeta(o){const set=(sel,attr,val)=>{let m=document.head.querySelector(sel);if(!m){m=document.createElement("meta");const[k,v]=attr;m.setAttribute(k,v);document.head.appendChild(m)}m.setAttribute("content",val)};document.head.querySelectorAll('meta[property="article:tag"]').forEach(m=>m.remove());if(!o){document.title="ಸುದ್ದಿಸಾರ";return}document.title=`${o.t} | ಸುದ್ದಿಸಾರ`;const tg=o.tags||[];set('meta[name="keywords"]',["name","keywords"],[...tg,"Kannada news","ಕನ್ನಡ ಸುದ್ದಿ","Suddisara"].join(", "));const d=o.ens||o.sub||"";if(d)set('meta[name="description"]',["name","description"],d);set('meta[property="og:title"]',["property","og:title"],o.t);set('meta[property="og:type"]',["property","og:type"],"article");tg.forEach(t=>{const m=document.createElement("meta");m.setAttribute("property","article:tag");m.setAttribute("content",t);document.head.appendChild(m)})} const nsrc=s=>{if(mine(s))return `<span>ಸುದ್ದಿಸಾರ ವರದಿ</span>`;const n=(s.src||[]).length;return `<span>${n} ${n===1?"ಮೂಲ":"ಮೂಲಗಳು"}</span>`};
-const chips=s=>(s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':"")+(hasV(s)?'<span class="chip two">ಎರಡು ನೋಟ</span>':"");
+const chips=s=>(s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':"")+(hasV(s)?'<span class="chip two">ದ್ವಿನೋಟ</span>':"");
 const meta=s=>`<div class="meta"><span class="desk">${esc(SN[s.sec]||"")}</span><span>${esc(s.dl)}</span><span>${esc(ago(T(s)))}</span>${nsrc(s)}${chips(s)}</div>`;
-function hcard(t,sec,foot,pkg=false,small=false){return `<div class="hc${small?" sm":""}" aria-hidden="true"><span class="hs">${pkg&&!small?"ಸುದ್ದಿ ಸಮಗ್ರ · ":""}${esc(SN[sec]||"ಸುದ್ದಿ")}</span><div class="ht">${esc(t)}</div><div class="hf">ಸುದ್ದಿಸಾರ</div></div>`}
+function hcard(t,sec,foot,pkg=false,small=false){return `<div class="hc${small?" sm":""}" aria-hidden="true"><span class="hs">${pkg&&!small?"ನ್ಯೂಸ್+ · ":""}${esc(SN[sec]||"ಸುದ್ದಿ")}</span><div class="ht">${esc(t)}</div><div class="hf">ಸುದ್ದಿಸಾರ</div></div>`}
 function card(s){return `<a class="card" href="#story-${esc(s.id)}">${photo(s,"",false,true)}${meta(s)}<h4>${esc(s.t)}</h4><p>${esc(sum(s))}</p></a>`}
 const sum=s=>s.lead||s.body[0];
 const keyHtml=k=>{const m=String(k).match(/^([^:：]{2,40})[:：]\s*(.+)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(k)};
@@ -472,7 +472,7 @@ function gc(s,o={}){const pic=o.pic===false?"":photo(s,"",false,true);
 function row(s){return `<a class="row" href="#story-${esc(s.id)}"><div class="meta"><span>${esc(ago(T(s)))}</span>${chips(s)}</div><h4>${esc(s.t)}</h4></a>`}
 function duo(s){const v=s.views,c=(l,x)=>`<div><b>${esc(l)}</b>${esc(x.said)}<small>${esc(x.who)}</small></div>`;
   return `<a class="duo" href="#story-${esc(s.id)}"><h4>${esc(s.t)}</h4><div class="vs">${c(v.pl,v.pro[0])}${c(v.cl,v.con[0])}</div></a>`}
-function duoBand(){const l=two();if(!l.length)return "";return `<section class="yb"><div class="wrap"><div class="head"><h2>ಎರಡು ನೋಟ, ತೀರ್ಮಾನ ನಿಮ್ಮದು</h2><a href="#eradu-nota">ಎಲ್ಲವೂ (${l.length})</a></div><div class="duos">${l.slice(0,2).map(duo).join("")}</div></div></section>`}
+function duoBand(){const l=two();if(!l.length)return "";return `<section class="yb"><div class="wrap"><div class="head"><h2>ದ್ವಿನೋಟ, ತೀರ್ಮಾನ ನಿಮ್ಮದು</h2><a href="#eradu-nota">ಎಲ್ಲವೂ (${l.length})</a></div><div class="duos">${l.slice(0,2).map(duo).join("")}</div></div></section>`}
 
 const KN={"The Hindu":"ದಿ ಹಿಂದೂ","Deccan Herald":"ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್","Times of India":"ಟೈಮ್ಸ್ ಆಫ್ ಇಂಡಿಯಾ","News18":"ನ್ಯೂಸ್18","NDTV":"ಎನ್‌ಡಿಟಿವಿ","The Indian Express":"ಇಂಡಿಯನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್","India Today":"ಇಂಡಿಯಾ ಟುಡೇ"};
 const srcNames=s=>{const o=[];(s.links||[]).forEach(l=>{const k=KN[l.n]||l.n;if(!o.includes(k))o.push(k)});if(!o.length)(s.src||[]).forEach(x=>{const k=KN[x]||x;if(!o.includes(k))o.push(k)});return o};
@@ -514,7 +514,7 @@ function cjEds(){return (cj.editions||[]).filter(e=>e&&Array.isArray(e.langs))}
 function cjPage(id){const eds=cjEds(),e=eds.find(x=>x.id===id)||eds[0];return listPage(esc(SN.cinema),"ಸಿನಿಮಾ ಬಿಡುಗಡೆ, ವಿಮರ್ಶೆ, ಒಟಿಟಿ",e?cjEd(e,eds):"","ಸಂಚಿಕೆ ಲಭ್ಯವಿಲ್ಲ.")}
 function section(k){const l=sorted().filter(s=>s.sec===k);const eds=k==="cinema"?cjEds():[];
   return listPage(esc(SN[k]),`${l.length} ಸುದ್ದಿಗಳು`,(eds.length?cjEd(eds[0],eds)+(l.length?`<h3 class="cjmore">ಚಿತ್ರ ಜಗಲಿ ಸುದ್ದಿಗಳು</h3>`:""):"")+items(l),"ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.")}
-function twoPage(){const l=two();return listPage("ಎರಡು ನೋಟ","ವಿವಾದದ ಸುದ್ದಿಗಳಲ್ಲಿ ಎರಡೂ ಕಡೆಯ ವಾದ ಅಕ್ಕಪಕ್ಕ",grid(l),"ಸದ್ಯ ಇಂಥ ಸುದ್ದಿ ಇಲ್ಲ.")}
+function twoPage(){const l=two();return listPage("ದ್ವಿನೋಟ","ವಿವಾದದ ಸುದ್ದಿಗಳಲ್ಲಿ ಎರಡೂ ಕಡೆಯ ವಾದ ಅಕ್ಕಪಕ್ಕ",grid(l),"ಸದ್ಯ ಇಂಥ ಸುದ್ದಿ ಇಲ್ಲ.")}
 function tagPage(t){const tl=t.toLowerCase();const l=sorted().filter(s=>(s.tags||[]).some(x=>x.toLowerCase()===tl));return listPage(`#${esc(t)}`,`${l.length} ಸುದ್ದಿಗಳು`,items(l),"ಈ ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್‌ನ ಸುದ್ದಿ ಸದ್ಯ ಇಲ್ಲ.")} function results(q){const ql=q.replace(/^#/,"").toLowerCase();const l=sorted().filter(s=>(s.t+" "+s.body.join(" ")+" "+s.dl+" "+(s.tags||[]).join(" ")+" "+(s.ens||"")).toLowerCase().includes(ql));return listPage(`“${esc(q)}”`,`${l.length} ಫಲಿತಾಂಶಗಳು`,items(l),"ಯಾವುದೇ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ.")}
 
 const pts=(l,c)=>`<ol class="pv ${c}">${l.map(x=>`<li><div><b>${esc(x.who)}</b>${esc(x.said)}</div></li>`).join("")}</ol>`;
@@ -561,12 +561,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(
 const PK=p=>new Date(p.at);
 const pkSorted=()=>[...pk.packages].sort((a,b)=>PK(b)-PK(a));
 function pcard(p){return `<a class="card" href="#pkg-${esc(p.id)}">${photo(p,"",true,true)}<div class="meta"><span class="desk">${esc(SN[p.sec]||"")}</span><span>${esc(ago(PK(p)))}</span></div><h4>${esc(p.t)}</h4><p>${esc(p.sub)}</p></a>`}
-function pkgBlock(){const l=pkSorted();if(!l.length)return "";return `<section class="kb"><div class="wrap"><div class="head"><h2>ಸುದ್ದಿ ಸಮಗ್ರ</h2><a href="#samagra">ಎಲ್ಲವೂ (${l.length})</a></div><div class="grid">${l.slice(0,3).map(pcard).join("")}</div></div></section>`}
+function pkgBlock(){const l=pkSorted();if(!l.length)return "";return `<section class="kb"><div class="wrap"><div class="head"><h2>ನ್ಯೂಸ್+</h2><a href="#samagra">ಎಲ್ಲವೂ (${l.length})</a></div><div class="grid">${l.slice(0,3).map(pcard).join("")}</div></div></section>`}
 function pods(){const a=pkSorted().filter(p=>typeof p.audio==="string"&&/^a\/[\w-]+\.mp3$/.test(p.audio)).map(p=>({k:"pkg",p,at:PK(p)}));
   const b=(pod.episodes||[]).filter(e=>typeof e.audio==="string"&&/^a\/[\w-]+\.mp3$/.test(e.audio)).map(e=>({k:"ep",p:e,at:new Date(e.at)}));
   return a.concat(b).sort((x,y)=>y.at-x.at)}
 function podcard(x){const p=x.p;if(x.k==="ep")return `<div class="pod ep" id="ep-${esc(p.id)}"><div class="eph"><span>ಸುದ್ದಿಸಾರ</span><b>${esc(p.show||"ಸುದ್ದಿ ಬುಲೆಟಿನ್")}</b></div><div class="pb"><div class="meta"><span class="desk">${esc(p.desk||"ಬುಲೆಟಿನ್")}</span><span>${esc(stamp(x.at))} IST</span>${p.dur?`<span>${esc(p.dur)} ನಿಮಿಷ</span>`:""}</div><h4>${esc(p.t)}</h4><audio controls preload="none" src="${esc(p.audio)}"></audio>${(p.notes||[]).length?`<details class="pn"><summary>ಈ ಸಂಚಿಕೆಯ ಶೀರ್ಷಿಕೆಗಳು (${p.notes.length})</summary><ol>${p.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol></details>`:""}<div class="pf"><a href="${esc(p.audio)}" download>ಡೌನ್‌ಲೋಡ್</a></div></div></div>`;
-  return `<div class="pod">${photo(p,"",true,true)}<div class="pb"><div class="meta"><span class="desk">ಸುದ್ದಿ ಸಮಗ್ರ · ${esc(SN[p.sec]||"")}</span><span>${esc(stamp(PK(p)))} IST</span><span>ಎಐ ಧ್ವನಿ</span></div><h4><a href="#pkg-${esc(p.id)}">${esc(p.t)}</a></h4><p>${esc(p.sub)}</p><audio controls preload="none" src="${esc(p.audio)}"></audio><div class="pf"><a href="#pkg-${esc(p.id)}">ಪೂರ್ಣ ಪಠ್ಯ ಓದಿ</a><a href="${esc(p.audio)}" download>ಡೌನ್‌ಲೋಡ್</a></div></div></div>`}
+  return `<div class="pod">${photo(p,"",true,true)}<div class="pb"><div class="meta"><span class="desk">ನ್ಯೂಸ್+ · ${esc(SN[p.sec]||"")}</span><span>${esc(stamp(PK(p)))} IST</span><span>ಎಐ ಧ್ವನಿ</span></div><h4><a href="#pkg-${esc(p.id)}">${esc(p.t)}</a></h4><p>${esc(p.sub)}</p><audio controls preload="none" src="${esc(p.audio)}"></audio><div class="pf"><a href="#pkg-${esc(p.id)}">ಪೂರ್ಣ ಪಠ್ಯ ಓದಿ</a><a href="${esc(p.audio)}" download>ಡೌನ್‌ಲೋಡ್</a></div></div></div>`}
 function vids(){return (vid.videos||[]).filter(v=>(typeof v.src==="string"&&/^v\/[\w-]+\.mp4$/.test(v.src))||(typeof v.yt==="string"&&/^[\w-]{11}$/.test(v.yt))).sort((x,y)=>new Date(y.at)-new Date(x.at))}
 function vcard(v){const vert=v.ratio==="9:16";const pl=v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0" title="${esc(v.t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(v.src)}"${v.poster&&/^v\/[\w-]+\.(jpg|png)$/.test(v.poster)?` poster="${esc(v.poster)}"`:""}></video>`;
   return `<div class="vid${vert?" vert":""}" id="vid-${esc(v.id)}"><div class="pl">${pl}</div><div class="vb"><div class="meta"><span class="desk">ಸುದ್ದಿಸಾರ ವಿಡಿಯೋ</span><span>${esc(stamp(new Date(v.at)))} IST</span>${v.dur?`<span>${esc(v.dur)}</span>`:""}</div><h4>${esc(v.t)}</h4>${v.sub?`<p>${esc(v.sub)}</p>`:""}</div></div>`}
@@ -584,17 +584,17 @@ function rrPage(){const l=(rr.posts||[]).filter(x=>x&&x.t).sort((a,b)=>new Date(
 const SSNOTE="ಕರ್ನಾಟಕದ ಕಲಾ ಕ್ಯಾಲೆಂಡರ್: ನಾಟಕ, ಸಂಗೀತ, ನೃತ್ಯ, ಜಾಮಿಂಗ್, ಕಲೆ, ಉತ್ಸವ";
 function ssItem(i){return `<article class="ev"><div class="evd">${esc(i.when)}</div><div class="evb"><div class="evm"><span class="evc">${esc(i.city)}</span>${i.type?" · "+esc(i.type):""}</div><h4>${esc(i.t)}</h4>${i.line?`<p class="evl">${esc(i.line)}</p>`:""}<dl><dt>ಸಮಯ</dt><dd>${esc(i.time)}</dd><dt>ಸ್ಥಳ</dt><dd>${esc(i.venue)}</dd><dt>ಟಿಕೆಟ್</dt><dd>${esc(i.fee)}</dd></dl>${/^https:\/\/[^\s"'<>]+$/.test(i.url||"")?`<a class="evu" href="${esc(i.url)}" target="_blank" rel="noopener nofollow">ವಿವರ</a>`:""}</div></article>`}
 function ssPage(dt){const eds=(ss.editions||[]).filter(e=>e&&Array.isArray(e.groups));const e=dt?eds.find(x=>x.date===dt):eds[0];
-  if(!e)return listPage("ಸಂಸ್ಕೃತಿ ಸುತ್ತಾಟ",SSNOTE,"","ಮೊದಲ ಪಟ್ಟಿ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.");
+  if(!e)return listPage("ಸುತ್ತಾಟ",SSNOTE,"","ಮೊದಲ ಪಟ್ಟಿ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.");
   const body=`<div class="sshead"><div class="ssday">${esc(e.head||e.date)}</div>${e.pick?`<div class="sspick"><b>ಇಂದಿನ ಆಯ್ಕೆ:</b> ${esc(e.pick)}</div>`:""}</div>`
    +e.groups.map(g=>`<section class="ssg"><h3>${esc(g.h)}</h3><div class="evs">${(g.items||[]).map(ssItem).join("")}</div></section>`).join("")
    +(e.note?`<p class="ssnote">${esc(e.note)}</p>`:"")
    +(eds.length>1?`<div class="ssarc"><b>ಇತರ ದಿನಗಳ ಪಟ್ಟಿ:</b> ${eds.filter(x=>x!==e).slice(0,30).map(x=>`<a href="#sanskriti-${esc(x.date)}">${esc(x.head||x.date)}</a>`).join(" · ")}</div>`:"");
-  return listPage("ಸಂಸ್ಕೃತಿ ಸುತ್ತಾಟ",SSNOTE,body,"")}
+  return listPage("ಸುತ್ತಾಟ",SSNOTE,body,"")}
 function vidList(){const l=vids();return listPage("ವಿಡಿಯೋ","ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಸುದ್ದಿ: ಸುದ್ದಿಸಾರದ ಮೋಷನ್ ಗ್ರಾಫಿಕ್ಸ್ ವಿಡಿಯೋಗಳು",l.length?`<div class="vids">${l.map(vcard).join("")}</div>`:"","ಮೊದಲ ವಿಡಿಯೋ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.")}
 function vidBlock(){const l=vids();if(!l.length)return "";return `<section class="kb"><div class="wrap"><div class="head"><h2>ವಿಡಿಯೋ</h2><a href="#video">ಎಲ್ಲ ವಿಡಿಯೋ (${l.length})</a></div><div class="vids">${l.slice(0,3).map(vcard).join("")}</div></div></section>`}
 function podList(){const l=pods();return listPage("ಪಾಡ್‌ಕಾಸ್ಟ್","ಸುದ್ದಿಸಾರ ಕೇಳಿ: ದಿನದ ಸುದ್ದಿ ಬುಲೆಟಿನ್ ಮತ್ತು ದೊಡ್ಡ ಸುದ್ದಿಗಳ ಧ್ವನಿ ವಿವರಣೆ",l.length?`<div class="pods">${l.map(podcard).join("")}</div>`:"","ಇನ್ನೂ ಸಂಚಿಕೆ ಇಲ್ಲ.")}
 function podBlock(){const l=pods();if(!l.length)return "";return `<section class="kb"><div class="wrap"><div class="head"><h2>ಪಾಡ್‌ಕಾಸ್ಟ್</h2><a href="#podcast">ಎಲ್ಲ ಸಂಚಿಕೆ (${l.length})</a></div><div class="pods">${l.slice(0,2).map(podcard).join("")}</div></div></section>`}
-function pkgList(){const l=pkSorted();return listPage("ಸುದ್ದಿ ಸಮಗ್ರ","ದೊಡ್ಡ ಸುದ್ದಿಗಳು, ಒಂದೇ ಕಡೆ ಸಂಪೂರ್ಣವಾಗಿ",l.length?`<div class="grid">${l.map(pcard).join("")}</div>`:"","ಇನ್ನೂ ಪ್ಯಾಕೇಜ್ ಇಲ್ಲ.")}
+function pkgList(){const l=pkSorted();return listPage("ನ್ಯೂಸ್+","ದೊಡ್ಡ ಸುದ್ದಿಗಳು, ಒಂದೇ ಕಡೆ ಸಂಪೂರ್ಣವಾಗಿ",l.length?`<div class="grid">${l.map(pcard).join("")}</div>`:"","ಇನ್ನೂ ಪ್ಯಾಕೇಜ್ ಇಲ್ಲ.")}
 const paras=a=>(a||[]).map(x=>`<p>${esc(x)}</p>`).join("");
 function pkgText(p){if(p.blocks)return [p.t,"",p.sub,"",...p.keys.map(k=>"• "+k),"",p.dl,"",...p.blocks.map(b=>b.h||b.k||b.p||(b.ul?b.ul.map(x=>"• "+x).join("\n"):b.tbl.map(r=>r.join(" | ")).join("\n")))].join("\n");
   const L=[p.t,"",p.sub,"",`${p.dl}: `+p.what.join("\n\n")];
@@ -605,7 +605,7 @@ function pkgText(p){if(p.blocks)return [p.t,"",p.sub,"",...p.keys.map(k=>"• "+
   if(p.why.length)L.push("","ಏಕೆ ಮುಖ್ಯ",p.why.join("\n\n"));
   if(p.next.length)L.push("","ಮುಂದೇನು",p.next.join("\n\n"));
   return L.join("\n")}
-function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return W(`<p class="empty">ಈ ಪ್ಯಾಕೇಜ್ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a></p>`);
+function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return W(`<p class="empty">ಈ ಪ್ಯಾಕೇಜ್ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#samagra">← ನ್ಯೂಸ್+</a></p>`);
   const sec=(h,b)=>b?`<h3><i></i>${h}</h3>${b}`:"";
   const tb=t=>`<div class="tw"><table class="st"><thead><tr>${t[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const ul=u=>`<ul class="ol">${u.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -613,7 +613,7 @@ function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return W(`<p c
   const ibx=b=>`<aside class="ibx"><h4>${esc(b.box)}</h4>${b.p?`<p>${esc(b.p)}</p>`:""}${(b.items||[]).map(([k,v])=>`<p><b>${esc(k)}</b> ${esc(v)}</p>`).join("")}</aside>`;
   const fig=b=>`<figure class="gfx pg"><img src="${esc(b.gfx)}" alt="${esc(b.alt||"")}" loading="lazy"></figure><details class="alt"><summary>ಪಠ್ಯ ರೂಪದಲ್ಲಿ ನೋಡಿ</summary>${b.tbl?tb(b.tbl):b.stats?stx(b.stats):b.box?ibx(b):ul(b.ul)}</details>`;
   const own=p.blocks?`${(p.keys||[]).length?sec("ಮುಖ್ಯಾಂಶಗಳು",`<ul class="keys">${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`):""}<div class="body own">${p.noxp?"":`<p class="xp"><b>${esc(p.dl)}:</b></p>`}${p.blocks.map(b=>b.gfx?fig(b):b.by?`<p class="byl">${esc(b.by)}</p>`:b.stats?stx(b.stats):b.box?ibx(b):b.h?`<h3 class="sh">${esc(b.h)}</h3>`:b.k?`<p class="kick">${esc(b.k)}</p>`:b.p?`<p>${esc(b.p)}</p>`:b.gfx?fig(b):b.tbl?tb(b.tbl):b.ul?ul(b.ul):"").join("")}</div>`:"";
-  return `<article><div class="band"><div class="wrap"><div><a class="back" href="#samagra">← ಸುದ್ದಿ ಸಮಗ್ರ</a><h2>${esc(p.t)}</h2><p>${esc(p.sub)}</p><div class="meta" style="margin-top:14px"><span class="desk">${esc(p.dl)}</span><span>${esc(stamp(PK(p)))} IST</span><span>${esc(p.words||"")} ಪದಗಳು</span></div>${p.audio?`<div class="listen"><span>ಕೇಳಿ</span><audio controls preload="none" src="${esc(p.audio)}"></audio></div>`:""}</div>${photo(p,"",true)}</div></div>
+  return `<article><div class="band"><div class="wrap"><div><a class="back" href="#samagra">← ನ್ಯೂಸ್+</a><h2>${esc(p.t)}</h2><p>${esc(p.sub)}</p><div class="meta" style="margin-top:14px"><span class="desk">${esc(p.dl)}</span><span>${esc(stamp(PK(p)))} IST</span><span>${esc(p.words||"")} ಪದಗಳು</span></div>${p.audio?`<div class="listen"><span>ಕೇಳಿ</span><audio controls preload="none" src="${esc(p.audio)}"></audio></div>`:""}</div>${photo(p,"",true)}</div></div>
   <div class="wrap cols"><div>${own}${p.blocks?"":`
   ${sec("ಏನಾಗಿದೆ",`<div class="body">${paras(p.what)}</div>`)}
   ${sec("ಮುಖ್ಯಾಂಶಗಳು",p.keys.length?`<ul class="keys">${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`:"")}
