@@ -166,7 +166,8 @@ def story_page(s):
         h.append(f'<figure><img src="{e(_abs(img))}" alt="{e(s["t"])}" loading="eager"{' style="max-height:none"' if full else ''}><figcaption>{e(cr)}</figcaption></figure>')
     eu = (s.get("embed") or {}).get("u", "") if isinstance(s.get("embed"), dict) else ""
     if re.match(r"^https://gamma\.app/embed/[\w-]+$", eu):
-        h.append(f'<div style="position:relative;aspect-ratio:14/9;margin:12px 0"><iframe src="{e(eu)}" allow="fullscreen" allowfullscreen loading="lazy" title="{e(s['t'])}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px"></iframe></div>')
+        vu = eu.replace("/embed/", "/docs/")
+        h.append(f'<p style="text-align:center;margin:14px 0"><a href="{e(vu)}" target="_blank" rel="noopener" style="display:inline-block;background:#f59e0b;color:#0d1b2a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none">ಪ್ರಸ್ತುತಿ ನೋಡಿ ↗</a></p>')
     if s.get("sub"):
         h.insert(2, f'<p class="m" style="font-size:18px">{e(s["sub"])}</p>')
     hl = [x for x in (s.get("hl") or []) if isinstance(x, str)]
