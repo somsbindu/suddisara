@@ -162,7 +162,8 @@ def story_page(s):
          f'<div class="m">{"<span class=own>ಸುದ್ದಿಸಾರ ವರದಿ</span> · " if own else ""}{e(s.get("dl"))}{" · " if s.get("dl") else ""}'
          f'<time datetime="{e(_dt(s["at"]).isoformat())}">{e(_kdate(s["at"]))}</time></div>']
     if img:
-        h.append(f'<figure><img src="{e(_abs(img))}" alt="{e(s["t"])}" loading="eager"><figcaption>{e(cr)}</figcaption></figure>')
+        full = isinstance(s.get("pic"), dict) and s["pic"].get("full")
+        h.append(f'<figure><img src="{e(_abs(img))}" alt="{e(s["t"])}" loading="eager"{' style="max-height:none"' if full else ''}><figcaption>{e(cr)}</figcaption></figure>')
     eu = (s.get("embed") or {}).get("u", "") if isinstance(s.get("embed"), dict) else ""
     if re.match(r"^https://gamma\.app/embed/[\w-]+$", eu):
         h.append(f'<div style="position:relative;aspect-ratio:14/9;margin:12px 0"><iframe src="{e(eu)}" allow="fullscreen" allowfullscreen loading="lazy" title="{e(s['t'])}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px"></iframe></div>')
