@@ -34,7 +34,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0035-mail01.jpg",
-"ens": "A Govindarajanagar police inspector in Bengaluru was caught red-handed by Lokayukta police while accepting a ₹20,000 bribe. The bribe was allegedly demanded from a complainant for filing a case, with an initial demand of ₹25,000. An assistant sub-inspector has also been named in the case under the Prevention of Corruption Act."
+"ens": "A Govindarajanagar police inspector in Bengaluru was caught red-handed by Lokayukta police while accepting a ₹20,000 bribe. The bribe was allegedly demanded from a complainant for filing a case, with an initial demand of ₹25,000. An assistant sub-inspector has also been named in the case under the Prevention of Corruption Act.",
+"tags": [
+"Lokayukta",
+"Bengaluru",
+"Govindarajanagar",
+"PoliceInspector",
+"Bribery",
+"AntiCorruption"
+]
 },
 {
 "id": "20261229-0035-mail02",
@@ -70,7 +78,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0035-mail02.jpg",
-"ens": "After an airstrike on a Havana naval dock, US President Donald Trump warned that the US military may go all the way against Cuba. He revealed that Secretary of State Marco Rubio will hold talks with top Cuban leaders. Cuba's president called US accusations lies, while several countries condemned the attack as violating international law."
+"ens": "After an airstrike on a Havana naval dock, US President Donald Trump warned that the US military may go all the way against Cuba. He revealed that Secretary of State Marco Rubio will hold talks with top Cuban leaders. Cuba's president called US accusations lies, while several countries condemned the attack as violating international law.",
+"tags": [
+"Cuba",
+"DonaldTrump",
+"MarcoRubio",
+"USA",
+"Havana",
+"AirStrike"
+]
 },
 {
 "id": "20261229-0035-mail03",
@@ -99,7 +115,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0035-mail03.jpg",
-"ens": "Bitcoin lost about half its value in 2026, falling over 60% from its October 2025 all-time high of over $125,000 to around $48,000. The cryptocurrency also failed to hold its digital gold title despite global uncertainty. Analysts at Deutsche Bank believe Bitcoin will not disappear but volatility and security issues remain challenges."
+"ens": "Bitcoin lost about half its value in 2026, falling over 60% from its October 2025 all-time high of over $125,000 to around $48,000. The cryptocurrency also failed to hold its digital gold title despite global uncertainty. Analysts at Deutsche Bank believe Bitcoin will not disappear but volatility and security issues remain challenges.",
+"tags": [
+"Bitcoin",
+"Cryptocurrency",
+"MarketCrash",
+"DigitalGold",
+"FederalReserve",
+"Economy"
+]
 },
 {
 "id": "20261229-0000-nav01",
@@ -145,7 +169,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0000-nav01.jpg",
-"ens": "Reflection AI published detailed results on running its open-weight Beam 1.0 model faster on fewer GPUs. Techniques include lower-precision checkpoints, adapted kernels, and speculative decoding, reducing memory and increasing output speed. The model is a mixture-of-experts with 501.3 billion total parameters and 23.4 billion active per token."
+"ens": "Reflection AI published detailed results on running its open-weight Beam 1.0 model faster on fewer GPUs. Techniques include lower-precision checkpoints, adapted kernels, and speculative decoding, reducing memory and increasing output speed. The model is a mixture-of-experts with 501.3 billion total parameters and 23.4 billion active per token.",
+"tags": [
+"ReflectionAI",
+"Beam10",
+"GPU",
+"AIInference",
+"OpenWeights",
+"MachineLearning"
+]
 },
 {
 "id": "20261229-0000-nav02",
@@ -191,7 +223,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0000-nav02.jpg",
-"ens": "Meta's Muse Video 2 model is now available on the AI video platform Higgsfield. It lets users create short videos with sound from text prompts or existing images, videos, and audio. Features include 4-30 second clips, editable frames, multiple aspect ratios, and reference-based editing for consistent characters or products."
+"ens": "Meta's Muse Video 2 model is now available on the AI video platform Higgsfield. It lets users create short videos with sound from text prompts or existing images, videos, and audio. Features include 4-30 second clips, editable frames, multiple aspect ratios, and reference-based editing for consistent characters or products.",
+"tags": [
+"Meta",
+"MuseVideo2",
+"Higgsfield",
+"AIVideo",
+"TextToVideo",
+"CreativeAI"
+]
 },
 {
 "id": "20261229-0000-nav03",
@@ -237,7 +277,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0000-nav03.jpg",
-"ens": "Neuromorphic chips inspired by the brain are expected to enter consumer devices in 2027. They can run AI locally with very low power, enabling devices like a smart baby monitor from Jieya Design in China and a smoke detector from India's Aaroh Labs. Chips from Innatera and BrainChip are already being used in developing such products."
+"ens": "Neuromorphic chips inspired by the brain are expected to enter consumer devices in 2027. They can run AI locally with very low power, enabling devices like a smart baby monitor from Jieya Design in China and a smoke detector from India's Aaroh Labs. Chips from Innatera and BrainChip are already being used in developing such products.",
+"tags": [
+"Neuromorphic",
+"Chips",
+"ConsumerDevices",
+"AIHardware",
+"LowPower",
+"Pune"
+]
 },
 {
 "id": "20261229-0000-nav04",
@@ -283,7 +331,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261229-0000-nav04.jpg",
-"ens": "Hungarian scientists created an open global sound library containing 330,369 recordings of 53 mosquito species. It is meant to train AI systems that identify mosquito species from their buzzing sound, helping disease monitoring. Researchers note limitations such as species and geographic bias and call for better recording standards."
+"ens": "Hungarian scientists created an open global sound library containing 330,369 recordings of 53 mosquito species. It is meant to train AI systems that identify mosquito species from their buzzing sound, helping disease monitoring. Researchers note limitations such as species and geographic bias and call for better recording standards.",
+"tags": [
+"Mosquitoes",
+"Bioacoustics",
+"AI",
+"OpenDataset",
+"SpeciesDetection",
+"PublicHealth"
+]
 },
 {
 "id": "20261228-2355-mail01",
@@ -3902,7 +3958,15 @@
 "of": "Yaduveer Krishnadatta Chamaraja Wadiyar"
 },
 "gfx": "g/20261228-1520-mail02.jpg",
-"ens": "Ten people from three Mysuru families died when their rented SUV crashed into a road divider and concrete structure on the Bengaluru-Mysuru Expressway near Bidadi, Ramanagara district, on December 27. Mysuru MP Yaduveer Krishnadatta Chamaraja Wadiyar demanded NHAI investigate the cause and review road safety measures. Police said no other vehicle was involved."
+"ens": "Ten people from three Mysuru families died when their rented SUV crashed into a road divider and concrete structure on the Bengaluru-Mysuru Expressway near Bidadi, Ramanagara district, on December 27. Mysuru MP Yaduveer Krishnadatta Chamaraja Wadiyar demanded NHAI investigate the cause and review road safety measures. Police said no other vehicle was involved.",
+"tags": [
+"BengaluruMysuruExpressway",
+"Accident",
+"Ramanagara",
+"YaduveerWadiyar",
+"NHAI",
+"RoadSafety"
+]
 },
 {
 "id": "20261228-1520-mail03",
