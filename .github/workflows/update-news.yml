@@ -54,6 +54,7 @@ jobs:
           SUDDI_MAX_VIEWS: "2"      # ಪ್ರತಿ ಓಟದಲ್ಲಿ ಎಷ್ಟು ವಿವಾದದ ಸುದ್ದಿಗೆ 'ಎರಡು ನೋಟ' (0 = ಬೇಡ)
           SUDDI_AUTO: ${{ inputs.auto }}
           GAMMA_KEY: ${{ secrets.SWARAS }}   # ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಗ್ರಾಫಿಕ್ (ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 10)
+          GAMMA_THEME: padt4szltx8vtmo   # ಸಂಪಾದಕರ "Anek" ಥೀಮ್ (ಅನೇಕ್ ಕನ್ನಡ ಫಾಂಟ್)
           SUDDI_GFX_PER_DAY: "10"
           # ಡೀಪ್‌ಸೀಕ್ ವಿಫಲವಾದಾಗ ಮಾತ್ರ ಎಕ್ಸ್‌ಎಐ ಗ್ರಾಕ್ 4.5 ಬದಲಿ (ರಹಸ್ಯ SAMITE; ಸುದ್ದಿಗೆ ~4 ಸೆಂಟ್)
           SUDDI_BACKUP_BASE_URL: https://api.x.ai/v1
