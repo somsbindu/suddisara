@@ -415,7 +415,7 @@ function story(id){
   const xb=(s.extra||[]).map(b=>b.ig&&/^p\/[\w-]+\.jpg$/.test(b.ig)?`<figure class="gfx ig"><img src="${esc(b.ig)}" alt="${esc(b.alt||"")}" loading="lazy"></figure>`:b.h?`<h3 class="sh">${esc(b.h)}</h3>`:b.p?`<p class="xp">${esc(b.p)}</p>`:b.tbl?`<div class="tw"><table class="st"><thead><tr>${b.tbl[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"").join("");
   const full=ax?axBody(s):`<div class="body">${s.body.map(bp).join("")}${xb}</div>`;
   const tabs=[];
-  if(has)tabs.push(["sum","ಸಾರಾಂಶ",`<ul class="ov">${s.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn o" data-tab="full">ಪೂರ್ಣ ವರದಿ ಓದಿ</button>`]);
+  if(has)tabs.push(["sum","ಸಾರಾಂಶ",`<ul class="ov">${s.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`]);
   tabs.push(["full","ಪೂರ್ಣ ವರದಿ",full]);
   if(hasV(s))tabs.push(["two","ಹೇಳಿಕೆಗಳು",viewsHtml(s)]);
   if(qa.length)tabs.push(["qa","ಪ್ರಶ್ನೆಗಳು",qa.map(x=>`<div class="qa"><b>${esc(x.q)}</b><p>${esc(x.a)}</p></div>`).join("")]);
@@ -427,7 +427,7 @@ function story(id){
   ${photo(s,"")}
   ${s.gfx&&(wimg(s)||own(s))?`<figure class="gfx"><img src="${esc(s.gfx)}" alt="${esc(s.t)}" loading="lazy"><figcaption>ಸುದ್ದಿಸಾರ ಗ್ರಾಫಿಕ್</figcaption></figure>`:""}
   <div class="ptabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join("")}</div>
-  ${tabs.map((t,i)=>`<section class="ppanel" data-panel="${t[0]}" ${i===0?"":"hidden"}><h2>${t[1]}</h2>${t[2]}</section>`).join("")}${srcLine(s)}</div>
+  ${tabs.map((t,i)=>`<section class="ppanel" data-panel="${t[0]}" ${i===0?"":"hidden"}>${t[0]==="full"?"":`<h2>${t[1]}</h2>`}${t[2]}</section>`).join("")}${srcLine(s)}</div>
   <aside class="side">${tools("ಸುದ್ದಿ ನಕಲಿಸಿ","")}<div class="most"><h3>ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳು</h3><ol>${rel.map(x=>`<li><a href="#story-${esc(x.id)}">${esc(x.t)}</a></li>`).join("")}</ol></div></aside></article>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const art=b.closest(".part");if(!art)return;const k=b.dataset.tab;
