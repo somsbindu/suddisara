@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import update_news as u
 
-TAG_RULE = 'tags: 4 to 6 hashtags for this report, without the # sign and without spaces. Mainly English: first 3 or 4 English tags in CamelCase or their usual spelling (e.g. Karnataka, Bengaluru, ISRO, DKShivakumar, Mekedatu, Cuba, GST), most specific first (main person or organisation, place, topic); then 1 or 2 Kannada tags only where a natural Kannada tag exists (e.g. ಕರ್ನಾಟಕ, ಮೇಕೆದಾಟು, ಬೆಂಗಳೂರು). No generic tags such as News, Breaking or ಸುದ್ದಿ. English numerals only.'
+TAG_RULE = 'tags: 4 to 6 hashtags for this report, without the # sign and without spaces. Mainly English: first 3 or 4 English tags in CamelCase or their usual spelling (e.g. Karnataka, Bengaluru, ISRO, DKShivakumar, Mekedatu, Cuba, GST), most specific first (main person or organisation, place, topic); then 1 or 2 Kannada tags only where a natural Kannada tag for this report's own subject exists (never ಕನ್ನಡ, and ಕರ್ನಾಟಕ only for Karnataka news); if none fits, give none (e.g. ಕರ್ನಾಟಕ, ಮೇಕೆದಾಟು, ಬೆಂಗಳೂರು). No generic tags such as News, Breaking or ಸುದ್ದಿ. English numerals only.'
 ENS_RULE = (
     "ens: a plain English summary of the report in 2 or 3 short sentences (at most 60 words), for a reader who does not "
     "read Kannada. Use only facts that are in the report; no new facts, no opinion. Spell names as in English sources."
