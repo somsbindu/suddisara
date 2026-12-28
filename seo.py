@@ -25,7 +25,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SECS = {"karnataka": "ಕರ್ನಾಟಕ", "desha": "ದೇಶ", "videsha": "ವಿದೇಶ", "vanijya": "ವಾಣಿಜ್ಯ",
         "kride": "ಕ್ರೀಡೆ", "vijnana": "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "cinema": "ಚಿತ್ರ ಜಗಲಿ", "arogya": "ಆರೋಗ್ಯ",
         "tech": "ಟೆಕ್", "automobile": "ಆಟೋಮೊಬೈಲ್", "vishesha": "ವಿಶೇಷ", "viral": "ವೈರಲ್"}
-KEEP_FIELDS = ("id", "sec", "at", "upd", "dl", "t", "body", "pts", "src", "links", "own", "img", "gfx", "ens", "tags")
+KEEP_FIELDS = ("id", "sec", "at", "upd", "dl", "t", "body", "pts", "src", "links", "own", "img", "gfx", "ens", "tags", "pic", "sub", "hl", "extra")
 MINE = re.compile(r"-(mail|nav|somu)\d+$")
 
 e = lambda x: html.escape(str(x or ""), quote=True)
