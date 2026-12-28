@@ -16,6 +16,29 @@ RULES = ("Use ONLY the exact Kannada text given, word for word. Do not add, tran
          "One card. Saffron (#e8590c) and dark blue (#13315c) colours on white. No pictures.")
 
 
+_THEME = None
+
+
+def anek_theme(key: str) -> str:
+    """ಗಾಮಾ ಕಾರ್ಯಕ್ಷೇತ್ರದಲ್ಲಿ ಹೆಸರಿನಲ್ಲಿ "anek" ಇರುವ ಸ್ವಂತ ಥೀಮ್ ಇದ್ದರೆ ಅದರ ಐಡಿ (ಸಂಪಾದಕರ ನಿಯಮ: ಅನೇಕ್ ಫಾಂಟ್). ಖರ್ಚಿಲ್ಲದ ಕರೆ."""
+    global _THEME
+    if _THEME is None:
+        _THEME = os.environ.get("GAMMA_THEME", "").strip()
+        if not _THEME:
+            try:
+                r = requests.get(f"{BASE}/themes", headers={"X-API-KEY": key}, params={"limit": 50, "type": "custom", "query": "anek"}, timeout=30)
+                d = r.json() if r.ok else {}
+                items = d.get("data", d) if isinstance(d, dict) else d
+                for t in items or []:
+                    if "anek" in str(t.get("name", "")).lower() or "ಅನೇಕ್" in str(t.get("name", "")):
+                        _THEME = t.get("id") or ""
+                        break
+            except Exception:
+                pass
+        print(f"  ~ ಗಾಮಾ ಥೀಮ್: {_THEME or 'ಮೂಲ (ಅನೇಕ್ ಥೀಮ್ ಇನ್ನೂ ಇಲ್ಲ)'}")
+    return _THEME
+
+
 def make(story: dict, key: str) -> bytes | None:
     pts = [p for p in (story.get("pts") or []) if p][:3]
     text = story["t"] + ("\n\n" + "\n".join(f"- {p}" for p in pts) if pts else "")
@@ -23,6 +46,9 @@ def make(story: dict, key: str) -> bytes | None:
     body = {"inputText": text, "textMode": "preserve", "format": "social", "numCards": 1, "cardSplit": "auto",
             "imageOptions": {"source": "noImages"}, "cardOptions": {"dimensions": "1x1"},
             "textOptions": {"language": "kn"}, "exportAs": "png", "additionalInstructions": RULES}
+    th = anek_theme(key)
+    if th:
+        body["themeId"] = th
     r = requests.post(f"{BASE}/generations", headers=h, json=body, timeout=60)
     if not r.ok:
         print(f"  ! ಗ್ರಾಫಿಕ್ ಕರೆ ದೋಷ {r.status_code}")

@@ -23,7 +23,8 @@ def themes():
 
 def make():
     spec = json.loads((ROOT / os.environ["SPEC"]).read_text(encoding="utf-8"))
-    th = [x for x in os.environ.get("THEMES", "").split(",") if x.strip()] or [""]
+    sys.path.insert(0, str(ROOT)); import gfx
+    th = [x for x in os.environ.get("THEMES", "").split(",") if x.strip()] or [gfx.anek_theme(KEY)]
     only = set(x for x in os.environ.get("ONLY", "").split(",") if x)
     cap = int(os.environ.get("MAX_CREDITS", "50"))
     out = ROOT / "preview" / "pkgcards"; out.mkdir(parents=True, exist_ok=True)
