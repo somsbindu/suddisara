@@ -245,7 +245,7 @@ footer b{color:#fff;font:800 25px/1 var(--h)}footer p{margin:8px 0 0;max-width:6
 
 /* ಪಾರ್ಟಿಕಲ್ ರೀತಿ */
 .body h3.sh{font-size:1.1rem;margin:22px 0 8px;color:#13315c;border-left:4px solid #e8590c;padding-left:8px}.body .xp{margin:6px 0}.tw{overflow-x:auto;margin:10px 0 16px}table.st{border-collapse:collapse;width:100%;font-size:.92rem}table.st th{background:#13315c;color:#fff;text-align:left;padding:6px 8px;white-space:nowrap}table.st td{border-bottom:1px solid #e3e3e3;padding:6px 8px}table.st tr:nth-child(even) td{background:#fafafa}
-.pods{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.pod{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;overflow:hidden;background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:12px;color:#13315c}.pod>.ph,.pod>.hc{width:100%;max-width:100%;margin:0}.pod .ph img,.pod .hc{aspect-ratio:16/9!important;border-radius:10px;width:100%}.pod h4{margin:4px 0 6px;font-size:17px;line-height:1.35}.pod h4 a{color:#13315c;text-decoration:none}.pod p{margin:0 0 10px;font-size:14.5px;color:#3a4a63;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pod audio{width:100%}.pod.ep .eph{display:flex;flex-direction:column;justify-content:center;aspect-ratio:16/9;border-radius:10px;background:#13315c;border-bottom:5px solid #f0a500;padding:0 8%;color:#fff}.pod.ep .eph span{color:#f0a500;font-weight:700;font-size:15px}.pod.ep .eph b{font-size:26px;line-height:1.3}.pod .pn{margin-top:10px;font-size:14.5px}.pod .pn summary{cursor:pointer;color:#e8590c;font-weight:600}.pod .pn ol{margin:8px 0 0;padding-left:22px;line-height:1.6;color:#13315c}.pod .pf{display:flex;gap:16px;margin-top:6px;font-size:14px}.pod .pf a{color:#e8590c;font-weight:600;text-decoration:none}.listen{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.listen span{font-weight:700;color:#e8590c}.listen audio{width:100%;max-width:420px}
+.pchip{font-size:12px!important;opacity:.85}.pchip.ownv{color:#e8590c;font-weight:700;opacity:1}.srcl{margin:30px 0 10px;padding-top:10px;border-top:1px solid #e3e8f0;font-size:13px;line-height:1.6;color:#6b7a90}.srcl a{color:#6b7a90;text-decoration:underline}.pods{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.pod{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;overflow:hidden;background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:12px;color:#13315c}.pod>.ph,.pod>.hc{width:100%;max-width:100%;margin:0}.pod .ph img,.pod .hc{aspect-ratio:16/9!important;border-radius:10px;width:100%}.pod h4{margin:4px 0 6px;font-size:17px;line-height:1.35}.pod h4 a{color:#13315c;text-decoration:none}.pod p{margin:0 0 10px;font-size:14.5px;color:#3a4a63;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pod audio{width:100%}.pod.ep .eph{display:flex;flex-direction:column;justify-content:center;aspect-ratio:16/9;border-radius:10px;background:#13315c;border-bottom:5px solid #f0a500;padding:0 8%;color:#fff}.pod.ep .eph span{color:#f0a500;font-weight:700;font-size:15px}.pod.ep .eph b{font-size:26px;line-height:1.3}.pod .pn{margin-top:10px;font-size:14.5px}.pod .pn summary{cursor:pointer;color:#e8590c;font-weight:600}.pod .pn ol{margin:8px 0 0;padding-left:22px;line-height:1.6;color:#13315c}.pod .pf{display:flex;gap:16px;margin-top:6px;font-size:14px}.pod .pf a{color:#e8590c;font-weight:600;text-decoration:none}.listen{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.listen span{font-weight:700;color:#e8590c}.listen audio{width:100%;max-width:420px}
 .gxw img{object-fit:contain!important;object-position:50% 50%!important;background:#0f1d33!important}.gfx{margin:14px 0;max-width:560px}.gfx.pg{max-width:620px;margin:18px auto 6px}.gfx.pg img{border:0;box-shadow:0 6px 24px rgba(19,49,92,.25)}details.alt{max-width:620px;margin:0 auto 18px;font-size:.92rem}details.alt summary{cursor:pointer;color:#e8590c;font-weight:600}.own .kick{color:#e8590c;font-weight:700;margin-top:-4px}ul.ol{line-height:1.8;padding-left:22px}.gfx img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.gfx figcaption{font-size:.8rem;color:#666;margin-top:4px}
 :root{--line:light-dark(#e3e5eb,#2e2e2c);--bg2:light-dark(#f3f4f7,#1a1a1a)}
 :root,:root[data-theme=dark]{color-scheme:light}
@@ -338,7 +338,9 @@ function navHtml(cur){const a=(k,n)=>`<a href="#${k}" ${cur===k?'aria-current="p
 const hasV=s=>!!(s.views&&Array.isArray(s.views.pro)&&s.views.pro.length&&Array.isArray(s.views.con)&&s.views.con.length);
 const two=()=>sorted().filter(hasV);
 const W=h=>`<div class="wrap pad">${h}</div>`;
-const nsrc=s=>{const n=(s.src||[]).length;return `<span>${n} ${n===1?"ಮೂಲ":"ಮೂಲಗಳು"}</span>`};
+const mine=s=>!!(s&&(s.own||/-mail\d+$/.test(s.id||"")||(s.src||[]).includes("ಸುದ್ದಿಸಾರ")));
+function srcLine(s){const ok=(s.links||[]).filter(l=>/^https?:\/\//.test(l.u||"")&&l.n!=="ಸುದ್ದಿಸಾರ");const seen=new Set();const L=[];ok.forEach(x=>{if(seen.has(x.u))return;seen.add(x.u);L.push(`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`)});if(!L.length)(s.src||[]).filter(x=>x!=="ಸುದ್ದಿಸಾರ").forEach(x=>L.push(`<span>${esc(x)}</span>`));return L.length?`<p class="srcl">ಮೂಲ: ${L.join(", ")}</p>`:""}
+const nsrc=s=>{if(mine(s))return `<span>ಸುದ್ದಿಸಾರ ವರದಿ</span>`;const n=(s.src||[]).length;return `<span>${n} ${n===1?"ಮೂಲ":"ಮೂಲಗಳು"}</span>`};
 const chips=s=>(s.hot?'<span class="chip hot">ಬ್ರೇಕಿಂಗ್</span>':"")+(hasV(s)?'<span class="chip two">ಎರಡು ನೋಟ</span>':"");
 const meta=s=>`<div class="meta"><span class="desk">${esc(SN[s.sec]||"")}</span><span>${esc(s.dl)}</span><span>${esc(ago(T(s)))}</span>${nsrc(s)}${chips(s)}</div>`;
 function hcard(t,sec,foot,pkg=false,small=false){return `<div class="hc${small?" sm":""}" aria-hidden="true"><span class="hs">${pkg&&!small?"ಸುದ್ದಿ ಸಮಗ್ರ · ":""}${esc(SN[sec]||"ಸುದ್ದಿ")}</span><div class="ht">${esc(t)}</div><div class="hf">ಸುದ್ದಿಸಾರ</div></div>`}
@@ -360,7 +362,7 @@ function duoBand(){const l=two();if(!l.length)return "";return `<section class="
 
 const KN={"The Hindu":"ದಿ ಹಿಂದೂ","Deccan Herald":"ಡೆಕ್ಕನ್ ಹೆರಾಲ್ಡ್","Times of India":"ಟೈಮ್ಸ್ ಆಫ್ ಇಂಡಿಯಾ","News18":"ನ್ಯೂಸ್18","NDTV":"ಎನ್‌ಡಿಟಿವಿ","The Indian Express":"ಇಂಡಿಯನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್","India Today":"ಇಂಡಿಯಾ ಟುಡೇ"};
 const srcNames=s=>{const o=[];(s.links||[]).forEach(l=>{const k=KN[l.n]||l.n;if(!o.includes(k))o.push(k)});if(!o.length)(s.src||[]).forEach(x=>{const k=KN[x]||x;if(!o.includes(k))o.push(k)});return o};
-const pchip=s=>{const n=Math.max((s.links||[]).length,1);return `<span class="pchip"><span class="pd">${"<i></i>".repeat(Math.min(n,4))}</span>${n} ${n===1?"ಲೇಖನ":"ಲೇಖನಗಳು"} · ${esc(srcNames(s).join(" · "))}</span>`};
+const pchip=s=>{if(mine(s))return `<span class="pchip ownv">ಸುದ್ದಿಸಾರ ವರದಿ</span>`;const n=Math.max((s.links||[]).length,1);return `<span class="pchip"><span class="pd">${"<i></i>".repeat(Math.min(n,4))}</span>${n} ${n===1?"ಲೇಖನ":"ಲೇಖನಗಳು"} · ${esc(srcNames(s).join(" · "))}</span>`};
 const psub=s=>{if(s.sub)return s.sub;const t=String(s.lead||s.body[0]||"").replace(/^[^:：]{2,25}[:：]\s*/,"");const m=t.match(/^.*?\.(\s|$)/);return (m?m[0]:t).trim()};
 function scard(s,small=false){const pts=(s.pts||[]).slice(0,3);
   return `<a class="sc${small?" sm":""}" style="${scol(s)}" href="#story-${esc(s.id)}"><div class="pct"><div class="pk"><span class="wsec">${esc(SN[s.sec]||"")}</span>${s.hot?'<span class="pbr">ಬ್ರೇಕಿಂಗ್</span>':""}</div>${pchip(s)}<h3>${esc(s.t)}</h3><p class="psub">${esc(psub(s))}</p>${!small&&pts.length?`<ul class="ppts">${pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="tm">${esc(s.dl)} · ${esc(ago(T(s)))}</div></div>${photo(s,"",false,true)}</a>`}
@@ -415,18 +417,17 @@ function story(id){
   const tabs=[];
   if(has)tabs.push(["sum","ಸಾರಾಂಶ",`<ul class="ov">${s.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn o" data-tab="full">ಪೂರ್ಣ ವರದಿ ಓದಿ</button>`]);
   tabs.push(["full","ಪೂರ್ಣ ವರದಿ",full]);
-  tabs.push(["src","ಮೂಲಗಳು",srcPanel(s).replace('<div class="panel"><h3>ಮೂಲಗಳು</h3>','<div>')]);
   if(hasV(s))tabs.push(["two","ಹೇಳಿಕೆಗಳು",viewsHtml(s)]);
   if(qa.length)tabs.push(["qa","ಪ್ರಶ್ನೆಗಳು",qa.map(x=>`<div class="qa"><b>${esc(x.q)}</b><p>${esc(x.a)}</p></div>`).join("")]);
   const rel=sorted().filter(x=>x.id!==s.id).slice(0,6);
   return `<article class="wrap cols art part" style="${scol(s)}"><div>
-  <div class="kk"><a class="wsec" href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a> ${pchip(s)}</div><h1>${esc(s.t)}</h1>
+  <div class="kk"><a class="wsec" href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a></div><h1>${esc(s.t)}</h1>
   <p class="stand">${esc(psub(s))}</p>
   <div class="meta by"><span class="desk">ಸುದ್ದಿಸಾರ ವರದಿ</span><span>${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span>${chips(s)}</div>
   ${photo(s,"")}
   ${s.gfx&&(wimg(s)||own(s))?`<figure class="gfx"><img src="${esc(s.gfx)}" alt="${esc(s.t)}" loading="lazy"><figcaption>ಸುದ್ದಿಸಾರ ಗ್ರಾಫಿಕ್</figcaption></figure>`:""}
   <div class="ptabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join("")}</div>
-  ${tabs.map((t,i)=>`<section class="ppanel" data-panel="${t[0]}" ${i===0?"":"hidden"}><h2>${t[1]}</h2>${t[2]}</section>`).join("")}</div>
+  ${tabs.map((t,i)=>`<section class="ppanel" data-panel="${t[0]}" ${i===0?"":"hidden"}><h2>${t[1]}</h2>${t[2]}</section>`).join("")}${srcLine(s)}</div>
   <aside class="side">${tools("ಸುದ್ದಿ ನಕಲಿಸಿ","")}<div class="most"><h3>ಇತ್ತೀಚಿನ ಸುದ್ದಿಗಳು</h3><ol>${rel.map(x=>`<li><a href="#story-${esc(x.id)}">${esc(x.t)}</a></li>`).join("")}</ol></div></aside></article>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const art=b.closest(".part");if(!art)return;const k=b.dataset.tab;
@@ -470,8 +471,8 @@ function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return W(`<p c
   ${sec("ಯಾರು ಏನು ಹೇಳಿದರು",p.voices.map(x=>`<div class="vc"><b>${esc(x.who)}</b>${esc(x.said)}</div>`).join(""))}
   ${sec("ಹಿನ್ನೆಲೆ",p.background.length?`<div class="body">${paras(p.background)}</div>`:"")}
   ${sec("ಏಕೆ ಮುಖ್ಯ",p.why.length?`<div class="body">${paras(p.why)}</div>`:"")}
-  ${sec("ಮುಂದೇನು",p.next.length?`<div class="body">${paras(p.next)}</div>`:"")}`}
-  </div><aside class="side">${tools("ಪ್ಯಾಕೇಜ್ ನಕಲಿಸಿ","")}${srcPanel(p)}</aside></div></article>`}
+  ${sec("ಮುಂದೇನು",p.next.length?`<div class="body">${paras(p.next)}</div>`:"")}`}${srcLine(p)}
+  </div><aside class="side">${tools("ಪ್ಯಾಕೇಜ್ ನಕಲಿಸಿ","")}</aside></div></article>`}
 
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast("ನಕಲಿಸಲಾಗಿದೆ")}catch(e){toast("ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ — ಪಠ್ಯವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ನಕಲಿಸಿ")}}
