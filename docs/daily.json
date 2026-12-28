@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-29",
+ "label": "29 ಡಿಸೆಂಬರ್ 2026",
+ "made": "2026-12-29T02:10:54+05:30",
+ "weather": {
+  "city": "ಬೆಂಗಳೂರು",
+  "cond": "ತುಂತುರು ಮಳೆ",
+  "max": 29,
+  "min": 19,
+  "rain": 29,
+  "src": "Open-Meteo"
+ },
+ "history": [
+  {
+   "year": 1170,
+   "kn": "ಇಂಗ್ಲೆಂಡಿನ ಕ್ಯಾಂಟರ್ಬರಿ ಕ್ಯಾಥೆಡ್ರಲ್‌ನಲ್ಲಿ ಥಾಮಸ್ ಬೆಕೆಟ್ ಕೊಲೆಯಾದರು.",
+   "en": "Thomas Becket was murdered in Canterbury Cathedral, England."
+  },
+  {
+   "year": 1890,
+   "kn": "ಅಮೆರಿಕ ಸಂಯುಕ್ತ ಸಂಸ್ಥಾನದ ಸೌತ್ ಡಕೋಟಾದಲ್ಲಿ ವುಂಡೆಡ್ ನೀ ಮಾರಣಹೋಮ ನಡೆಯಿತು.",
+   "en": "The Wounded Knee Massacre took place in South Dakota, USA."
+  }
+ ]
+}
