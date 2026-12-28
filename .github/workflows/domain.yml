@@ -1,0 +1,40 @@
+name: ಡೊಮೈನ್ ಜೋಡಣೆ
+# suddisara.com ನ ಡಿಎನ್‌ಎಸ್ ಗಿಟ್‌ಹಬ್ ಕಡೆ ತಿರುಗಿದ ಮೇಲೆ ಮಾತ್ರ docs/CNAME ಸೇರಿಸುತ್ತದೆ.
+# ಮೊದಲೇ ಸೇರಿಸಿದರೆ ಹಳೆಯ github.io ವಿಳಾಸ ಹೊಸ ಡೊಮೈನ್‌ಗೆ ತಿರುಗಿ, ಡಿಎನ್‌ಎಸ್ ಸಿದ್ಧವಾಗುವವರೆಗೆ ಸೈಟ್ ತೆರೆಯುವುದಿಲ್ಲ.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: domain
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: ಡಿಎನ್‌ಎಸ್ ನೋಡು
+        id: dns
+        run: |
+          A=$(dig +short A suddisara.com @8.8.8.8 | sort | tr '\n' ' ')
+          W=$(dig +short www.suddisara.com @8.8.8.8 | tr '\n' ' ')
+          echo "A: $A"; echo "www: $W"
+          ok=yes
+          for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do
+            case " $A " in *" $ip "*) ;; *) ok=no;; esac
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "DNS_READY=$ok"
+      - name: CNAME ಸೇರಿಸು
+        if: steps.dns.outputs.ok == 'yes'
+        run: |
+          if [ "$(cat docs/CNAME 2>/dev/null)" = "suddisara.com" ]; then echo "ಈಗಾಗಲೇ ಇದೆ"; exit 0; fi
+          echo "suddisara.com" > docs/CNAME
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/CNAME
+          git commit -m "ಡೊಮೈನ್: suddisara.com"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
