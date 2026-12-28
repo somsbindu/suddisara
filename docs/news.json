@@ -27,7 +27,16 @@
 "govt enhances freight reimbursement limit for mses to 40 under lift _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2355-mail01.jpg"
+"gfx": "g/20261228-2355-mail01.jpg",
+"tags": [
+"DGFT",
+"LIFT",
+"MSE",
+"Exports",
+"FreightReimbursement",
+"ಕರ್ನಾಟಕ"
+],
+"ens": "India's DGFT has raised freight reimbursement under the LIFT scheme for Micro and Small Enterprises (MSE) to 40%, while medium enterprises get 30%. This aims to reduce shipping cost burdens on exporters amid global geopolitical tensions and rising sea freight rates. The move is expected to help Indian small businesses compete internationally as India prepares for new FTAs by 2027."
 },
 {
 "id": "20261228-2355-mail02",
@@ -62,7 +71,16 @@
 "hasina vows another return bid as dhaka insists on extradition process _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2355-mail02.jpg"
+"gfx": "g/20261228-2355-mail02.jpg",
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"AwamiLeague",
+"Dhaka",
+"Extradition",
+"ಬಾಂಗ್ಲಾದೇಶ"
+],
+"ens": "Bulldozers demolished the central office of Sheikh Hasina's Awami League party in Dhaka, hours after she was denied entry at the Petrapol–Benapole border. Hasina, ousted in 2024 and sheltered in India, has vowed to return. Bangladesh insists on her extradition while India says she is free to operate in the country."
 },
 {
 "id": "20261228-2355-mail03",
@@ -90,7 +108,16 @@
 "standard chartered hit by second outage this month across asia africa _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2355-mail03.jpg"
+"gfx": "g/20261228-2355-mail03.jpg",
+"tags": [
+"StandardChartered",
+"DigitalBanking",
+"Outage",
+"Asia",
+"Africa",
+"RBI"
+],
+"ens": "Standard Chartered bank experienced another technical glitch in its online and digital banking services across four markets in Asia and Africa on Monday. The bank confirmed it was not a cyberattack and said its tech teams are working to restore services. This is the second outage this month, raising concerns about banking technology reliability."
 },
 {
 "id": "20261228-2355-mail04",
@@ -116,7 +143,16 @@
 "own": true,
 "en": [],
 "img_tried": 1,
-"gfx": "g/20261228-2355-mail04.jpg"
+"gfx": "g/20261228-2355-mail04.jpg",
+"tags": [
+"AmaravatiQuantumValley",
+"QuantumComputing",
+"PostQuantumSecurity",
+"Startups",
+"AndhraPradesh",
+"ಸೈಬರ್ಭದ್ರತೆ"
+],
+"ens": "Andhra Pradesh's Amaravati Quantum Valley (AQV) is planning an online meeting for startups about a special testbed for post-quantum cybersecurity technologies. The initiative aims to build capacity to develop, validate, and implement security solutions against future quantum threats. It is expected to boost India's deep-tech innovation and self-reliant cyber security."
 },
 {
 "id": "20261228-2310-mail01",
@@ -150,7 +186,16 @@
 "trump says us has launched strikes on cuba 12 28 2026"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2310-mail01.jpg"
+"gfx": "g/20261228-2310-mail01.jpg",
+"tags": [
+"Trump",
+"Cuba",
+"Havana",
+"AirStrike",
+"UN",
+"ಅಮೆರಿಕ"
+],
+"ens": "US President Donald Trump warned of further military strikes on Cuba, saying 'We're not finished' after F-35A jets bombed arms storage sites near Havana. Cuba's UN ambassador condemned the attack and demanded emergency UN Security Council and General Assembly meetings. Germany, Brazil, and China condemned the US action; the UK issued a warning to its citizens."
 },
 {
 "id": "20261228-2310-mail02",
@@ -185,7 +230,16 @@
 "trump china chips ai controls 46ae492ad0cf270a41f8b913cd"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2310-mail02.jpg"
+"gfx": "g/20261228-2310-mail02.jpg",
+"tags": [
+"Trump",
+"China",
+"AI",
+"ChipExport",
+"Nvidia",
+"ExportControls"
+],
+"ens": "US President Donald Trump said he will not sign the Export Controls Modernization Act of 2026 restricting AI chip exports to China but will let it become law without a veto. The bill, passed unanimously by Congress, takes effect January 1, 2027. Trump called the law unnecessary and dangerous for US-China relations."
 },
 {
 "id": "20261228-2310-mail03",
@@ -213,7 +267,16 @@
 "china s top banks to raise cyber spending by up to 15 in 2027 report _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2310-mail03.jpg"
+"gfx": "g/20261228-2310-mail03.jpg",
+"tags": [
+"China",
+"Banks",
+"CyberSecurity",
+"AI",
+"Investment",
+"Crypto"
+],
+"ens": "Top Chinese banks plan to increase cybersecurity spending by 15% in 2027, with one major joint-stock bank raising AI-related security budget by over 50%. The investments aim to upgrade cryptographic systems and strengthen defenses around AI models amid rising AI-driven cyber threats. The report notes RBI has also warned Indian banks about cyber risks."
 },
 {
 "id": "20261228-2200-mail01",
@@ -239,7 +302,16 @@
 "en": [],
 "img_tried": 1,
 "gfx": "g/20261228-2200-mail01.jpg",
-"pts": []
+"pts": [],
+"tags": [
+"Karnataka",
+"VehicleScrappage",
+"AirPollution",
+"RoadSafety",
+"TransportDepartment",
+"ಬೆಂಗಳೂರು"
+],
+"ens": "Karnataka has scrapped 17,932 old vehicles under the scrappage policy since 2023–24, including 13,111 private and 4,821 government vehicles. Only three registered scrapping centres currently operate in the state, highlighting infrastructure gaps. More district-level centres and simplified registration are needed to handle the large number of old vehicles efficiently."
 },
 {
 "id": "20261228-2200-mail02",
@@ -267,7 +339,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-mail02.jpg",
-"pts": []
+"pts": [],
+"tags": [
+"GST",
+"MSME",
+"RajyaSabha",
+"NirmalaSitharaman",
+"India",
+"ಜಿಎಸ್‌ಟಿ"
+],
+"ens": "The Rajya Sabha returned three GST amendment bills to the Lok Sabha on Monday. As money bills, the upper house can only recommend, not amend them. The bills aim to simplify GST registration cancellation, ease prosecution rules, and speed up refunds for MSMEs."
 },
 {
 "id": "20261228-2200-mail03",
@@ -296,7 +377,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-mail03.jpg",
-"pts": []
+"pts": [],
+"tags": [
+"CERTIn",
+"Apple",
+"iPhone",
+"CyberSecurity",
+"India",
+"ಬೆಂಗಳೂರು"
+],
+"ens": "CERT-In issued its second high-severity warning in a week about security flaws in Apple products and services. Remote attackers could intercept network traffic, run unauthorized code, or expose sensitive user information. Apple users are urged to update devices immediately."
 },
 {
 "id": "20261228-2200-mail04",
@@ -330,7 +420,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-mail04.jpg",
-"pts": []
+"pts": [],
+"tags": [
+"RBI",
+"NBFC",
+"CyberSecurity",
+"Governance",
+"India",
+"ಬ್ಯಾಂಕಿಂಗ್"
+],
+"ens": "The RBI called on non-banking financial companies to strengthen governance, risk management, and funding diversification. It warned of rising cyber security risks as digital lending expands. Interconnectedness with banks could stress the whole system if NBFCs face strain."
 },
 {
 "id": "20261228-2200-nav01",
@@ -384,7 +483,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-nav01.jpg",
-"own": true
+"own": true,
+"tags": [
+"AI",
+"Research",
+"StatisticalMethods",
+"PeerReview",
+"Science",
+"ಎಐ"
+],
+"ens": "Researchers studied millions of preprints and peer reviews to see how AI agents influence scientific methods. Use of pre-registration, bootstrap confidence intervals, and Holm corrections rose sharply. Experiments found AI statistical analysis accurate but study plan verification weak."
 },
 {
 "id": "20261228-2200-nav02",
@@ -431,7 +539,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-nav02.jpg",
-"own": true
+"own": true,
+"tags": [
+"NTU",
+"AI",
+"MixedReality",
+"Construction",
+"Singapore",
+"ಎಐ"
+],
+"ens": "NTU Singapore researchers developed ARMIS, an AI and mixed reality system using HoloLens 2 to measure steel rebar spacing in seconds. The system showed 96.7 to 98.6 percent accuracy in lab tests. It was demonstrated at two major Singapore construction projects."
 },
 {
 "id": "20261228-2200-nav03",
@@ -478,7 +595,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-nav03.jpg",
-"own": true
+"own": true,
+"tags": [
+"Astronstone",
+"China",
+"RocketRecovery",
+"Space",
+"ReusableRocket",
+"ಚೀನಾ"
+],
+"ens": "Chinese commercial space firm Astronstone successfully tested a full-scale mechanical arm to catch rockets up to 100 metric tons. The system removes landing legs to reduce weight and increase payload capacity. Tests ran for 100 days in Changsha, Hunan province."
 },
 {
 "id": "20261228-2200-nav04",
@@ -525,7 +651,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2200-nav04.jpg",
-"own": true
+"own": true,
+"tags": [
+"TRACE",
+"MachineLearning",
+"Electrochemistry",
+"WaterSimulation",
+"Italy",
+"ವಿಜ್ಞಾನ"
+],
+"ens": "Italian researchers developed TRACE, a tool combining transfer learning and active learning to simulate water near electrodes at atomic level. The model achieved accuracy comparable to a reference model using 1,000 configurations. Tests spanned voltages from minus 0.50 to minus 2.00 volts."
 },
 {
 "id": "20261228-2144-675257",
@@ -577,7 +712,16 @@
 "Hospital declares newborn dead, tries to sell baby in Medak"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2144-675257.jpg"
+"gfx": "g/20261228-2144-675257.jpg",
+"tags": [
+"Medak",
+"BabySelling",
+"Arrest",
+"NursingHome",
+"Telangana",
+"ಅಪರಾಧ"
+],
+"ens": "Four people were arrested in Medak district after a nursing home falsely told a mother her newborn had died and tried to sell the baby. Officials rescued the infant. A doctor involved is absconding. Police filed charges including kidnapping and fraud."
 },
 {
 "id": "20261228-2142-779e90",
@@ -671,7 +815,16 @@
 ]
 },
 "img_tried": 1,
-"gfx": "g/20261228-2142-779e90.jpg"
+"gfx": "g/20261228-2142-779e90.jpg",
+"tags": [
+"BiharCongress",
+"RJD",
+"RajeshRam",
+"IndiaAlliance",
+"Bihar",
+"ಬಿಹಾರ"
+],
+"ens": "Bihar Congress president Rajesh Ram declared on Monday that the alliance with the RJD has ended, citing cross-voting by three RJD MPs. RJD MLA Bhai Virendra responded that the India alliance belongs to all parties and is not anyone's father's property. Decisions about the alliance will be taken collectively."
 },
 {
 "id": "20261228-2142-6b84f5",
@@ -724,7 +877,16 @@
 "Maharashtra suspends licenses of 71 food outlets, shuts 13 over safety violations"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2142-6b84f5.jpg"
+"gfx": "g/20261228-2142-6b84f5.jpg",
+"tags": [
+"MaharashtraFDA",
+"FoodSafety",
+"Mumbai",
+"LicensesSuspended",
+"Maharashtra",
+"ಮಹಾರಾಷ್ಟ್ರ"
+],
+"ens": "Maharashtra's FDA suspended licenses of 71 food outlets and ordered closure of 13 after statewide inspections from December 21-28 found widespread hygiene violations. Konkan division had the most suspensions, and officials seized large quantities of banned food items and substandard goods across the state."
 },
 {
 "id": "20261228-2130-mail01",
@@ -749,7 +911,16 @@
 ],
 "img_tried": 1,
 "en": [],
-"gfx": "g/20261228-2130-mail01.jpg"
+"gfx": "g/20261228-2130-mail01.jpg",
+"tags": [
+"BengaluruPolice",
+"DigitalSignature",
+"ArmsNOC",
+"CyberSecurity",
+"Bengaluru",
+"ಬೆಂಗಳೂರು"
+],
+"ens": "A case has been filed against a staff member for allegedly forging the digital signature of the Bengaluru police commissioner in weapons NOC documents. Discrepancies were found during routine checks, and police are investigating whether others were involved and how official digital credentials were misused."
 },
 {
 "id": "20261228-2130-mail02",
@@ -790,7 +961,16 @@
 "en": [
 "rajya sabha passes railways amendment bill 2026 vaishnaw rules out bullet train privatisation claims"
 ],
-"gfx": "g/20261228-2130-mail02.jpg"
+"gfx": "g/20261228-2130-mail02.jpg",
+"tags": [
+"RailwayAmendmentBill",
+"AshwiniVaishnaw",
+"RajyaSabha",
+"BulletTrain",
+"IndianRailways",
+"ರೈಲ್ವೆ"
+],
+"ens": "The Rajya Sabha passed the Railway (Amendment) Bill, 2026 by voice vote to improve passenger safety and provide a legal framework for high-speed rail. Minister Ashwini Vaishnaw rejected allegations that bullet train projects are being privatized."
 },
 {
 "id": "20261228-2130-mail03",
@@ -817,7 +997,16 @@
 "complaints against illegal loan apps more than double in 4 years govt _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2130-mail03.jpg"
+"gfx": "g/20261228-2130-mail03.jpg",
+"tags": [
+"IllegalLoanApps",
+"CyberCrime",
+"DigitalLending",
+"NCRP",
+"RBI",
+"ಸೈಬರ್"
+],
+"ens": "Complaints about illegal digital loan apps on the National Cyber Crime Reporting Portal have more than doubled in four years, reaching 66,772 in the first ten months of 2026, up from 54,771 in all of 2025. This surge highlights the urgent need for stricter regulation and public cyber awareness."
 },
 {
 "id": "20261228-2130-mail04",
@@ -864,7 +1053,16 @@
 "us cuba trump strike intl hnk"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2130-mail04.jpg"
+"gfx": "g/20261228-2130-mail04.jpg",
+"tags": [
+"Cuba",
+"US",
+"DiplomaticTies",
+"Havana",
+"USCubaRelations",
+"ಕ್ಯೂಬಾ"
+],
+"ens": "Cuba announced on Monday it is cutting all diplomatic relations with the United States, following a US airstrike on a military base and naval dock in Havana. Cuba will not accept flights carrying deported migrants, and India has called for restraint and a return to diplomacy."
 },
 {
 "id": "20261228-2130-mail05",
@@ -897,7 +1095,16 @@
 "2026 12 28 lts vyomaai unveils ltn compute ltn with nvidia"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2130-mail05.jpg"
+"gfx": "g/20261228-2130-mail05.jpg",
+"tags": [
+"LT",
+"NVIDIA",
+"ArtificialIntelligence",
+"DataCenter",
+"VyomaAI",
+"ಕೃತಕಬುದ್ಧಿಮತ್ತೆ"
+],
+"ens": "Larsen & Toubro's Vyoma.AI and NVIDIA announced a partnership to build a gigawatt-capacity artificial intelligence factory in India. The LTN Compute platform will provide power, AI infrastructure, computing, cloud, software, and managed services, supporting India's Digital India and AI Mission goals."
 },
 {
 "id": "20261228-2100-nav01",
@@ -951,7 +1158,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2100-nav01.jpg",
-"own": true
+"own": true,
+"tags": [
+"AntGroup",
+"Ling33Flash",
+"OpenSource",
+"AI",
+"InclusionAI",
+"ಚೀನಾ"
+],
+"ens": "Chinese Ant Group's AI research team InclusionAI released Ling-3.3-Flash, an open-source multimodal language model that can handle one million tokens of context. It retains the same 560 billion parameter size as previous versions but uses Kimi Delta Attention and DeepSeek's DSPark method for efficiency."
 },
 {
 "id": "20261228-2100-nav02",
@@ -1005,7 +1221,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2100-nav02.jpg",
-"own": true
+"own": true,
+"tags": [
+"FairUniverse",
+"CambridgeUniversity",
+"AIAgents",
+"Cosmology",
+"WeakLensing",
+"ವಿಶ್ವವಿಜ್ಞಾನ"
+],
+"ens": "A team from the University of Cambridge and ENS Paris placed first in the Fair Universe competition to determine evolving universe model parameters. They used a multi-agent AI system called Denario, but human experts made high-level decisions on which methods to try. The system scored high on numerical metrics, so hallucinated answers were not possible."
 },
 {
 "id": "20261228-2100-nav03",
@@ -1058,7 +1283,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2100-nav03.jpg",
-"own": true
+"own": true,
+"tags": [
+"Spintronics",
+"TokyoMetropolitanUniversity",
+"SpinSpaceGroup",
+"MagneticMaterials",
+"Algorithm",
+"ಸ್ಪಿಂಟ್ರಾನಿಕ್ಸ್"
+],
+"ens": "Researchers from Tokyo Metropolitan University and collaborators proposed a new computational method to predict electron spin directions in magnetic materials. Using the Spin Space Group framework, the two-step method correctly predicted magnetic structures about 80 percent of the time. This could support spintronics research, especially for antiferromagnetic materials."
 },
 {
 "id": "20261228-2100-nav04",
@@ -1105,7 +1339,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2100-nav04.jpg",
-"own": true
+"own": true,
+"tags": [
+"TwistedLight",
+"BerkeleyPhysics",
+"OrbitalAngularMomentum",
+"ChiralMolecules",
+"Science",
+"ಬರ್ಕ್ಲಿ"
+],
+"ens": "Physicists at UC Berkeley resolved why twisted light did not interact with chiral molecules as expected. Graduate student Yu-Lung Tang and colleagues demonstrated the underlying reason, answering a two-decade-old mystery in chemistry and optics. Their findings were published in Science."
 },
 {
 "id": "20261228-2010-mail01",
@@ -1140,7 +1383,16 @@
 "en": [
 "Two killed and seven others injured in road accident near Rupena Agrahara Metro station in Bengaluru"
 ],
-"gfx": "g/20261228-2010-mail01.jpg"
+"gfx": "g/20261228-2010-mail01.jpg",
+"tags": [
+"Bengaluru",
+"RoopenaAgrahara",
+"RoadAccident",
+"MetroStation",
+"RecklessDriving",
+"ಬೆಂಗಳೂರು"
+],
+"ens": "A speeding car crashed near Roopena Agrahara Metro station in Bengaluru on Monday. Two women, including a pedestrian, died and seven others were injured. Police registered a case and are investigating the exact circumstances, with overspeeding suspected as the primary cause."
 },
 {
 "id": "20261228-2010-mail02",
@@ -1172,7 +1424,16 @@
 ],
 "en": [],
 "img_tried": 1,
-"gfx": "g/20261228-2010-mail02.jpg"
+"gfx": "g/20261228-2010-mail02.jpg",
+"tags": [
+"ISRO",
+"Gaganyaan",
+"OrbitalModule",
+"EnvironmentalTests",
+"SpaceMission",
+"ಗಗನಯಾನ"
+],
+"ens": "ISRO completed comprehensive environmental tests on the Gaganyaan G1 Orbital Module on Monday. Tests included thermovac testing, mission simulation, deployment, and polarity checks in 138 configurations. The performance matched expected standards, with solar panels and antenna deployment confirmed."
 },
 {
 "id": "20261228-2010-mail03",
@@ -1215,7 +1476,16 @@
 "ajay singh offers to step down as spicejet staff storm airline headquarters _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-2010-mail03.jpg"
+"gfx": "g/20261228-2010-mail03.jpg",
+"tags": [
+"SpiceJet",
+"AjaySingh",
+"AirlineCrisis",
+"EmployeeProtest",
+"SalaryDues",
+"ಸ್ಪೈಸ್ಜೆಟ್"
+],
+"ens": "SpiceJet CMD Ajay Singh said he is ready to resign if that helps attract investors to save the airline. Employees protested at the headquarters over salary dues and delayed payments. Singh promised pending salaries will be paid once new funding is received and said the company is not closing."
 },
 {
 "id": "20261228-2010-mail04",
@@ -1247,7 +1517,16 @@
 ],
 "en": [],
 "img_tried": 1,
-"gfx": "g/20261228-2010-mail04.jpg"
+"gfx": "g/20261228-2010-mail04.jpg",
+"tags": [
+"RBI",
+"NBFCs",
+"LoanAppFraud",
+"NirmalaSitharaman",
+"DigitalLending",
+"ಆರ್ಬಿಐ"
+],
+"ens": "Finance Minister Nirmala Sitharaman informed Parliament that RBI cancelled the licences of eight NBFCs for violating rules as loan app fraud rises. A total of 8,936 complaints were filed on the SACHET portal. She flagged growing AI-based cyber threats and exploitation of youth by illegal apps."
 },
 {
 "id": "20261228-2000-nav01",
@@ -1301,7 +1580,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2000-nav01.jpg",
-"own": true
+"own": true,
+"tags": [
+"OpenAI",
+"BirchSwinnertonDyer",
+"Mathematics",
+"MillenniumPrize",
+"NumberTheory",
+"ಗಣಿತ"
+],
+"ens": "OpenAI claimed it found a proof for the full Birch–Swinnerton-Dyer conjecture, posting eight new research papers to its public GitHub repository on Christmas Day. The papers target the leading coefficient formula for L-functions over all number fields and abelian varieties. Earlier, on December 19, the company announced results for the rank part of the conjecture."
 },
 {
 "id": "20261228-2000-nav02",
@@ -1349,7 +1637,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2000-nav02.jpg",
-"own": true
+"own": true,
+"tags": [
+"Dexmal",
+"DM1Flash",
+"RoboticsAI",
+"China",
+"OpenSource",
+"ರೊಬೊಟಿಕ್ಸ್"
+],
+"ens": "Chinese robotics startup Dexmal released DM1-Flash, a 5-billion-parameter open-source model for robot control, as a faster alternative to large reasoning AI models. It combines a 4-billion-parameter vision-language model with an 800-million-parameter action expert. In 178 real robot tasks, it succeeded 62.92% of times, below GPT-6.3 Astra but much higher than Dexmal's earlier model."
 },
 {
 "id": "20261228-2000-nav03",
@@ -1396,7 +1693,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2000-nav03.jpg",
-"own": true
+"own": true,
+"tags": [
+"Huawei",
+"Semiconductor",
+"DUVLithography",
+"China",
+"ChipMaking",
+"ಚಿಪ್"
+],
+"ens": "A 2022 Huawei patent has drawn new attention for a metallization technique that could enable 1.4nm-class metal pitches using immersion DUV lithography instead of EUV machines. Analyst Frederic Chen suggests even dry DUV scanners might work with increased process complexity. The method implements self-aligned sextuple patterning in two stages."
 },
 {
 "id": "20261228-2000-nav04",
@@ -1443,7 +1749,16 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-2000-nav04.jpg",
-"own": true
+"own": true,
+"tags": [
+"IISc",
+"Parkinsons",
+"AlphaSynuclein",
+"PRMT1",
+"ProteinResearch",
+"ಪಾರ್ಕಿನ್ಸನ್"
+],
+"ens": "IISc Bengaluru researchers found that the enzyme Hmt1 in yeast and its human counterpart PRMT1 help dissolve toxic alpha-synuclein clumps linked to Parkinson's disease. The study was published in Nature Communications. The enzymes direct these proteins toward the ubiquitin-proteasome system, the cell's waste disposal machinery."
 },
 {
 "id": "20261228-1946-0620c1",
@@ -1509,7 +1824,16 @@
 "Rahul Gandhi says Adivasis are India’s original inhabitants, objects to calling them ‘Vanvasi’"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1946-0620c1.jpg"
+"gfx": "g/20261228-1946-0620c1.jpg",
+"tags": [
+"VandeMataram",
+"Karnataka",
+"ShivarajTangadagi",
+"RahulGandhi",
+"Culture",
+"ಕರ್ನಾಟಕ"
+],
+"ens": "Karnataka cultural minister Shivaraj Tangadagi warned of legal action if more than the first two stanzas of Vande Mataram are sung at state government events. The state directive allows only those stanzas, with exceptions for events attended by top officials like President or Prime Minister. Separately, Rahul Gandhi sparked controversy by calling Adivasis India's original inhabitants and opposing the term 'Vanavasi'."
 },
 {
 "id": "20261228-1946-869f7c",
@@ -1568,7 +1892,15 @@
 "18 airports developed under UDAN scheme have no scheduled flights: Government"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1946-869f7c.jpg"
+"gfx": "g/20261228-1946-869f7c.jpg",
+"tags": [
+"UDAN",
+"RegionalConnectivity",
+"Aviation",
+"India",
+"Airports"
+],
+"ens": "The Indian government told Parliament that 18 airports developed under the UDAN regional connectivity scheme currently have no scheduled flights. Minister Muralidhar Mohol said 16 of these airports cost ₹707 crore to revive. In total, 191 routes stopped after their three-year viability gap funding support ended, due to factors like low demand and rising fuel prices."
 },
 {
 "id": "20261228-1945-d8056e",
@@ -1636,7 +1968,16 @@
 "w": 960,
 "h": 1201,
 "of": "Nitin Gadkari"
-}
+},
+"tags": [
+"MotorVehiclesAmendment",
+"NitinGadkari",
+"TrafficPenalty",
+"India",
+"DrivingLicense",
+"ಸಂಚಾರ"
+],
+"ens": "Union minister Nitin Gadkari introduced the Motor Vehicles (Amendment) Bill, 2026 in Parliament, proposing a points system for traffic violations. Repeated offenses could lead to license suspension, and speeding penalties would rise in tiers. The bill also allows 16-year-olds to ride low-power electric two-wheelers and extends non-transport vehicle validity to 15 years."
 },
 {
 "id": "20261228-1943-98767b",
@@ -1722,7 +2063,16 @@
 "h": 1200,
 "of": "Donald Trump"
 },
-"gfx": "g/20261228-1943-98767b.jpg"
+"gfx": "g/20261228-1943-98767b.jpg",
+"tags": [
+"Cuba",
+"USAirStrike",
+"Havana",
+"Trump",
+"India",
+"ಕ್ಯೂಬಾ"
+],
+"ens": "First images after the US airstrike on military facilities in Havana show heavy damage to buildings at a military-industrial complex and shipyard. President Trump said the strike targeted Cuba's drone and missile program. India called the attack deeply concerning and urged restraint."
 },
 {
 "id": "20261228-1846-1a6e04",
@@ -1778,7 +2128,16 @@
 "pic": {
 "u": "p/20261228-1846-hombale.jpg",
 "credit": "ಹೊಂಬಾಳೆ ಫಿಲ್ಮ್ಸ್ (ಎಕ್ಸ್)"
-}
+},
+"tags": [
+"HombaleFilms",
+"Ganesh",
+"SanthoshAnandRam",
+"KannadaCinema",
+"FirstLook",
+"ಕನ್ನಡ"
+],
+"ens": "Hombale Films announced a new Kannada film starring actor Ganesh, directed by Santhosh Anand Ram and produced by Vijay Kiragandur. The first-look poster was released on social media, showing books, filter coffee, a Ganesha idol and an ink pen. This is the first collaboration between Ganesh and the production house known for KGF and Kantara."
 },
 {
 "id": "20261228-1846-c0ca96",
@@ -1838,7 +2197,16 @@
 "w": 960,
 "h": 711,
 "of": "IIT Madras"
-}
+},
+"tags": [
+"IITMadras",
+"MBBS",
+"Chennai",
+"NMC",
+"MedicalEducation",
+"Karnataka"
+],
+"ens": "IIT Madras plans to start an MBBS course from 2027, pending approval from the National Medical Commission. Its board and senate have given in-principle approval. The institute also plans a 1,000-1,300 bed teaching hospital on campus. Details like seat count, fees and admission schedule are not yet announced."
 },
 {
 "id": "20261228-1845-mail01",
@@ -1873,7 +2241,16 @@
 "banks gross npas fall to multi decadal low of 1 5 at end september rbi _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1845-mail01.jpg"
+"gfx": "g/20261228-1845-mail01.jpg",
+"tags": [
+"RBI",
+"Banking",
+"NPA",
+"AssetQuality",
+"IndiaEconomy",
+"Mumbai"
+],
+"ens": "The RBI reported that the gross non-performing asset ratio of scheduled commercial banks fell to a decades-low of 1.5% by end-September 2026. This was disclosed in the 'Trend and Progress of Banking in India 2025-26' report. Deposit and credit growth also picked up during the year."
 },
 {
 "id": "20261228-1845-mail02",
@@ -1909,7 +2286,16 @@
 "japan smfg confirms plans under consideration to raise stake in yes bank _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1845-mail02.jpg"
+"gfx": "g/20261228-1845-mail02.jpg",
+"tags": [
+"SMFG",
+"YesBank",
+"Japan",
+"Banking",
+"Acquisition",
+"SumitomoMitsui"
+],
+"ens": "Japan's Sumitomo Mitsui Financial Group confirmed it is considering buying additional shares in Yes Bank. Current stake is 24.99%, and reports suggest plans to raise it above 51%. SMFG said no final decision has been made. Nikkei reported the potential deal could exceed 1.3 trillion yen."
 },
 {
 "id": "20261228-1845-mail03",
@@ -1943,7 +2329,16 @@
 "christmas sales surge on qcom platforms zepto up 70 bigbasket 200 _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1845-mail03.jpg"
+"gfx": "g/20261228-1845-mail03.jpg",
+"tags": [
+"QuickCommerce",
+"Zepto",
+"BigBasket",
+"Eternal",
+"ChristmasSales",
+"Retail"
+],
+"ens": "Quick commerce platforms saw record sales during Christmas 2026. Zepto's sales grew 70% year-on-year, while BigBasket jumped 200%. Eternal's net order value crossed Rs 500 crore in the Christmas period. Demand was high for cakes, chocolates, gifts and groceries delivered in about 10 minutes."
 },
 {
 "id": "20261228-1830-mail01",
@@ -1975,7 +2370,16 @@
 ],
 "en": [],
 "img_tried": 1,
-"gfx": "g/20261228-1830-mail01.jpg"
+"gfx": "g/20261228-1830-mail01.jpg",
+"tags": [
+"Yadgiri",
+"Police",
+"GamblingRaid",
+"Arrests",
+"CashSeizure",
+"Karnataka"
+],
+"ens": "Yadgiri police raided a gambling den on Monday and arrested 12 people. They seized Rs 21.42 lakh in cash and a car used by the accused. A case has been registered. Police are investigating possible larger or inter-district links."
 },
 {
 "id": "20261228-1830-mail02",
@@ -2009,7 +2413,16 @@
 "india s industrial output grows 2 8 in november shows govt data _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1830-mail02.jpg"
+"gfx": "g/20261228-1830-mail02.jpg",
+"tags": [
+"IIP",
+"IndustrialProduction",
+"IndianEconomy",
+"NSO",
+"Manufacturing",
+"Mining"
+],
+"ens": "India's Index of Industrial Production growth fell to 2.8% in November 2026 from a revised 14.2% in October, according to official data. Mining and quarrying contracted 4.7%, while manufacturing grew only 2.8%. Electricity and gas supply rose 9.8%. Cumulative April-November growth stands at 7.1%."
 },
 {
 "id": "20261228-1830-mail03",
@@ -2043,7 +2456,16 @@
 "panel urges fssai to set added sugar limits for children s packaged food _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1830-mail03.jpg"
+"gfx": "g/20261228-1830-mail03.jpg",
+"tags": [
+"FSSAI",
+"SugarLimit",
+"ChildrenFood",
+"ParliamentaryCommittee",
+"NutritionLabeling",
+"NewDelhi"
+],
+"ens": "A parliamentary committee recommended that FSSAI set specific limits on added sugar in packaged foods for infants and young children. It also called for uniform sugar labelling that is easy for parents to understand. The current RDA label is based on adults' 50g daily sugar need, which the committee said is not useful for children."
 },
 {
 "id": "20261228-1830-mail04",
@@ -2089,7 +2511,16 @@
 "h": 1040,
 "of": "Rahul Gandhi"
 },
-"gfx": "g/20261228-1830-mail04.jpg"
+"gfx": "g/20261228-1830-mail04.jpg",
+"tags": [
+"LokSabha",
+"RahulGandhi",
+"TribalRights",
+"Vanavasi",
+"BJP",
+"RSS"
+],
+"ens": "A Lok Sabha discussion on tribal rights turned noisy on Monday. Rahul Gandhi said 'Adivasi' means original owners of India, and accused BJP and RSS of labelling tribal communities as 'Vanavasi'. He also said the government tags people as 'mental Naxals' if they refuse to give up land. Speaker Om Birla and minister Kiren Rijiju objected strongly."
 },
 {
 "id": "20261228-1819-grok01",
@@ -2131,7 +2562,16 @@
 "WS6b29d148e4b03ebf851a3ab0"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1819-grok01.jpg"
+"gfx": "g/20261228-1819-grok01.jpg",
+"tags": [
+"China",
+"ArtificialIntelligence",
+"AIRegulation",
+"Beijing",
+"NPC",
+"ರಾಷ್ಟ್ರೀಯಜನತಾಕಾಂಗ್ರೆಸ್"
+],
+"ens": "China introduced its first comprehensive national artificial intelligence law for a first reading in the National People's Congress Standing Committee. The draft has 81 articles, regulating AI systems by level and type, with special rules for key AI. It includes safety, ethics, research support, and legal liability."
 },
 {
 "id": "20261228-1747-0ec4e6",
@@ -2191,7 +2631,16 @@
 "w": 960,
 "h": 1154,
 "of": "D. K. Shivakumar"
-}
+},
+"tags": [
+"DKShivakumar",
+"Karnataka",
+"DroughtRelief",
+"Groundwater",
+"KannadaGovernment",
+"ಕರ್ನಾಟಕ"
+],
+"ens": "Karnataka Chief Minister D.K. Shivakumar said water cannot be released for agriculture this year, prioritizing only drinking water and groundwater conservation. He mentioned 50-60 borewells have dried up per taluk, and no new borewells for irrigation or electricity for unauthorized ones. He has written 11 times to PM Modi seeking drought relief and plans protests."
 },
 {
 "id": "20261228-1747-549e35",
@@ -2252,7 +2701,16 @@
 "w": 960,
 "h": 1299,
 "of": "Devendra Fadnavis"
-}
+},
+"tags": [
+"Maharashtra",
+"FarmerDistress",
+"Drought",
+"Hingoli",
+"DevendraFadnavis",
+"ಮಹಾರಾಷ್ಟ್ರ"
+],
+"ens": "Over 50 farmers from Takoda village in Hingoli district wrote to Maharashtra CM Devendra Fadnavis requesting permission for euthanasia due to drought and debt. They cite crop losses in cotton, paddy and turmeric, lack of crop insurance, and farmer suicides. The state has declared 316 of 358 talukas drought-hit and announced a ₹57,557 crore relief package."
 },
 {
 "id": "20261228-1745-ed36b8",
@@ -2306,7 +2764,16 @@
 "Russian strikes on Ukraine kill 4 and bring new blackouts in Kyiv"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1745-ed36b8.jpg"
+"gfx": "g/20261228-1745-ed36b8.jpg",
+"tags": [
+"Russia",
+"Ukraine",
+"Kyiv",
+"RussianAirStrikes",
+"PowerOutage",
+"ಉಕ್ರೇನ್"
+],
+"ens": "Russian bomb attacks killed four people in Ukraine and caused power outages in Kyiv, officials said on Monday. Three died in Zaporizhzhia and one in Zhytomyr region. Russia also said it shot down 198 Ukrainian drones overnight, with injuries reported in Rostov-on-Don and Nevinnomyssk."
 },
 {
 "id": "20261228-1745-1b35a0",
@@ -2411,7 +2878,16 @@
 "h": 1206,
 "of": "Sheikh Hasina"
 },
-"gfx": "g/20261228-1745-1b35a0.jpg"
+"gfx": "g/20261228-1745-1b35a0.jpg",
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"India",
+"Dhaka",
+"Repatriation",
+"ಬಾಂಗ್ಲಾದೇಶ"
+],
+"ens": "Former Bangladesh PM Sheikh Hasina attempted to enter Bangladesh via Petrapol-Benapol border, but Dhaka refused to accept her, Indian sources said. Her helicopter returned to Kolkata after opposition groups blocked the border. Bangladesh dismissed the attempt as a ploy and reiterated repatriation must follow a treaty."
 },
 {
 "id": "20261228-1720-mail02",
@@ -2452,7 +2928,16 @@
 "Rupee falls 9 paise to 93.10 against U.S. dollar in early trade"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1720-mail02.jpg"
+"gfx": "g/20261228-1720-mail02.jpg",
+"tags": [
+"Rupee",
+"Dollar",
+"CurrencyMarket",
+"IndianStockMarket",
+"Sensex",
+"ರೂಪಾಯಿ"
+],
+"ens": "The rupee fell 50 paise against the dollar to close at 93.51 on Monday amid importer dollar buying and liquidity shortages. The dollar index rose to 106.36 and Brent crude reached $90.98 per barrel. Meanwhile, the Sensex gained 339.88 points to 82,519.08."
 },
 {
 "id": "20261228-1648-8fbe67",
@@ -2512,7 +2997,16 @@
 "w": 960,
 "h": 720,
 "of": "Samsung Galaxy"
-}
+},
+"tags": [
+"Samsung",
+"GalaxyS27Ultra",
+"Smartphone",
+"ColorOptions",
+"TechLeak",
+"ಸ್ಯಾಮ್ಸಂಗ್"
+],
+"ens": "A leak reveals Samsung's upcoming Galaxy S27 Ultra may come in five colors: Aqua Blue, Blue Black, Cream, Pink Vanilla, and Raspberry. The Raspberry shade may be exclusive to Samsung's online store. Samsung may hold its next Galaxy Unpacked event in February 2027, but details remain unconfirmed."
 },
 {
 "id": "20261228-1648-9544d9",
@@ -2592,7 +3086,16 @@
 "w": 960,
 "h": 1431,
 "of": "Priyank Kharge"
-}
+},
+"tags": [
+"PriyankKharge",
+"Kalaburagi",
+"KarnatakaEducation",
+"Wadi",
+"GovernmentCollege",
+"ಕಲಬುರಗಿ"
+],
+"ens": "A new government pre-university college is being built in Wadi, Kalaburagi district, at a cost of ₹22 crore, said minister Priyank Kharge. The three-storey building will span 6,051 sq m and admit 700 students, with 13 classrooms, labs, a library, and sports facilities."
 },
 {
 "id": "20261228-1648-d406d2",
@@ -2658,7 +3161,15 @@
 "Army clearing snowbound helipads in Jammu and Kashmir's Minamargh to facilitate relief operations after avalanches",
 "Three Army soldiers killed in Kashmir avalanche, one missing"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Meghalaya",
+"CoalMineExplosion",
+"EastJaintiaHills",
+"RatHoleMining",
+"ಅಕ್ರಮಗಣಿಗಾರಿಕೆ"
+],
+"ens": "Three people have been arrested in connection with an explosion at an illegal rat-hole coal mine in Meghalaya's East Jaintia Hills district on December 24. The death toll has risen to 18, with six victims from Assam's Cachar district. Rescue teams using drones have not yet located bodies, and the mine shaft is about 125 feet deep."
 },
 {
 "id": "20261228-1647-38d188",
@@ -2786,7 +3297,16 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"tags": [
+"Bangladesh",
+"SheikhHasina",
+"SajeebWazed",
+"BNP",
+"Benapole",
+"ಪತ್ರಕರ್ತರಮೇಲೆಹಲ್ಲೆ"
+],
+"ens": "Sheikh Hasina's son Sajeeb Wazed alleged that about 15 journalists were attacked by BNP workers at Benapole port while covering Hasina's attempted return. He says attackers damaged cameras and chased journalists from the area. Two injured journalists were identified as Rubel and Shovan."
 },
 {
 "id": "20261228-1625-mail01",
@@ -2828,7 +3348,16 @@
 "w": 960,
 "h": 1154,
 "of": "D. K. Shivakumar"
-}
+},
+"tags": [
+"Karnataka",
+"DKSivakumar",
+"DroughtRelief",
+"NDRF",
+"RAshoka",
+"ಬರಪರಿಹಾರ"
+],
+"ens": "Karnataka CM D.K. Shivakumar has sought time for an all-party delegation to meet PM Modi on drought relief, and invited opposition leader R. Ashok. The state has asked for Rs 22,400.58 crore central assistance under NDRF. The first request was filed on September 11."
 },
 {
 "id": "20261228-1625-mail02",
@@ -2862,7 +3391,16 @@
 "rbi push to attract foreign funds may lower corporate borrowing costs _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1625-mail02.jpg"
+"gfx": "g/20261228-1625-mail02.jpg",
+"tags": [
+"RBI",
+"SingleAccessRoute",
+"FPI",
+"CorporateBonds",
+"ForeignInvestment",
+"ಬಾಂಡ್ಮಾರುಕಟ್ಟೆ"
+],
+"ens": "The RBI's new Single Access Route aims to reduce corporate borrowing costs and boost foreign investment in domestic corporate bonds. FPIs currently hold around Rs 2.67 lakh crore in Indian corporate bonds. Market experts expect yields of 8.7-9.4 per cent to make bonds attractive."
 },
 {
 "id": "20261228-1625-mail03",
@@ -2902,7 +3440,16 @@
 "h 1b visa approvals amazon google infosys lead microsoft meta slip _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1625-mail03.jpg"
+"gfx": "g/20261228-1625-mail03.jpg",
+"tags": [
+"TCS",
+"Infosys",
+"H1BVisa",
+"USImmigration",
+"ITIndustry",
+"ವೀಸಾನಿರ್ಬಂಧ"
+],
+"ens": "US immigration curbs and higher costs have sharply reduced H-1B visa registrations for TCS and Infosys for FY27, according to NFAP analysis. TCS registrations fell 95% and Infosys 91%. The tightened rules and proposed $100,000 fee were main reasons, though courts have blocked the fee."
 },
 {
 "id": "20261228-1625-mail04",
@@ -2936,7 +3483,16 @@
 "google deepmind rolls out gemini safeguards to curb cryptography risks _1"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1625-mail04.jpg"
+"gfx": "g/20261228-1625-mail04.jpg",
+"tags": [
+"GoogleDeepMind",
+"Gemini",
+"Cryptography",
+"QuantumComputing",
+"AIsecurity",
+"ಸುರಕ್ಷತಾಕವಚ"
+],
+"ens": "Google DeepMind is adding special safeguards to its latest Gemini models to prevent AI misuse that could break cryptographic systems. The move follows NSA warnings about undisclosed AI research posing a significant threat. Tech companies have urged a shift to post-quantum cryptography."
 },
 {
 "id": "20261228-1551-990b39",
@@ -2988,7 +3544,16 @@
 "en": [
 "Android 18 May Let You Use One Mobile Number Across Two Phones With a New Feature"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Android18",
+"Google",
+"FastSwitch",
+"DualSIM",
+"Smartphones",
+"ಮೊಬೈಲ್ಸಂಖ್ಯೆ"
+],
+"ens": "Google is reportedly developing a feature in Android 18 that would allow one mobile number to be used across two phones. Called Fast Switch, it may not allow both phones to be active at once. The feature has not been officially announced."
 },
 {
 "id": "20261228-1520-mail01",
@@ -3037,7 +3602,16 @@
 "w": 960,
 "h": 1154,
 "of": "D. K. Shivakumar"
-}
+},
+"tags": [
+"Mekedatu",
+"Karnataka",
+"TamilNadu",
+"DKSivakumar",
+"Cauvery",
+"ಮೇಕೆದಾಟು"
+],
+"ens": "Karnataka CM D.K. Shivakumar says the state is ready for talks with Tamil Nadu leaders on the Mekedatu balancing reservoir project. He said the Supreme Court has already rejected Tamil Nadu's review plea. He also noted every state leader fights for their own state's interest."
 },
 {
 "id": "20261228-1520-mail02",
@@ -3088,7 +3662,8 @@
 "h": 640,
 "of": "Yaduveer Krishnadatta Chamaraja Wadiyar"
 },
-"gfx": "g/20261228-1520-mail02.jpg"
+"gfx": "g/20261228-1520-mail02.jpg",
+"ens": "Ten people from three Mysuru families died when their rented SUV crashed into a road divider and concrete structure on the Bengaluru-Mysuru Expressway near Bidadi, Ramanagara district, on December 27. Mysuru MP Yaduveer Krishnadatta Chamaraja Wadiyar demanded NHAI investigate the cause and review road safety measures. Police said no other vehicle was involved."
 },
 {
 "id": "20261228-1520-mail03",
@@ -3143,7 +3718,8 @@
 "'Even after Hasina dies, her body will not be buried on this soil': Bangladesh PM's political aide on ex-PM's return",
 "sheikh hasina bangladesh return india intl hnk"
 ],
-"gfx": "g/20261228-1520-mail03.jpg"
+"gfx": "g/20261228-1520-mail03.jpg",
+"ens": "Sheikh Hasina's attempt to return to Bangladesh via the Petrapol-Benapole land border on December 28, 2026, failed after Bangladeshi officials denied entry and tensions rose with stone-throwing. Hasina said they were not informed and bombs were thrown, forcing her to stay on the Indian side; she plans to try again next month. Bangladesh PM Tariq Rehman called an all-party meeting in Dhaka."
 },
 {
 "id": "20261228-1520-mail04",
@@ -3199,7 +3775,8 @@
 "'Launched Precision Strike': Trump Confirms US Attack On Cuba, Destroyed Its Missile Program",
 "secretary hegseth details f 35 strikes on cuba"
 ],
-"gfx": "g/20261228-1520-mail04.jpg"
+"gfx": "g/20261228-1520-mail04.jpg",
+"ens": "US forces, led by SOUTHCOM with F-35 jets, carried out precision airstrikes on a Cuban military base and naval yard in Havana on December 28, 2026, targeting alleged offensive drone programs. President Trump declared the strike a complete success and warned of severe retaliation if Cuba responds. Iran condemned the attack as a military aggression."
 },
 {
 "id": "20261228-1520-mail05",
@@ -3235,7 +3812,8 @@
 "singapore charges megaspeed case linked nvidia chips china"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1520-mail05.jpg"
+"gfx": "g/20261228-1520-mail05.jpg",
+"ens": "Singapore prosecutors filed two criminal cases on December 28, 2026, against cloud-computing firm Megaspeed over alleged illegal transfer of Nvidia AI chips to China. The case involves 576 servers, including 512 Dell H800 and 64 Asustek H800 servers worth about $161.8 million. Five individuals and seven companies face charges, and the hearing was adjourned to February 22."
 },
 {
 "id": "20261228-1453-e29529",
@@ -3301,7 +3879,8 @@
 "w": 960,
 "h": 720,
 "of": "Sriperumbudur"
-}
+},
+"ens": "Two government buses collided head-on near Sriperumbudur, Kanchipuram district, Tamil Nadu, on Monday morning, killing three passengers and injuring 34. The collision occurred at Baktavatsalam Nagar junction around 10:30 am, and preliminary investigation suggests driver negligence. Injured were taken to Sriperumbudur Government Hospital."
 },
 {
 "id": "20261228-1453-1166ed",
@@ -3371,7 +3950,8 @@
 "w": 960,
 "h": 720,
 "of": "Vivo (technology company)"
-}
+},
+"ens": "Vivo launched the Y32 5G smartphone in India with an 8,000mAh battery and Qualcomm Snapdragon 4 Gen 2 processor. It comes in Sunlight Gold and Twilight Purple, and Vivo plans to introduce the Y700 Pro Max next month. Apple may release the iPhone 18 series in India on March 10, 2027, alongside iPhone 18e and iPhone Air 2."
 },
 {
 "id": "20261228-1452-c63750",
@@ -3450,7 +4030,8 @@
 "w": 960,
 "h": 1200,
 "of": "Donald Trump"
-}
+},
+"ens": "Taiwan on December 28, 2026, rejected reports that former US President Donald Trump said new chip export controls make a Chinese invasion of Taiwan inevitable. Trump had reportedly warned Republican lawmakers the bill could lead to World War III, but said he would let it become law without signing. Taiwan's foreign ministry called the statements false and damaging to US-Taiwan partnership."
 },
 {
 "id": "20261228-1452-9560f1",
@@ -3501,7 +4082,8 @@
 "en": [
 "Kashmir snow havoc: Avalanches, houses collapse, tourists stranded"
 ],
-"img_tried": 1
+"img_tried": 1,
+"ens": "Heavy snowfall, rain, and avalanches have disrupted life in Jammu and Kashmir, with several people missing in Bandipora and Anantnag districts. A house collapsed in Baramulla due to snow weight, and thousands are without power. Roads are blocked, tourists are stranded in Gulmarg and Pahalgam, and rescue operations are underway."
 },
 {
 "id": "20261228-1354-388877",
@@ -3551,7 +4133,16 @@
 "en": [
 "Number of confirmed Ebola cases in Congo tops 14,000, government says"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Congo",
+"EbolaVirus",
+"DRC",
+"BundibugyoVirus",
+"WorldHealthOrganization",
+"ಇಬೋಲಾ"
+],
+"ens": "Congo's Ebola outbreak has surpassed 14,000 confirmed cases and 7,066 deaths, caused by the rare Bundibugyo virus. Violence in eight affected provinces and community resistance are hindering control efforts. It is the second deadliest recorded outbreak after West Africa's 2014-16 epidemic."
 },
 {
 "id": "20261228-1354-ab4e83",
@@ -3601,7 +4192,16 @@
 "en": [
 "Back-to-back earthquakes hit parts of Assam and Arunachal Pradesh"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"ArunachalPradesh",
+"Assam",
+"Earthquake",
+"NorthEastIndia",
+"KurungKumey",
+"ಭೂಕಂಪ"
+],
+"ens": "Two earthquakes of magnitude 4.0 and 3.3 struck Arunachal Pradesh and Assam within ten minutes on December 28, 2026."
 },
 {
 "id": "20261228-1354-2442a6",
@@ -3655,7 +4255,16 @@
 "AI-Powered Cyberattack Hits China’s Banking Sector, Hackers Target 50 Payment Firms"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1354-2442a6.jpg"
+"gfx": "g/20261228-1354-2442a6.jpg",
+"tags": [
+"China",
+"Cyberattack",
+"ArtificialIntelligence",
+"Fintech",
+"Banking",
+"Beijing"
+],
+"ens": "An AI-assisted cyberattack targeted over 50 third-party payment institutions in China, hacking their settlement accounts and sending fake fund transfer instructions to banks. Financial regulators issued an alert to strengthen cybersecurity. One company has suffered significant financial loss."
 },
 {
 "id": "20261228-1353-c2e2be",
@@ -3707,7 +4316,16 @@
 "en": [
 "Oppo Launches Phone With a Huge 12,000mAh Battery and 80W Fast Charging: Check Features and Price"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Oppo",
+"A7Ultra",
+"Smartphone",
+"Battery",
+"China",
+"MediaTek"
+],
+"ens": "Oppo launched its A7 Ultra smartphone in China featuring a massive 12,000mAh battery with 80W fast charging and a 120Hz AMOLED display. The phone is powered by a MediaTek Dimensity 7400 Max chip and has a 50MP main camera. Its availability in India has not been confirmed."
 },
 {
 "id": "20261228-1353-2d246f",
@@ -3803,7 +4421,16 @@
 "w": 960,
 "h": 1154,
 "of": "D. K. Shivakumar"
-}
+},
+"tags": [
+"DKShivakumar",
+"Karnataka",
+"Drought",
+"NarendraModi",
+"TamilNadu",
+"Mekedatu"
+],
+"ens": "Karnataka CM D.K. Shivakumar has sought a meeting with PM Modi regarding drought relief, stating 226 of 240 taluks are affected with losses estimated at ₹62,481.88 crore. The state has requested ₹22,400.58 crore from the NDRF. He is also ready for talks with Tamil Nadu on the Mekedatu project."
 },
 {
 "id": "20261228-1256-73fa58",
@@ -3862,7 +4489,16 @@
 "w": 960,
 "h": 540,
 "of": "Nothing Phone 3"
-}
+},
+"tags": [
+"Nothing",
+"Phone4c",
+"Smartphone",
+"India",
+"Bengaluru",
+"BudgetPhone"
+],
+"ens": "Nothing has launched its new mid-range Phone 4c in India at ₹23,999, starting a new 'c' series. It features a 6.67-inch LCD, MediaTek Dimensity 6300 processor, and a 5,200mAh battery. Sales begin January 8, 2027."
 },
 {
 "id": "20261228-1256-07160f",
@@ -3927,7 +4563,16 @@
 "w": 960,
 "h": 1074,
 "of": "Aiden Markram"
-}
+},
+"tags": [
+"AidenMarkram",
+"SouthAfrica",
+"ICC",
+"Cricket",
+"Centurion",
+"EnglandCricket"
+],
+"ens": "South Africa's Aiden Markram threw his bat after being dismissed in the Centurion Test against England, which bounced off the hoarding and injured a fan. Team officials apologized to the fan, Tony Phillips. Markram may face ICC disciplinary action for equipment misuse."
 },
 {
 "id": "20261228-1255-f91410",
@@ -4018,7 +4663,16 @@
 "h": 1206,
 "of": "Sheikh Hasina"
 },
-"gfx": "g/20261228-1255-f91410.jpg"
+"gfx": "g/20261228-1255-f91410.jpg",
+"tags": [
+"Bangladesh",
+"SheikhHasina",
+"MEA",
+"India",
+"Dhaka",
+"Violence"
+],
+"ens": "India has issued an advisory for its citizens in Bangladesh to maintain extreme caution and restrict movement amid worsening security ahead of Sheikh Hasina's planned return. Violence has killed at least two more people on Monday. Students have been advised to stay inside their campus premises."
 },
 {
 "id": "20261228-1158-ab731d",
@@ -4069,7 +4723,16 @@
 "en": [
 "25-year-old Banaswadi man held for molesting woman on morning jog in Bengaluru"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Bengaluru",
+"Banashankari",
+"Harassment",
+"KasturiNagar",
+"PoliceArrest",
+"ಕರ್ನಾಟಕ"
+],
+"ens": "A 25-year-old man was arrested in Bengaluru for allegedly harassing a woman during her morning walk in Kasturi Nagar. Police said the accused, Shane Christopher Paul from Banaswadi, touched the woman inappropriately and fled on a bike; the incident was caught on CCTV and went viral on X. A special team made the arrest, and police are checking if he is linked to similar cases elsewhere."
 },
 {
 "id": "20261228-1158-be56d8",
@@ -4146,7 +4809,16 @@
 "w": 960,
 "h": 1361,
 "of": "Vaibhav Sooryavanshi"
-}
+},
+"tags": [
+"IndiaCricket",
+"SriLanka",
+"T20Series",
+"VaibhavSuryavanshi",
+"GautamGambhir",
+"ಕ್ರಿಕೆಟ್"
+],
+"ens": "India swept the T20 series against Sri Lanka 3-0 after winning the third and final match by 17 runs. India post 259/6, with Vaibhav Suryavanshi scoring 66 off 25 balls, while Sri Lanka were all out for 242. With 29 T20 wins in the year, India set a new world record."
 },
 {
 "id": "20261228-1156-d0fdcb",
@@ -4200,7 +4872,16 @@
 "NTA proposes common aptitude test for college admissions: Here is what it means for students"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-1156-d0fdcb.jpg"
+"gfx": "g/20261228-1156-d0fdcb.jpg",
+"tags": [
+"NTA",
+"CommonEntranceExam",
+"SAT",
+"GRE",
+"NandanNilekani",
+"ಭಾರತ"
+],
+"ens": "India's National Testing Agency has proposed replacing multiple entrance exams with a single common aptitude test on the lines of the SAT and GRE. The plan, placed before a task force headed by Nandan Nilekani, aims to reduce the number of tests and give more weight to Class 12 board marks. Details on whether exams like JEE and NEET would be discontinued remain unclear."
 },
 {
 "id": "20261228-1058-c78b54",
@@ -4285,7 +4966,16 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Davanagere",
+"MedicalNegligence",
+"Surgery",
+"Scissors",
+"Hospital",
+"ಕರ್ನಾಟಕ"
+],
+"ens": "A 39-year-old teacher from Davanagere alleged that doctors left a pair of scissors inside her abdomen during a caesarean at a private hospital in March 2025. She said she suffered pain for about 21 months until an X-ray at a district hospital in November 2026 detected the scissors, which were removed in another surgery. The hospital denied any negligence, saying medical records are available and it will respond legally."
 },
 {
 "id": "20261228-1058-cc39bd",
@@ -4360,7 +5050,16 @@
 "h": 1206,
 "of": "Sheikh Hasina"
 },
-"gfx": "g/20261228-1058-cc39bd.jpg"
+"gfx": "g/20261228-1058-cc39bd.jpg",
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"Benapole",
+"Jessore",
+"ArmyDeployment",
+"BNP"
+],
+"ens": "Seventeen people were injured in clashes as former Bangladesh prime minister Sheikh Hasina prepared to return from India via the Benapole border. Army personnel were deployed in Jessore and near the border, with explosions heard in the area. Hasina's diplomatic passport has been cancelled, and an international tribunal has ordered her arrest if she enters Bangladesh."
 },
 {
 "id": "20261228-1058-e797c8",
@@ -4433,7 +5132,16 @@
 "Market Today: Sensex Falls 200 Points, Nifty Below 25,250; Cybersecurity Concerns Weigh On Banks",
 "Stock Market LIVE Updates, Sensex Today: Sensex, Nifty Trade Flat Amid Foreign Outflows"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"StockMarket",
+"Sensex",
+"Nifty",
+"BankingStocks",
+"ForeignInvestors",
+"ಭಾರತ"
+],
+"ens": "Indian stock indices Sensex and Nifty opened lower on Monday due to falls in banking shares and continued selling by foreign institutional investors. Axis Bank, HDFC Bank and other bank stocks were among the major losers, while Adani Ports and Infosys gained. Analysts cited a strong dollar, US yields and geopolitical tensions as key concerns."
 },
 {
 "id": "20261228-1057-8e7583",
@@ -4485,7 +5193,16 @@
 "en": [
 "Nothing Phone (4c) Launching In India Today: Expected Price, Specs And Features"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"NothingPhone4c",
+"NothingSmartphone",
+"GlyphLighting",
+"TransparentDesign",
+"IndiaLaunch",
+"ಸ್ಮಾರ್ಟ್‌ಫೋನ್"
+],
+"ens": "Nothing launched its first C-series smartphone, Phone (4c), in India, targeting buyers under ₹25,000. The device drops the brand's signature transparent back and Glyph lighting, instead featuring a white textured back inspired by the Ear (1) earbuds. Official pricing and availability were not yet confirmed."
 },
 {
 "id": "20261228-1000-cbafa4",
@@ -4537,7 +5254,16 @@
 "en": [
 "Smartphones, Laptops And Wearables: The Biggest Gadget Trends Of 2026"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"AISmartphones",
+"GadgetTrends",
+"LaptopDesign",
+"ComponentPrices",
+"AppleiPhoneDuo",
+"ತಂತ್ರಜ್ಞಾನ"
+],
+"ens": "2026 saw new AI smartphones, advanced assistant features and new laptop designs, but rising component prices put pressure on the market. Highlights included Apple's first foldable iPhone Duo and Google's new Googlebook laptop. However, smartphone shipments in India fell 20% year-on-year in the third quarter, with budget phones hit hardest."
 },
 {
 "id": "20261228-0959-63165d",
@@ -4635,7 +5361,16 @@
 "w": 960,
 "h": 1269,
 "of": "Gadi Eisenkot"
-}
+},
+"tags": [
+"Gaza",
+"Israel",
+"Palestine",
+"DroneStrike",
+"DeirAlBalah",
+"ಗಾಜಾ"
+],
+"ens": "Israeli airstrikes and gunfire in Gaza killed four Palestinians on Sunday, including an 11-year-old girl in Deir al-Balah. Two men died in drone strikes in northern Gaza and a fourth in Khan Younis. At least 84 Palestinians have been killed since Israel's new government took office on December 10."
 },
 {
 "id": "20261228-0959-0a4158",
@@ -4697,7 +5432,16 @@
 "w": 960,
 "h": 1382,
 "of": "Xavier Becerra"
-}
+},
+"tags": [
+"California",
+"Sikh",
+"Gurdwara",
+"Shooting",
+"SanJoaquinCounty",
+"ಗುರುದ್ವಾರ"
+],
+"ens": "At least seven people were injured in a shooting at Gurdwara Shri Guru Hargobind Sahib Ji in San Joaquin County, California, on Sunday evening. Police arrested at least one suspect. Authorities have not yet determined a motive and investigations continue."
 },
 {
 "id": "20261228-0959-84470d",
@@ -4773,7 +5517,16 @@
 "h": 1206,
 "of": "Sheikh Hasina"
 },
-"gfx": "g/20261228-0959-84470d.jpg"
+"gfx": "g/20261228-0959-84470d.jpg",
+"tags": [
+"SheikhHasina",
+"WestBengal",
+"AssassinationPlot",
+"Kolkata",
+"Bangladesh",
+"ಪಶ್ಚಿಮಬಂಗಾಳ"
+],
+"ens": "West Bengal police foiled an alleged plot to assassinate former Bangladesh Prime Minister Sheikh Hasina ahead of her planned return on Monday. Three suspects were arrested in Bongaon, and two firearms with 15 live rounds were seized. The suspects reportedly had links to a BNP supporter in Benapole."
 },
 {
 "id": "20261228-0902-1b2a3c",
@@ -4826,7 +5579,16 @@
 "en": [
 "Japan executes two death row inmates including 2016 care home killer"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Japan",
+"Execution",
+"DeathPenalty",
+"SatoshiUematsu",
+"DisabilityHateCrime",
+"ಜಪಾನ್"
+],
+"ens": "Japan executed two death row inmates on Monday, including Satoshi Uematsu, who killed 19 disabled people at the Yamayuri-en care home in 2016. The second executed inmate murdered a woman during a robbery while on parole. Japan has carried out two executions this year."
 },
 {
 "id": "20261228-0902-1e1593",
@@ -4912,7 +5674,16 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"ManojJarange",
+"MarathaReservation",
+"Maharashtra",
+"OBC",
+"Patoda",
+"ಮಹಾರಾಷ್ಟ್ರ"
+],
+"ens": "Maratha reservation activist Manoj Jarange ended his nine-day indefinite hunger strike on Sunday after the Maharashtra government gave assurances on OBC quota demands. He warned of a Mumbai shutdown if promises are not fulfilled within three months. The government agreed to amend GRs and make Kunbi records available within a month."
 },
 {
 "id": "20261228-0901-66a3b8",
@@ -4981,7 +5752,16 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"tags": [
+"SheikhHasina",
+"Kolkata",
+"Petrapol",
+"Benapol",
+"IndiaBangladeshBorder",
+"ಬಾಂಗ್ಲಾದೇಶ್"
+],
+"ens": "Former Bangladesh Prime Minister Sheikh Hasina arrived in Kolkata on Monday and is moving towards the Petrapol-Benapol land port to attempt a road return to Bangladesh. Her diplomatic passport was revoked after she left in 2024. Bangladesh's ICT has issued an arrest order if she enters, while BSF has tightened border security."
 },
 {
 "id": "20261228-0901-10c91e",
@@ -5082,7 +5862,16 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"AmritpalSingh",
+"Punjab",
+"HighCourt",
+"CustodyParole",
+"Parliament",
+"ಪಂಜಾಬ್"
+],
+"ens": "The Punjab and Haryana High Court cancelled custody parole granted to Khadoor Sahib MP Amritpal Singh to attend the winter session of Parliament. The court said being an MP is not an automatic ground for temporary release and that the earlier rejection in August was not addressed. The Punjab government had challenged the parole order."
 },
 {
 "id": "20261228-0900-25bd79",
@@ -5134,7 +5923,16 @@
 "en": [
 "Two dead, seven injured as fire engulfs Delhi guest house; nine rescued"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Delhi",
+"Fire",
+"GuestHouse",
+"KabirNagar",
+"Casualties",
+"ದೆಹಲಿ"
+],
+"ens": "A fire broke out in the basement of Muskan Guest House in northeast Delhi's Kabir Nagar early Monday, killing two people and injuring seven. Nine people were rescued during an overnight operation. The fire spread from the basement to upper floors; e-rickshaws charging on the ground floor were noted."
 },
 {
 "id": "20261228-0859-8c7d4f",
@@ -5202,7 +6000,15 @@
 "h": 720,
 "of": "Kurnool"
 },
-"gfx": "g/20261228-0859-8c7d4f.jpg"
+"gfx": "g/20261228-0859-8c7d4f.jpg",
+"tags": [
+"Kurnool",
+"YouthCricketers",
+"RoadAccident",
+"AndhraPradesh",
+"ಕರ್ನೂಲ್"
+],
+"ens": "Six young cricketers from Nandikotkur died in a road accident near Kurnool early on December 28, 2026, while returning after winning a tournament in Kampli, Bellary. A van carrying 16 people hit a parked lorry; five died on the spot and one died in hospital, with around 10 injured. Ministers expressed shock and condoled the deaths."
 },
 {
 "id": "20261228-0803-73d36b",
@@ -5252,7 +6058,15 @@
 "en": [
 "Senior Kannada litterateur Prof K G Nagarajappa passes away at 92"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"KGNagarajappa",
+"KannadaLiterature",
+"Bengaluru",
+"SahityaAkademi",
+"ಕನ್ನಡಸಾಹಿತ್ಯ"
+],
+"ens": "Senior Kannada writer, researcher and thinker Prof. K. G. Nagarajappa died in Bengaluru on Sunday at age 92 due to age-related illness. He was known for works like Maru Chintane and Doddha Sankanna, and won central and state Sahitya Akademi awards and the Karnataka Rajyotsava award. Several leaders including Siddaramaiah offered condolences."
 },
 {
 "id": "20261228-0803-6616f1",
@@ -5311,7 +6125,15 @@
 "w": 960,
 "h": 770,
 "of": "Strait of Hormuz"
-}
+},
+"tags": [
+"Oman",
+"TankerAttack",
+"StraitOfHormuz",
+"UKMTO",
+"MaritimeSecurity"
+],
+"ens": "An unidentified projectile hit an oil tanker near Oman's Khasab port, 18 nautical miles northeast, on Sunday, according to UKMTO. The area is at the entrance to the Strait of Hormuz, a key global oil route. No details on the weapon, damage, or crew injuries have been released yet; authorities are investigating."
 },
 {
 "id": "20261228-0803-e764f7",
@@ -5391,7 +6213,15 @@
 "Asian markets face new cyber attacks as hackers expand targets"
 ],
 "img_tried": 1,
-"gfx": "g/20261228-0803-e764f7.jpg"
+"gfx": "g/20261228-0803-e764f7.jpg",
+"tags": [
+"AxisBank",
+"CyberSecurity",
+"BankingServices",
+"Mumbai",
+"CybersecurityIncident"
+],
+"ens": "Axis Bank reported a cyber security incident on December 27, 2026, but said preliminary assessment shows no impact on operations or business continuity, and all banking services are running normally. The bank has not disclosed the nature of the attack or whether customer data was compromised. This follows recent cyber incidents at Bank of India and CSB Bank."
 },
 {
 "id": "20261228-0801-856b7e",
@@ -5450,7 +6280,15 @@
 "Google Fears AI Could Break Encryption, Adds New Safeguards To Gemini",
 "'Copying large models will not help India, need our own AI ecosystem': HCL co-founder Dr Ajai Chowdhry"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"AjayChowdhry",
+"AI",
+"India",
+"QuantumComputing",
+"Bengaluru"
+],
+"ens": "HCL co-founder Ajay Chowdhry said India must build its own AI ecosystem instead of copying Western large models, advocating 'Small AI' trained on Indian languages and data. He said it is cheaper and can work offline on low-cost phones. Chowdhry also urged organisations to implement post-quantum cryptography within 6-12 months."
 },
 {
 "id": "20261228-0801-58a1bc",
@@ -5518,7 +6356,15 @@
 "w": 960,
 "h": 1200,
 "of": "Donald Trump"
-}
+},
+"tags": [
+"DonaldTrump",
+"FederalReserve",
+"USInterestRates",
+"TruthSocial",
+"Economy"
+],
+"ens": "US President Donald Trump called the Federal Reserve the country's 'biggest and most dangerous enemy' in a Truth Social post on Sunday. He claimed it is blocking economic growth and that US interest payments exceed military spending. The Fed raised its benchmark rate in December 2026 to a range of 4.00%-4.25% to control inflation."
 },
 {
 "id": "20261227-2243-somu01",
@@ -5917,7 +6763,15 @@
 "credit": "ಬಿಸಿಸಿಐ",
 "w": 1400,
 "h": 934
-}
+},
+"tags": [
+"IndiaCricket",
+"SriLanka",
+"T20Series",
+"VaibhavSuryavanshi",
+"Pune"
+],
+"ens": "India beat Sri Lanka by 17 runs in the third and final T20 in Pune on December 27, completing a 3-0 series clean sweep. Debutant Vaibhav Suryavanshi scored 66 off 25 balls as India posted 259 for 6; Sri Lanka were all out for 242. Shreyas Iyer and Tilak Varma also hit fifties."
 },
 {
 "id": "20261227-2132-a310a6",
@@ -5975,7 +6829,15 @@
 "w": 960,
 "h": 960,
 "of": "Narendra Modi"
-}
+},
+"tags": [
+"NarendraModi",
+"Exports",
+"FTA",
+"States",
+"DistrictStrategy"
+],
+"ens": "Prime Minister Narendra Modi has urged states to prepare district-level export strategies to make use of free trade agreements and achieve the one trillion dollar export goal. He also suggested each state develop one tourism destination to international level and help women self-help group products reach foreign consumers."
 },
 {
 "id": "20261227-2131-d826de",
@@ -6061,7 +6923,16 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"GopichandPadalkar",
+"Maharashtra",
+"Belagavi",
+"TET",
+"ಕನ್ನಡ",
+"ಜತ್ತ"
+],
+"ens": "MLA Gopichand Padalkar demanded that the Teacher Eligibility Test (TET) be conducted in Kannada in the Kannada-speaking regions of Maharashtra, particularly in Jatt taluka. He cited over 165 Kannada-medium schools in the area and said students are currently forced to take the exam in Marathi. Padalkar dismissed criticism from MES leader Shubham Shelke and Shiv Sena MP Sanjay Raut, questioning MES's waning political influence in Belagavi."
 },
 {
 "id": "20261227-2131-e4bba2",
@@ -6115,7 +6986,16 @@
 "en": [
 "Jailed MP Amritpal Singh to enter Parliament on Monday, nearly 2.5 years after election"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"AmritpalSingh",
+"Parliament",
+"Punjab",
+"CustodyParole",
+"KhadurSahib",
+"WarisPunjabDe"
+],
+"ens": "Jailed Khadur Sahib MP Amritpal Singh will attend Parliament on Monday for the first time since his 2024 Lok Sabha election victory. An Amritsar court granted him three-day custody parole from December 28 to 30 to participate in the winter session. He faces strict curbs, including no phone, internet, or media interaction, and will be escorted by police."
 },
 {
 "id": "20261227-2131-6a0c0b",
@@ -6167,7 +7047,16 @@
 "en": [
 "Hyderabad crime rises 7% in 2026; crimes against women up 19%, cybercrime climbs 47%"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"HyderabadPolice",
+"Cybercrime",
+"CrimeReport",
+"MaheshBhagwat",
+"Telangana",
+"ಸೈಬರ್"
+],
+"ens": "Hyderabad's annual police review for 2026 reported a 7% overall rise in crime cases to 40,885. Cybercrime saw a significant 47% jump, and crimes against women rose by 19%. Police Commissioner Mahesh Bhagwat said the force is focused on visible policing, technology adoption, and zero tolerance for organized crime."
 },
 {
 "id": "20261227-2130-cf76b2",
@@ -6263,7 +7152,16 @@
 "h": 1269,
 "of": "Gadi Eisenkot"
 },
-"gfx": "g/20261227-2130-cf76b2.jpg"
+"gfx": "g/20261227-2130-cf76b2.jpg",
+"tags": [
+"Israel",
+"Hezbollah",
+"Lebanon",
+"BeqaaValley",
+"Airstrike",
+"GadiEisenkot"
+],
+"ens": "Israeli warplanes conducted over 17 airstrikes on Hezbollah targets in Lebanon's eastern Beqaa Valley on Sunday. This marked the largest Israeli military operation in Lebanon since Prime Minister Gadi Eisenkot took office. The attacks targeted the Nabi Chit area after warnings for residents to evacuate."
 },
 {
 "id": "20261227-2037-ea0f5d",
@@ -6331,7 +7229,16 @@
 "w": 960,
 "h": 1361,
 "of": "Vaibhav Sooryavanshi"
-}
+},
+"tags": [
+"VaibhavSuryavanshi",
+"T20I",
+"Record",
+"India",
+"SriLanka",
+"Cricket"
+],
+"ens": "Indian opener Vaibhav Suryavanshi smashed a 17-ball fifty against Sri Lanka in the third T20I in Pune, setting a record for the most runs in the first two overs of a T20I innings with 42 runs. He scored 66 runs off 25 balls, including seven sixes. India was at 235 for 5 in 18 overs when the report was filed."
 },
 {
 "id": "20261227-2037-6990e5",
@@ -6381,7 +7288,16 @@
 "en": [
 "Punjab Congress Leader's Son Shot Dead In Hoshiarpur, Body Found Near Isolated Stretch"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Punjab",
+"Hoshiarpur",
+"Congress",
+"Murder",
+"PrathamSharma",
+"Gunshot"
+],
+"ens": "The son of a local Congress leader was shot dead in Punjab's Hoshiarpur district on Sunday. The body of 24-year-old Pratham Sharma, son of former district Congress secretary Ravi Sharma, was found near Attowal village with gunshot wounds. Police have launched an investigation and are checking CCTV footage."
 },
 {
 "id": "20261227-2036-91e2e7",
@@ -6485,7 +7401,16 @@
 "w": 960,
 "h": 894,
 "of": "Faggan Singh Kulaste"
-}
+},
+"tags": [
+"Parliament",
+"BJP",
+"TribalRights",
+"LokSabha",
+"Whip",
+"Adivasi"
+],
+"ens": "The BJP has issued a three-line whip to its Lok Sabha MPs to be present on Monday for a special debate on tribal rights. The discussion will be held under Rule 193, initiated by BJP's Faggan Singh Kulaste and Congress's Gaurav Gogoi. It follows opposition protests demanding a discussion on Adivasi rights."
 },
 {
 "id": "20261227-2036-f244a9",
@@ -6539,7 +7464,16 @@
 "en": [
 "Iran says it will continue nuclear activities 'stronger than before'"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Iran",
+"Nuclear",
+"MohammadEslami",
+"Uranium",
+"IAEA",
+"Tehran"
+],
+"ens": "Iran's nuclear chief Mohammad Eslami said the country will continue its nuclear activities \"stronger than before\" and that no talks are underway about transferring its enriched uranium. He noted that several enrichment facilities were destroyed or damaged during attacks by Israel and the US. Clerical permission for talks with the US has not been granted."
 },
 {
 "id": "20261227-2035-a7d114",
@@ -6602,7 +7536,15 @@
 "h": 1206,
 "of": "Sheikh Hasina"
 },
-"gfx": "g/20261227-2035-a7d114.jpg"
+"gfx": "g/20261227-2035-a7d114.jpg",
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"Dhaka",
+"AwamiLeague",
+"ಬಾಂಗ್ಲಾದೇಶ"
+],
+"ens": "On Sunday, a day before deposed Prime Minister Sheikh Hasina was set to return to Bangladesh, a police sub-inspector was shot dead and another officer injured in separate attacks. Unknown attackers fired and threw crude bombs near Benapole land border in Jashore. Hasina, 79, fled to India in August 2024 and was sentenced to death in absentia in November 2025."
 },
 {
 "id": "20261227-1939-f280b8",
@@ -6663,7 +7605,15 @@
 "w": 960,
 "h": 1200,
 "of": "Donald Trump"
-}
+},
+"tags": [
+"DonaldTrump",
+"USForeignPolicy",
+"Venezuela",
+"Iran",
+"Washington"
+],
+"ens": "In 2026, President Donald Trump's bold and controversial foreign policies brought major changes to world politics. In January, US forces captured Venezuelan President Nicolas Maduro in Caracas. In February, the US and Israel attacked Iran, but the conflict raised fuel prices and cost about $38 billion by August 1, with 18 US soldiers killed and 824 injured."
 },
 {
 "id": "20261227-1939-c0dee2",
@@ -6721,7 +7671,15 @@
 "w": 960,
 "h": 946,
 "of": "New Year"
-}
+},
+"tags": [
+"Bengaluru",
+"KL5Liquor",
+"NewYear",
+"KarnatakaPolice",
+"ಬೆಂಗಳೂರು"
+],
+"ens": "Bengaluru Police Commissioner R. Hitendra has extended business hours for KL-5 licensed liquor shops in the city until 1 am on January 1, 2027, for New Year celebrations. The order, issued under BNSS and Karnataka Police Act sections, allows shops to operate from December 31, 2026, 6 am to January 1, 2027, 1 am."
 },
 {
 "id": "20261227-1938-e289e1",
@@ -6809,7 +7767,15 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Kerala",
+"SolarProsumers",
+"BatteryStorage",
+"ElectricityRules",
+"ನವೀಕರಿಸಬಹುದಾದಇಂಧನ"
+],
+"ens": "Around 1,499 Kerala domestic solar prosumers have asked the central power ministry to set a statutory minimum of 10 kW for mandatory battery storage. They oppose giving state electricity regulators full power to set limits, fearing higher costs of about ₹1.5 lakh per consumer and an effective cost of ₹16 per unit over ten years."
 },
 {
 "id": "20261227-1937-a47952",
@@ -6861,7 +7827,15 @@
 "en": [
 "KOA to launch Elite Athlete programme"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"KeralaOlympicAssociation",
+"EliteAthleteProgramme",
+"JuniorAthletes",
+"Sports",
+"Thiruvananthapuram"
+],
+"ens": "The Kerala Olympic Association will provide ₹1 lakh annually to 200 talented junior athletes under its Elite Athlete Programme across 13 sports. The first 100 athletes will be supported this financial year, and the rest before March 2028. The second Kerala State Games and Expo will be held in Thiruvananthapuram from May 1 to 10."
 },
 {
 "id": "20261227-1937-5c3024",
@@ -6942,7 +7916,15 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Kodagu",
+"TigerSearch",
+"BJPYuvaMorcha",
+"HumanWildlifeConflict",
+"Gonikoppal"
+],
+"ens": "Forest officials continued searching on Sunday for a tiger that killed a person in Begur, Ponnampet taluk, using drones and cages, but the animal has not been found. BJP Yuva Morcha has called a protest in Gonikoppal on December 28 over the delay. A meeting on human-wildlife conflict is scheduled at the DC office in Madikeri the same day."
 },
 {
 "id": "20261227-1840-a080ac",
@@ -6993,7 +7975,15 @@
 "en": [
 "Kamineni medical student arrested over alleged AI-based morphing of women’s images"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Hyderabad",
+"AIAbuse",
+"KamineniAcademy",
+"Arrest",
+"CyberCrime"
+],
+"ens": "A 24-year-old student at Kamineni Academy of Medical Sciences in Hyderabad was arrested on December 26 for allegedly collecting female students' photos and creating obscene images using AI tools. Police seized a laptop, tablet, and phone, and a forensic examination of the digital content is ongoing."
 },
 {
 "id": "20261227-1839-057b34",
@@ -7054,7 +8044,15 @@
 "w": 960,
 "h": 640,
 "of": "Dassault Rafale"
-}
+},
+"tags": [
+"RafaleDeal",
+"DassaultAviation",
+"IndianAirForce",
+"MakeInIndia",
+"Modi"
+],
+"ens": "A French Dassault Aviation team is expected to visit India in the second week of January for another round of talks on a proposed deal for 114 Rafale fighter jets. Eighteen twin-seat jets would be delivered directly from France, and 96 would be made in India through a partnership with Tata Group. The deal may take one to two more months to finalize."
 },
 {
 "id": "20261227-1839-82e6a1",
@@ -7122,7 +8120,16 @@
 "w": 960,
 "h": 1260,
 "of": "Amit Shah"
-}
+},
+"tags": [
+"AmitShah",
+"Congress",
+"RahulGandhi",
+"Gujarat",
+"IndiaPolitics",
+"ಕಾಂಗ್ರೆಸ್"
+],
+"ens": "Union Home Minister Amit Shah warned in Ahmedabad that Congress's negative attitude means people will not bring it to power for the next 30 years. He cited Congress's criticism of recent trade agreements and opposition to women's reservation. Shah also said the trade deals protect farmers and fishermen and give Indian agricultural products access to 29 countries."
 },
 {
 "id": "20261227-1839-7628e8",
@@ -7184,7 +8191,16 @@
 "w": 960,
 "h": 1244,
 "of": "Volodymyr Zelenskyy"
-}
+},
+"tags": [
+"RussiaUkraineWar",
+"Ukraine",
+"Russia",
+"DroneAttacks",
+"Zelenskyy",
+"ಉಕ್ರೇನ್"
+],
+"ens": "Russian attacks across Ukraine on Sunday killed 10 people, according to officials. Drones also crashed in neighboring countries including Moldova and Poland. Ukrainian President Zelenskyy said Russia launched over 1,750 attack drones and about 1,000 guided aerial bombs in the past week."
 },
 {
 "id": "20261227-1838-be1f85",
@@ -7303,7 +8319,16 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"Benapole",
+"AwamiLeague",
+"India",
+"ಬಾಂಗ್ಲಾದೇಶ"
+],
+"ens": "Former Bangladesh PM Sheikh Hasina landed in West Bengal on Sunday evening and may travel to the Petrapole-Benapole border on Monday. Bangladesh officials are prepared to arrest her if she crosses. Dhaka has told New Delhi to follow legal extradition procedures."
 },
 {
 "id": "20261227-1741-8ae0e3",
@@ -7363,7 +8388,16 @@
 "A hooch tragedy claimed 42 lives in Odisha. 25 days later, main accused nabbed in Ranchi",
 "Odisha hooch tragedy: Prime accused arrested in Ranchi"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"BalasoreHoochTragedy",
+"Odisha",
+"IndrajitGupta",
+"RanjitBihari",
+"OdishaPolice",
+"ಒಡಿಶಾ"
+],
+"ens": "Odisha Police arrested Ranjit Bihari, also known as Indrajit Gupta, in Ranchi in connection with the Balasore hooch tragedy that killed at least 42 people. Gupta had been absconding and was arrested with a female associate. He allegedly supplied illicit liquor to a local seller."
 },
 {
 "id": "20261227-1740-5a2c34",
@@ -7421,7 +8455,16 @@
 "w": 960,
 "h": 720,
 "of": "Vivo (technology company)"
-}
+},
+"tags": [
+"VivoX500Pro",
+"VivoX300Pro",
+"Smartphones",
+"Vivo",
+"India",
+"ಮೊಬೈಲ್"
+],
+"ens": "Vivo has launched its new flagship X500 Pro, and comparisons with the older X300 Pro are drawing consumer attention. The new model is expected to have an improved processor, better cameras, and a larger battery. Official pricing for India is yet to be announced."
 },
 {
 "id": "20261227-1740-51cf28",
@@ -7480,7 +8523,16 @@
 "w": 960,
 "h": 640,
 "of": "Asus"
-}
+},
+"tags": [
+"AsusProArtP16",
+"LogitechMXKeypad",
+"ProductivityTools",
+"EpsonEcoTank",
+"LedgerNano",
+"ತಂತ್ರಜ್ಞಾನ"
+],
+"ens": "Four productivity devices were recently tested for remote and office workers: Asus ProArt P16 laptop, Logitech MX Keypad, Epson Wi-Fi printer, and Ledger Nano hardware wallet. The Asus laptop starts at ₹4,89,990 and is designed for developers and AI software work. The Logitech keypad costs ₹15,999."
 },
 {
 "id": "20261227-1740-a080f6",
@@ -7539,7 +8591,16 @@
 "w": 960,
 "h": 723,
 "of": "Bengaluru"
-}
+},
+"tags": [
+"KarnatakaPolice",
+"AlokKumar",
+"PoliceTransfers",
+"Bengaluru",
+"Karnataka",
+"ಕರ್ನಾಟಕ"
+],
+"ens": "The Karnataka government transferred and assigned several senior police officers. Alok Kumar was moved to DGP, Recruitment, and Soumendu Mukherji was assigned as Additional DGP for Prisons. Other transfers include Anupam Agrawal to Ballari range IG and Ranjit Kumar Bandaru to Tumakuru SP."
 },
 {
 "id": "20261227-1739-d96b5d",
@@ -7612,7 +8673,16 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"tags": [
+"SheikhHasina",
+"WestBengal",
+"BangladeshBorder",
+"India",
+"AwamiLeague",
+"ಬಾಂಗ್ಲಾದೇಶ"
+],
+"ens": "Former Bangladesh PM Sheikh Hasina landed in West Bengal on Sunday around 4:30 pm, according to top government sources. She may cross the India-Bangladesh border on Monday. Immigration officials would then decide her future, and Bangladesh has warned it will arrest her if she returns."
 },
 {
 "id": "20261227-1721-a79bc6",
@@ -7671,7 +8741,16 @@
 "November 2026 car retail sales: Kia overtakes Toyota for fifth spot",
 "Kia India annual sales cross 300,000 for the first time since market entry in 2019"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"KiaIndia",
+"ToyotaKirloskar",
+"FADA",
+"NovemberSales",
+"Bengaluru",
+"ಕಾರು"
+],
+"ens": "Kia India overtook Toyota Kirloskar in November 2026 passenger vehicle retail sales to take fifth place with 31,600 units and 6.67% market share, per FADA. Kia's January-November wholesale sales crossed 3 lakh, a first since entering India in 2019, with the new Seltos SUV accounting for about 40% of total sales."
 },
 {
 "id": "20261227-1721-ff9ef6",
@@ -7731,7 +8810,16 @@
 "w": 960,
 "h": 720,
 "of": "Royal Enfield"
-}
+},
+"tags": [
+"RiverEV",
+"RoyalEnfield",
+"EicherMotors",
+"Bengaluru",
+"ElectricScooter",
+"ಬೆಂಗಳೂರು"
+],
+"ens": "Bengaluru EV scooter maker River is said to be negotiating a new funding round of about Rs 1,000 crore at a Rs 7,000 crore valuation, with Royal Enfield parent Eicher Motors and Steadview Capital considering investment. River's monthly sales rose from 2,857 units in January to 6,964 in November 2026, a 144% rise."
 },
 {
 "id": "20261227-1721-6a2f99",
@@ -7784,7 +8872,16 @@
 "en": [
 "Ather Has Left Ola Behind, But Is It Out Of The Woods?"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"AtherEnergy",
+"OlaElectric",
+"Electric2Wheeler",
+"Bengaluru",
+"MarketShare",
+"ಎಲೆಕ್ಟ್ರಿಕ್"
+],
+"ens": "Bengaluru EV maker Ather Energy overtook Ola Electric in FY26 revenue, reaching Rs 3,671.76 crore while Ola's fell to Rs 2,253 crore. In November 2026, Ather registered 32,758 e-two-wheelers and held 14.7% market share, while Ola registered only 8,771 vehicles and 3.9% share."
 },
 {
 "id": "20261227-1720-ea3143",
@@ -7835,7 +8932,16 @@
 "en": [
 "From a $7.3 bn valuation to default: What's ailing Ola Consumer?"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"OlaConsumer",
+"ANITechnologies",
+"Default",
+"CreditRating",
+"Moodys",
+"ರೈಡ್"
+],
+"ens": "ANI Technologies, which operates Ola Consumer, defaulted on a $66 million term loan due December 15, leading Moody's to cut its credit rating to C and S&P to D. Ola Consumer, once valued at $7.3 billion in 2021, has faced cash shortages and a shrinking ride-hailing market share."
 },
 {
 "id": "20261227-1643-fd08df",
@@ -7901,7 +9007,16 @@
 "‘99% Films Certified By Regional Committees, Not The Panel’: CBFC Chief On King Controversy",
 "Protesters disrupt King screenings across West Bengal"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"KingMovie",
+"ShahRukhKhan",
+"SuvenduAdhikari",
+"WestBengal",
+"Kolkata",
+"ಚಲನಚಿತ್ರ"
+],
+"ens": "West Bengal Chief Minister Suvendu Adhikari said a scene in Shah Rukh Khan's film 'King' hurt religious sentiments but condemned protests inside cinema halls. Bajrang Dal activists tore posters and disrupted screenings in Kolkata, Siliguri, Krishnanagar and Malda over the depiction of Shah Rukh's character with women dressed as Goddess Durga holding trishuls."
 },
 {
 "id": "20261227-1642-cdbe3e",
@@ -7958,7 +9073,16 @@
 "Chhattisgarh civic polls: BJP wins 8 mayor-president posts, Congress 6; counting underway",
 "Chandigarh civic body polls: BJP surges, Congress leads vote share, AAP trails"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Chhattisgarh",
+"BJPCongress",
+"UrbanLocalBody",
+"Mayor",
+"Raipur",
+"ಚುನಾವಣೆ"
+],
+"ens": "In Chhattisgarh urban local body polls, BJP won 8 mayor-president seats while Congress won 6 and independents won 2, out of 16 results declared so far. Elections were held on December 23 after being deferred due to an Adivasi protest in Nava Raipur on December 15, with ward member results still pending."
 },
 {
 "id": "20261227-1642-d76d0a",
@@ -8026,7 +9150,16 @@
 "w": 960,
 "h": 1433,
 "of": "Conrad Sangma"
-}
+},
+"tags": [
+"Meghalaya",
+"CoalMineBlast",
+"ConradSangma",
+"EastJaintiaHills",
+"SIT",
+"ಗಣಿ"
+],
+"ens": "A blast in an illegal rat-hole coal mine in Meghalaya's East Jaintia Hills has killed 10 people, with a special investigation team formed and rescue operations continuing. Chief Minister Conrad K. Sangma directed officials to identify those responsible and take strict legal action, while NDRF teams searched to 125 feet but found no signs of life in the pit."
 },
 {
 "id": "20261227-1641-f761d6",
@@ -8095,7 +9228,16 @@
 "w": 960,
 "h": 1040,
 "of": "Rahul Gandhi"
-}
+},
+"tags": [
+"RahulGandhi",
+"UttarPradesh",
+"Bihar",
+"ElectionCommission",
+"BJP",
+"ಚುನಾವಣೆ"
+],
+"ens": "Rahul Gandhi alleged that Bihar voters are being registered in Uttar Pradesh ahead of the 2027 assembly polls, accusing BJP and the Election Commission of vote theft. He shared a Dainik Bhaskar investigation video claiming duplicate voter registrations in 20 border constituencies, with names appearing in both states' rolls, and accused officials of offering cash and housing to win votes."
 },
 {
 "id": "20261227-1641-4bb9c2",
@@ -8211,7 +9353,15 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"tags": [
+"SheikhHasina",
+"AwamiLeague",
+"Benapole",
+"Bangladesh",
+"WestBengal"
+],
+"ens": "Former Bangladesh PM Sheikh Hasina has urged Awami League supporters to gather at the Petrapol-Benapole border on December 28, when she plans to return from India. In a phone call shared by the party, she told workers to come to Benapole, and a party leader promised to bring them to Gopalganj, her home district. Former foreign minister Hasan Mahmud said she is expected to travel from Kolkata to Petrapol and enter Bangladesh by road despite security risks."
 },
 {
 "id": "20261227-1545-5a9163",
@@ -8296,7 +9446,14 @@
 }
 ]
 },
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"ShivrajThangadagi",
+"VandeMataram",
+"Karnataka",
+"Koppal"
+],
+"ens": "Karnataka minister Shivraj Thangadagi warned that criminal cases will be filed against anyone who sings more than the first two stanzas of Vande Mataram at official events. The warning follows a recent incident where MLA G. Janardhan Reddy had the full song sung at a public event in Gangavati. A September 8 state order restricts the anthem to two stanzas at ordinary official functions, with exceptions only for events involving top dignitaries."
 },
 {
 "id": "20261227-1545-4d5c2c",
@@ -8377,7 +9534,15 @@
 "w": 960,
 "h": 960,
 "of": "Narendra Modi"
-}
+},
+"tags": [
+"NarendraModi",
+"MannKiBaat",
+"IndianEconomy",
+"Agriculture",
+"Naxalism"
+],
+"ens": "In his Mann Ki Baat radio address, PM Narendra Modi said 2026 was a landmark year with the Indian economy growing about 8% despite global challenges. He said this decade saw the highest post-independence agricultural growth, annual agri exports of about ₹5 lakh crore, and over 50 crore people lifted out of poverty. He also noted the country is free of Naxalism, added seven new Ramsar sites, and has over 60 cheetahs."
 },
 {
 "id": "20261227-1544-f28e36",
@@ -8452,7 +9617,15 @@
 "w": 960,
 "h": 1201,
 "of": "Omar Abdullah"
-}
+},
+"tags": [
+"Kashmir",
+"Snowfall",
+"Srinagar",
+"OmarAbdullah",
+"IMD"
+],
+"ens": "Heavy snowfall and rain in Jammu and Kashmir have disrupted life, prompting the IMD to issue a red alert. Srinagar saw its heaviest December snowfall in 10-12 years, damaging shikaras on Dal Lake and causing power outages across the valley. CM Omar Abdullah assured support for families affected by a recent fire and said work is underway to restore electricity and infrastructure."
 },
 {
 "id": "20261227-1544-0d6bb1",
@@ -8503,7 +9676,15 @@
 "en": [
 "RTI Activist Shot Dead In Delhi's Dwarka, Assailants Fired Three Rounds"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"ShambhuJha",
+"RTIActivist",
+"DwarkaMurder",
+"DelhiPolice",
+"IllegalConstruction"
+],
+"ens": "RTI activist Shambhu Jha was shot dead by unidentified assailants on Kakrola Road in Dwarka North, Delhi, on Sunday morning. Police suspect the killing is linked to his complaints against illegal construction, which led to a bulldozer operation. Three empty cartridges were recovered from the scene, and the accused have not yet been identified."
 },
 {
 "id": "20261227-1543-b15657",
@@ -8556,7 +9737,15 @@
 "en": [
 "US Nationals Held In Jaipur Over Alleged Grooming Of Minors, Centre Calls Crime Heinous | News18"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Jaipur",
+"ChildSexualAbuse",
+"AmericanCouple",
+"AshwiniVaishnaw",
+"RajasthanPolice"
+],
+"ens": "A Texas couple, James Brady McNeely (39) and Shelby McNeely (32), were arrested in Jaipur for allegedly luring minors and filming explicit sexual content. Union minister Ashwini Vaishnaw condemned the alleged acts as a heinous crime that civil society cannot tolerate. The investigation is ongoing, and more information is expected."
 },
 {
 "id": "20261227-1447-e1688f",
@@ -8609,7 +9798,15 @@
 "Police personnel manning Hoysala unit booked for allegedly extorting ₹20,000 from interior designer",
 "Seven lorries transporting 58 tonnes of sand without permits seized in Udupi district"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"HoovsalaPolice",
+"Bengaluru",
+"Jigani",
+"Corruption",
+"FIR"
+],
+"ens": "Two Hoysala patrol police personnel were booked for allegedly extorting ₹20,000 from a 59-year-old interior designer by threatening to file a rape case. The incident occurred on December 14 in Giddenahalli village, Jigani hobli, when ASI Anandramayya R. and DAR ARSI Shivappa demanded money after a dispute involving a woman. Following a complaint, the police command center intervened, and the full amount was returned the next morning."
 },
 {
 "id": "20261227-1447-97dfde",
@@ -8659,7 +9856,15 @@
 "en": [
 "Chhatrapati Shivaji statue replaced with PM Modi's image at Mumbai school, alleges Shiv Sena (UBT)"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"ShivSena",
+"RajaShivajiVidyalaya",
+"Dadar",
+"NarendraModi",
+"Mumbai"
+],
+"ens": "Shiv Sena (UBT) corporator Madhuri Manjrekar has accused Raja Shivaji Vidyalaya in Dadar east of replacing a statue of Chhatrapati Shivaji Maharaj with an LCD screen displaying PM Narendra Modi's portrait. She said the statue was earlier moved to a canteen, and the school's new statue appears to be of poor quality. The school management, run by the Indian Education Society, said the relocation was for safety and had no political motive."
 },
 {
 "id": "20261227-1447-9a4f2b",
@@ -8711,7 +9916,8 @@
 "en": [
 "Serbia votes in presidential election in the wake of deadly factory blasts"
 ],
-"img_tried": 1
+"img_tried": 1,
+"ens": "Serbia held a presidential election on Sunday, December 27, 2026, amid the shadow of a deadly TNT factory explosion on December 12 that killed 20 and injured over 1,700. Student movement candidate Radomir Sajcik, a 65-year-old chemistry education expert, is expected to lead. The student movement previously toppled Aleksandar Vucic's 14-year government; outgoing interior minister Ivica Dacic and businessman Bogoljub Karic are also contesting."
 },
 {
 "id": "20261227-1446-483c15",
@@ -8828,7 +10034,8 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"ens": "Former Bangladesh prime minister Sheikh Hasina is set to return from India on Monday, December 28, 2026, via the Petrapol-Benapol land border. Chief prosecutor Mohammad Aminul Islam of the International Crimes Tribunal warned that she will be arrested immediately if she enters illegally. Security has been tightened, and all train services on Padma Bridge were cancelled until December 31."
 },
 {
 "id": "20261227-1446-69ab71",
@@ -8915,7 +10122,8 @@
 "w": 960,
 "h": 1344,
 "of": "Mohammed Shami"
-}
+},
+"ens": "Indian fast bowler Mohammad Shami joined the Rashtriya Lok Dal (RLD) party on Sunday in his native village Sahaspur Alinagar in Amroha, Uttar Pradesh. He joined in the presence of party president and Union minister Jayant Chaudhry. It is not yet disclosed which constituency he will contest from in the upcoming 2027 Uttar Pradesh assembly elections."
 },
 {
 "id": "20261227-1349-9da848",
@@ -8974,7 +10182,8 @@
 "w": 960,
 "h": 720,
 "of": "Aluva"
-}
+},
+"ens": "Police raided a rented house at Muttam near Aluva in Ernakulam district on Sunday morning and arrested four men for running a prostitution racket under the guise of a Christmas-New Year party. Around 50 people attended the event; women were allegedly forced into prostitution for money. No drugs were found, but four mobile phones and ₹12,500 cash were seized."
 },
 {
 "id": "20261227-1349-5da28c",
@@ -9039,7 +10248,8 @@
 "w": 960,
 "h": 1696,
 "of": "Rachin Ravindra"
-}
+},
+"ens": "On the second day of the Boxing Day Test in Melbourne, Australia were all out for 228 in their first innings, with captain Pat Cummins top-scoring with 58. New Zealand finished the day at 109 for 3, with Rachin Ravindra taking four wickets. New Zealand lead the series 1-0 after winning in Adelaide."
 },
 {
 "id": "20261227-1349-57cb11",
@@ -9128,7 +10338,8 @@
 "w": 960,
 "h": 1198,
 "of": "Virat Kohli"
-}
+},
+"ens": "Virat Kohli expressed anger on social media on Sunday after fans surrounded his car during a family trip in Kabini, Karnataka. Fans stopped the vehicle, hung onto it, and banged on the windows while his wife Anushka Sharma and children Vamika and Akaay were inside. Kohli said the children were scared and asked for privacy and safety for his family."
 },
 {
 "id": "20261227-1348-e31dc3",
@@ -9177,7 +10388,8 @@
 "en": [
 "Monkey fever alert in Karnataka: 54-year-old woman dies in Malenadu"
 ],
-"img_tried": 1
+"img_tried": 1,
+"ens": "A 54-year-old woman from Sagar in Karnataka died from suspected Kyasanur Forest Disease (monkey fever/KFD), and 26 KFD cases have been reported in Shivamogga district. The disease spreads through infected ticks and can cause severe bleeding complications. Health authorities have advised people working in forest or scrub areas to take precautions against tick bites."
 },
 {
 "id": "20261227-1348-a777f6",
@@ -9236,7 +10448,8 @@
 "w": 960,
 "h": 1281,
 "of": "Uma Bharti"
-}
+},
+"ens": "Three vehicles in the convoy of former Madhya Pradesh chief minister and senior BJP leader Uma Bharti collided near Barkheda in Raisen district on Saturday night, injuring three people. The injured included her personal security officer, an assistant, and a driver; they received first aid and were sent home. Bharti's own vehicle had already moved ahead safely."
 },
 {
 "id": "20261227-1348-27c116",
@@ -9317,7 +10530,16 @@
 "w": 960,
 "h": 640,
 "of": "Simrik Airlines"
-}
+},
+"tags": [
+"SimrikAir",
+"Nepal",
+"HelicopterCrash",
+"Dolakha",
+"SipringHydropower",
+"ನೇಪಾಳ"
+],
+"ens": "A Simrik Air helicopter carrying equipment for the Sipring Hydropower Project crashed near Riku forest in Dolakha district, Nepal, on Sunday morning. Four people, including Captain Bimal Sharma, died, and the helicopter was completely burnt. The exact cause of the crash is still under investigation."
 },
 {
 "id": "20261227-1251-a05a76",
@@ -9377,7 +10599,15 @@
 "w": 960,
 "h": 542,
 "of": "Pune"
-}
+},
+"tags": [
+"Pune",
+"PubShooting",
+"OrganizedCrime",
+"AmiteshKumar",
+"KalyaniNagar"
+],
+"ens": "A man who shot a person in the leg outside Ballr Pub in Pune's Kalyani Nagar was arrested within four hours. Police said he fired at the arresting team and was injured when police returned fire in self-defence. Preliminary investigation suggests links to an organized crime network and extortion."
 },
 {
 "id": "20261227-1250-37e93a",
@@ -9442,7 +10672,15 @@
 "Pune Couple Arrested In Rs 92-Crore Bank Of Maharashtra Cyber Fraud Case",
 "Bank of Maharashtra cyber fraud: Couple arrested in Pune; cash, bank cards seized in raids"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"BankOfMaharashtra",
+"CyberFraud",
+"Pune",
+"ShrutiBafna",
+"MayurBafna"
+],
+"ens": "Pune police arrested a couple, Shruti Bafna and Mayur Bafna, in connection with a Rs 92.54 crore cyber fraud at Bank of Maharashtra. Cash, mobile phones, and bank cards were seized during the raid. Police are probing the money trail and mule accounts involved."
 },
 {
 "id": "20261227-1250-1b0c70",
@@ -9530,7 +10768,15 @@
 "w": 960,
 "h": 1206,
 "of": "Sheikh Hasina"
-}
+},
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"BorderSecurity",
+"Benapole",
+"BNP"
+],
+"ens": "Security has been tightened across Bangladesh, especially at the Benapole border, following reports that former Prime Minister Sheikh Hasina may return on December 28. Clashes and road blockades were reported in Faridpur and other districts. BGB has deployed extra personnel and cancelled leave."
 },
 {
 "id": "20261227-1153-7ae0ba",
@@ -9583,7 +10829,15 @@
 "en": [
 "Karnataka records 80 deaths, 265 injured cases among underage drivers in road accidents in 2025"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Karnataka",
+"UnderageDriving",
+"RoadAccidents",
+"MinistryOfRoadTransport",
+"Bengaluru"
+],
+"ens": "The central government informed the Rajya Sabha that 80 people died and 265 were injured in Karnataka in 2025 due to accidents involving drivers under 18. Nationwide, 2,789 underage drivers died and 6,101 were injured. The government said separate data on total accidents caused by underage drivers is not maintained."
 },
 {
 "id": "20261227-1151-c86744",
@@ -9643,7 +10897,16 @@
 "‘One voter, multiple elections’: Congress slams ‘BJP-ECI collusion’, says Bihar voters listed in U.P. as well",
 "'One voter, multiple elections': Congress slams 'BJP-EC collusion', says Bihar voters listed in Uttar Pradesh as well"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Congress",
+"JairamRamesh",
+"Bihar",
+"UttarPradesh",
+"BJP",
+"VoterRegistration"
+],
+"ens": "Congress accused the BJP government and Election Commission of allowing Bihar voters to also register in Uttar Pradesh. Jairam Ramesh claimed this creates a \\\"one voter, many elections\\\" phenomenon near border constituencies. The party alleged voters are lured with benefits to vote for a specific party."
 },
 {
 "id": "20261227-1151-d7ea19",
@@ -9702,7 +10965,15 @@
 "w": 960,
 "h": 720,
 "of": "Iwanai"
-}
+},
+"tags": [
+"Japan",
+"Hokkaido",
+"Iwanai",
+"Fire",
+"HokkaidoFire"
+],
+"ens": "A fire in a residential area of Iwanai town, Hokkaido, Japan, killed two people and left three missing on Sunday morning. The fire destroyed five buildings and damaged another. One person was rescued alive and taken to hospital, and the cause is under investigation."
 },
 {
 "id": "20261227-1055-c267ce",
@@ -9751,7 +11022,15 @@
 "w": 960,
 "h": 1141,
 "of": "Shafali Verma"
-}
+},
+"tags": [
+"ShafaliVerma",
+"WomensCricket",
+"India",
+"SouthAfrica",
+"T20Record"
+],
+"ens": "India opener Shafali Verma became the first woman cricketer to score 1,000 T20 runs in a calendar year. She made an unbeaten 61 off 45 balls as India beat South Africa by five wickets in the first T20 to lead the three-match series 1-0. Richa Ghosh hit 26 off 10 balls."
 },
 {
 "id": "20261227-1054-f834fd",
@@ -9788,7 +11067,14 @@
 "w": 960,
 "h": 483,
 "of": "Vidhana Soudha"
-}
+},
+"tags": [
+"Belagavi",
+"TractorAccident",
+"NH48",
+"Sulibhavi"
+],
+"ens": "Four young men died on the spot when their car crashed into a sugarcane-laden tractor near Suvarna Vidhana Soudha on the national highway near Belagavi on Sunday morning. One person was injured and admitted to Belagavi Institute of Medical Sciences hospital. The victims were from Sulibhavi village, and Hirebagewadi police are investigating."
 },
 {
 "id": "20261227-1054-b39e5d",
@@ -9819,7 +11105,15 @@
 "en": [
 "Two Pakistanis Based In Iran Allegedly Directed Attacks On Jewish Sites In India, Report Claims"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"IranInternational",
+"IRGC",
+"ZainabiyounBrigade",
+"Kerala",
+"Kannada"
+],
+"ens": "Iran International reported that two Pakistanis based in Qom, Iran—Hossein Haider and Hassan Haider—planned and directed attacks on Jewish places in India in 2026 on behalf of the IRGC Quds Force. They allegedly recruited three Indian citizens; the report is not independently verified and Indian officials have not confirmed the claims."
 },
 {
 "id": "20261227-1054-aaed5b",
@@ -9888,7 +11182,15 @@
 "Lok Sabha Record Confirms Misa Bharti, 8 Others Cross-Voted On Delimitation Bill",
 "Paper Slips Don’t Lie! Lok Sabha Record Confirms Pappu Yadav, Misa Bharti Among 9 'Oppn MPs' Who Voted For Delimitation Bill"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"WomensReservationBill",
+"LokSabha",
+"RJD",
+"PappuYadav",
+"Bihar"
+],
+"ens": "Official Lok Sabha records confirm that nine opposition and independent MPs voted for the Constitution (132nd Amendment) Bill, 2026 on December 1. They include three RJD MPs from Bihar and independents Pappu Yadav and Engineer Rashid. The bill passed with 363 votes in favour and 166 against."
 },
 {
 "id": "20261227-0957-1e071b",
@@ -9926,7 +11228,14 @@
 "w": 960,
 "h": 719,
 "of": "Malpe"
-}
+},
+"tags": [
+"Malpe",
+"Fishermen",
+"Torism",
+"Karnataka"
+],
+"ens": "Fishermen observed a bandh in Malpe on Saturday demanding cancellation of a Karnataka Maritime Board tender for tourism development on three islands near Malpe port. They argue it would harm fishing and want the islands developed as an outer port under the fisheries department."
 },
 {
 "id": "20261227-0957-e76f05",
@@ -9989,7 +11298,15 @@
 "w": 960,
 "h": 1275,
 "of": "Miguel Díaz-Canel"
-}
+},
+"tags": [
+"Cuba",
+"DiazCanel",
+"USA",
+"Sovereignty",
+"Trump"
+],
+"ens": "Cuban President Miguel Diaz-Canel said Cuba is ready for dialogue with the United States but will not compromise on sovereignty, socialism, or the revolution. Tensions have risen amid US pressure and warnings from President Donald Trump, with Havana accusing Washington of using force."
 },
 {
 "id": "20261227-0956-93cfc6",
@@ -10028,7 +11345,15 @@
 "w": 960,
 "h": 1200,
 "of": "Droupadi Murmu"
-}
+},
+"tags": [
+"Delhi",
+"UnauthorizedColonies",
+"DroupadiMurmu",
+"PresidentialAssent",
+"SlumDwellers"
+],
+"ens": "President Droupadi Murmu signed a bill extending protection from punitive action for certain unauthorized constructions and encroachments in Delhi until December 31, 2030. The law protects slum dwellers, street vendors, unauthorized colony residents, schools, religious and cultural institutions, and farmhouses."
 },
 {
 "id": "20261227-0900-660d16",
@@ -10067,7 +11392,15 @@
 "w": 960,
 "h": 1269,
 "of": "Gadi Eisenkot"
-}
+},
+"tags": [
+"Israel",
+"TelAviv",
+"GadiEisenkot",
+"Protests",
+"PoliceInjuries"
+],
+"ens": "Anti-government protests in Tel Aviv turned violent on Saturday night, leaving 13 police officers injured. Demonstrators broke through barricades onto a closed highway, threw bottles and metal barriers, and some were arrested. Prime Minister Gadi Eisenkot called the threats a danger to social stability and scheduled a special security cabinet meeting."
 },
 {
 "id": "20261227-0859-c9a7ad",
@@ -10138,7 +11471,16 @@
 "w": 960,
 "h": 640,
 "of": "UBS"
-}
+},
+"tags": [
+"SupremeCourt",
+"UBS",
+"CreditSuisse",
+"Kolkata",
+"FraudCase",
+"ಕೋಲ್ಕತ್ತಾ"
+],
+"ens": "The Supreme Court has directed UBS Switzerland AG to return ₹10 crore with interest to six accused in a Kolkata fraud case. The refund follows a sessions court discharging them after accepting a police closure report. The court rejected UBS's argument that foreign complainants should be noticed only through diplomatic channels."
 },
 {
 "id": "20261227-0859-e156d2",
@@ -10168,7 +11510,16 @@
 "en": [
 "Srinagar receives nearly 30 cm of snow in a single day, highest in over 10 years"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"Srinagar",
+"Snowfall",
+"JammuAndKashmir",
+"OmarAbdullah",
+"Weather",
+"ಶ್ರೀನಗರ"
+],
+"ens": "Srinagar recorded its heaviest single-day snowfall in a decade, about 30 cm, disrupting road and air links. Seven people died in snow and rain-related incidents. Authorities deployed personnel for snow clearance and railways operated special trains for stranded tourists."
 }
 ]
 }
