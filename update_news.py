@@ -539,7 +539,7 @@ Rules:
 - Attribute claims ("... ಎಂದು ಪೊಲೀಸರು ತಿಳಿಸಿದ್ದಾರೆ", "... ಎಂದು ವರದಿಯಾಗಿದೆ"). Neutral, factual tone, no opinion.
 - Length: follow the length target given with the sources. Paragraph 1 is the lead: who, what, where, when. Middle paragraphs: details, figures and attributed statements in order of importance. Last paragraph: background or what happens next, only from the sources.
 - Never pad or guess to reach the length. If the facts run out, write a shorter report (at least 100 words). If the sources do not have enough facts for 100 words, set skip=true.
-- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam. Reservation (quota) is ಮೀಸಲಾತಿ or ಮೀಸಲು (e.g. ಮೀಸಲಾತಿ ರಹಿತ, ಮೀಸಲು ಕ್ಷೇತ್ರ), never ಆರಕ್ಷಣ/ಆರಕ್ಷಣೆ. Members of the US Congress or Senate, and of any other country's national parliament (Bangladesh, UK, Pakistan and so on), are ಸಂಸದರು or ಸದಸ್ಯರು (e.g. ಅಮೆರಿಕದ ಸಂಸದರು, ಸೆನೆಟ್ ಸದಸ್ಯ, ಅವಾಮಿ ಲೀಗ್ ಸಂಸದರು), never ಶಾಸಕರು; ಶಾಸಕ is only for members of an Indian state assembly.
+- Use English numerals (1, 2, 2026), never Kannada numerals. Use ₹ for rupees (₹200 ಕೋಟಿ). Standard Kannada newspaper spellings for names and places (ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ಮುಖ್ಯಮಂತ್ರಿ). A bill or resolution "passed" in Parliament, the Lok Sabha, the Rajya Sabha or an assembly is ಅನುಮೋದನೆ/ಅನುಮೋದನೆಗೊಂಡ/ಅಂಗೀಕಾರ (e.g. "ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಅನುಮೋದನೆಗೊಂಡ ಮಸೂದೆ"), never ಉತ್ತೀರ್ಣ, which is only for students passing an exam. Reservation (quota) is ಮೀಸಲಾತಿ or ಮೀಸಲು (e.g. ಮೀಸಲಾತಿ ರಹಿತ, ಮೀಸಲು ಕ್ಷೇತ್ರ), never ಆರಕ್ಷಣ/ಆರಕ್ಷಣೆ. Members of the US Congress or Senate, and of any other country's national parliament (Bangladesh, UK, Pakistan and so on), are ಸಂಸದರು or ಸದಸ್ಯರು (e.g. ಅಮೆರಿಕದ ಸಂಸದರು, ಸೆನೆಟ್ ಸದಸ್ಯ, ಅವಾಮಿ ಲೀಗ್ ಸಂಸದರು), never ಶಾಸಕರು; ಶಾಸಕ is only for members of an Indian state assembly. A "precision strike" (military) is ನಿಖರ ದಾಳಿ, never ಕೃತಕ ದಾಳಿ.
 - sub: ONE short Kannada sentence (at most 20 words) that sums up the news for a reader who sees only the headline; do not repeat the headline or the first sentence of the report, and no dateline.
 - pts: exactly 5 short Kannada summary points (8 to 16 words each), most important first, each one fact from the report (who did what, figures, reactions, what next). No dateline, no repetition, only facts in the report.
 - qa_q and qa_a: 3 questions a Kannada reader would ask about this news (qa_q) and their answers (qa_a, 1 or 2 sentences each, in the same order), answered ONLY from the source material. If the sources cannot answer a question, ask a different one; if fewer than 3 can be answered, give fewer.
@@ -639,8 +639,13 @@ _RESERVE = (("ಆರಕ್ಷಣೆಯನ್ನು", "ಮೀಸಲಾತಿಯ�
             ("ಆರಕ್ಷಣಕ್ಕೆ", "ಮೀಸಲಾತಿಗೆ"), ("ಆರಕ್ಷಣೆ", "ಮೀಸಲಾತಿ"), ("ಆರಕ್ಷಣ", "ಮೀಸಲಾತಿ"))
 
 
+_KRUTAKA_RE = re.compile(r"ಕೃತಕ[\s\u200c\u200d]*(?=ದಾಳ)")
+
+
 def fix_terms(text: str) -> str:
     """ಸದನದಲ್ಲಿ ಮಸೂದೆ 'ಪಾಸ್' = ಅನುಮೋದನೆ (ಉತ್ತೀರ್ಣ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮಾತ್ರ); reservation = ಮೀಸಲಾತಿ/ಮೀಸಲು, ಆರಕ್ಷಣ ಅಲ್ಲ."""
+    if "ಕೃತಕ" in text:  # precision strike = ನಿಖರ ದಾಳಿ (ಸಂಪಾದಕರ ನಿಯಮ)
+        text = _KRUTAKA_RE.sub("ನಿಖರ ", text)
     if "ಆರಕ್ಷಣ" in text:
         for a, b in _RESERVE:
             text = text.replace(a, b)
