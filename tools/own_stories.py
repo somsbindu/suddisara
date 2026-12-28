@@ -51,10 +51,10 @@ for it in items:
     print("  + ಹಾಕಿದ್ದು:", s["id"], s["sec"], s["t"][:70])
 news["stories"] = sorted(new + news["stories"], key=lambda x: x.get("at", ""), reverse=True)
 try:
-    print("ಚಿತ್ರ:", photos.add_photos(new))
+    print("ಚಿತ್ರ:", photos.add_photos([x for x in new if not x.get("pic")]))  # ಸಂಪಾದಕರ ಚಿತ್ರ ಇದ್ದರೆ ಬೇರೆ ಚಿತ್ರ ಬೇಡ
 except Exception as e:
     print("  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
-for s in [x for x in new if x.get("hot") or not x.get("img")]:  # ಮುಖ್ಯ ಸುದ್ದಿ ಮತ್ತು ಫೋಟೋ ಇಲ್ಲದವಕ್ಕೆ
+for s in [x for x in new if (x.get("hot") or not x.get("img")) and not x.get("pic")]:  # ಮುಖ್ಯ ಸುದ್ದಿ ಮತ್ತು ಫೋಟೋ ಇಲ್ಲದವಕ್ಕೆ
     gfx.add_graphics([s], state)
 gfx.prune(news["stories"])
 try:  # ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ; ಸಂಪಾದಕರ ಪಠ್ಯ ಬದಲಾಗುವುದಿಲ್ಲ

@@ -70,6 +70,9 @@ def _write(p, text):
 
 def _img_of(s):
     """(url, credit) — ಫೈಲ್ ಅಳಿಸಿಹೋಗಿದ್ದರೆ ಖಾಲಿ."""
+    pc = s.get("pic")  # ಸಂಪಾದಕರು ಕಳಿಸಿದ ಚಿತ್ರ ಮೊದಲು
+    if isinstance(pc, dict) and str(pc.get("u", "")).startswith("p/") and (DOCS / pc["u"]).exists():
+        return pc["u"], f"ಚಿತ್ರ: {pc.get('credit', '')}".strip()
     im = s.get("img")
     if isinstance(im, dict) and im.get("u"):
         u = im["u"]
@@ -138,7 +141,7 @@ def story_page(s):
     sid, sec = s["id"], s.get("sec", "")
     canon = f"{SITE}/s/{sid}.html"
     body = [p for p in (s.get("body") or []) if isinstance(p, str)]
-    desc = (body[0] if body else s["t"])[:300]
+    desc = (s.get("sub") or next((p for p in body if not p.startswith("## ")), s["t"]))[:300]
     img, cr = _img_of(s)
     tags = [t for t in (s.get("tags") or []) if isinstance(t, str)]
     own = s.get("own") or bool(MINE.search(sid))
@@ -160,7 +163,15 @@ def story_page(s):
          f'<time datetime="{e(_dt(s["at"]).isoformat())}">{e(_kdate(s["at"]))}</time></div>']
     if img:
         h.append(f'<figure><img src="{e(_abs(img))}" alt="{e(s["t"])}" loading="eager"><figcaption>{e(cr)}</figcaption></figure>')
-    h += [f"<p>{e(p)}</p>" for p in body]
+    if s.get("sub"):
+        h.insert(2, f'<p class="m" style="font-size:18px">{e(s["sub"])}</p>')
+    hl = [x for x in (s.get("hl") or []) if isinstance(x, str)]
+    if hl:
+        h.append('<p class="m">' + " | ".join(e(x) for x in hl) + "</p>")
+    h += [f"<h2>{e(p[3:])}</h2>" if p.startswith("## ") else f"<p>{e(p)}</p>" for p in body]
+    for b in s.get("extra") or []:
+        if isinstance(b, dict) and b.get("box"):
+            h.append(f'<div class="box"><b>{e(b["box"])}</b><ul>' + "".join(f"<li>{e(x)}</li>" for x in b.get("items") or [] if isinstance(x, str)) + "</ul></div>")
     pts = [p for p in (s.get("pts") or []) if isinstance(p, str)]
     if pts:
         h.append('<div class="box"><b>ಮುಖ್ಯಾಂಶಗಳು</b><ul>' + "".join(f"<li>{e(p)}</li>" for p in pts) + "</ul></div>")

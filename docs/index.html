@@ -362,6 +362,16 @@ header,.strip,.mast{background:var(--bg)}
 .ssnote{background:#fff8e6;border:1px solid #f5d28a;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6}
 .ssarc{margin-top:14px;font-size:14px}.ssarc a{color:#13315c}
 @media(max-width:520px){.evs{grid-template-columns:1fr}}
+
+/* ಸಂಪಾದಕರ ಸುದ್ದಿ: ಮುಖ್ಯಾಂಶ ಪಟ್ಟಿ ಮತ್ತು ಅಂಕಿ-ಅಂಶ ಬಾಕ್ಸ್ */
+.hlx{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hlx li{background:#fff4df;border-left:4px solid #f5a623;color:#7a3e00;font-weight:600;padding:6px 10px;border-radius:6px;font-size:15px}
+.fbox{background:#0d1b2a;color:#fff;border-radius:14px;padding:16px 18px;margin:22px 0;border-bottom:4px solid #f5a623}
+.fbox h4{margin:0 0 12px;font-family:"Anek Kannada",sans-serif;font-size:19px;color:#f5a623}
+.fbox ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fbox li{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.fbox li b{font-family:"Anek Kannada",sans-serif;font-size:26px;line-height:1.1;color:#fff}
+.fbox li span{font-size:14px;color:#cfd8e3}
 </style>
 </head>
 <body>
@@ -478,7 +488,7 @@ function story(id){
   const s=data.stories.find(x=>x.id===id);if(!s)return W(`<p class="empty">ಈ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ. <a class="back" href="#">← ಮುಖಪುಟ</a></p>`);
   const ax=!!(s.keys&&s.keys.length),has=!!(s.pts&&s.pts.length),qa=(s.qa||[]).filter(x=>x&&x.q&&x.a);
   const bp=p=>p.startsWith("## ")?`<h3 class="sh">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`;
-  const xb=(s.extra||[]).map(b=>b.ig&&/^p\/[\w-]+\.jpg$/.test(b.ig)?`<figure class="gfx ig"><img src="${esc(b.ig)}" alt="${esc(b.alt||"")}" loading="lazy"></figure>`:b.h?`<h3 class="sh">${esc(b.h)}</h3>`:b.p?`<p class="xp">${esc(b.p)}</p>`:b.tbl?`<div class="tw"><table class="st"><thead><tr>${b.tbl[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"").join("");
+  const xb=(s.extra||[]).map(b=>b.box?`<aside class="fbox"><h4>${esc(b.box)}</h4><ul>${(b.items||[]).map(x=>{const m=String(x).match(/^(.{1,14}?)\s+[–-]\s+(.+)$/);return m?`<li><b>${esc(m[1])}</b><span>${esc(m[2])}</span></li>`:`<li><span>${esc(x)}</span></li>`}).join("")}</ul></aside>`:b.ig&&/^p\/[\w-]+\.jpg$/.test(b.ig)?`<figure class="gfx ig"><img src="${esc(b.ig)}" alt="${esc(b.alt||"")}" loading="lazy"></figure>`:b.h?`<h3 class="sh">${esc(b.h)}</h3>`:b.p?`<p class="xp">${esc(b.p)}</p>`:b.tbl?`<div class="tw"><table class="st"><thead><tr>${b.tbl[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"").join("");
   const full=ax?axBody(s):`<div class="body">${s.body.map(bp).join("")}${xb}</div>`;
   const tabs=[];
   if(has)tabs.push(["sum","ಸಾರಾಂಶ",`<ul class="ov">${s.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn o" data-tab="full">ಪೂರ್ಣ ವರದಿ ಓದಿ</button>`]);
@@ -488,7 +498,7 @@ function story(id){
   const rel=sorted().filter(x=>x.id!==s.id).slice(0,6);
   return `<article class="wrap cols art part" style="${scol(s)}"><div>
   <div class="kk"><a class="wsec" href="#${esc(s.sec)}">${esc(SN[s.sec]||"")}</a></div><h1>${esc(s.t)}</h1>
-  <p class="stand">${esc(psub(s))}</p>
+  <p class="stand">${esc(psub(s))}</p>${Array.isArray(s.hl)&&s.hl.length?`<ul class="hlx">${s.hl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
   <div class="meta by"><span class="desk">ಸುದ್ದಿಸಾರ ವರದಿ</span><span>${esc(s.dl)}</span><span>${esc(stamp(T(s)))} IST</span><span>${words(s)} ಪದಗಳು</span>${chips(s)}</div>
   ${photo(s,"")}
   ${s.gfx&&(wimg(s)||own(s))?`<figure class="gfx"><img src="${esc(s.gfx)}" alt="${esc(s.t)}" loading="lazy"><figcaption>ಸುದ್ದಿಸಾರ ಗ್ರಾಫಿಕ್</figcaption></figure>`:""}
