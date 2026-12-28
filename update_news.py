@@ -543,7 +543,7 @@ Rules:
 - sub: ONE short Kannada sentence (at most 20 words) that sums up the news for a reader who sees only the headline; do not repeat the headline or the first sentence of the report, and no dateline.
 - pts: exactly 5 short Kannada summary points (8 to 16 words each), most important first, each one fact from the report (who did what, figures, reactions, what next). No dateline, no repetition, only facts in the report.
 - qa_q and qa_a: 3 questions a Kannada reader would ask about this news (qa_q) and their answers (qa_a, 1 or 2 sentences each, in the same order), answered ONLY from the source material. If the sources cannot answer a question, ask a different one; if fewer than 3 can be answered, give fewer.
-- Headline (t): crisp Kannada news headline, may use a colon or semicolon, no quotation marks around the whole headline, no full stop.
+- Headline (t): a short Kannada news headline of about 4 words (3 to 5 words, never more than 6). Write it as a headline phrase, not as a sentence: end on a noun where you can (ಖಂಡನೆ, ಅನುಮೋದನೆ, ಜಾರಿ, ರದ್ದು, ಗೆಲುವು, ಏರಿಕೆ) rather than a verb like ಮಾಡಿದರು/ಆಗಿದೆ/ನೀಡಿದ, no 'ಎಂದು ಹೇಳಿದರು', no colon or semicolon, no second clause, no quotation marks, no full stop. The sub line carries the detail. Examples: ಕ್ಯೂಬಾ ದಾಳಿಗೆ ಗುಟೆರಸ್ ಖಂಡನೆ / ರಾಜ್ಯಸಭೆಯಲ್ಲಿ ಜಿಎಸ್‌ಟಿ ಮಸೂದೆ ಅನುಮೋದನೆ / ಚೀನಾದಲ್ಲಿ ಎಐ ಕಾನೂನು ಜಾರಿ / ಕ್ಯೂಬಾಕ್ಕೆ 24 ವಿಮಾನ ರದ್ದು.
 - place: the dateline city in Kannada where the news happened or was reported from (e.g. ಬೆಂಗಳೂರು, ನವದೆಹಲಿ, ವಾಷಿಂಗ್ಟನ್).
 - If it happened in a small town or village, use the well-known city or state as the dateline (e.g. ಗೋವಾ, ಮೈಸೂರು) and name the small place in the body.
 - place_en: the same city in English, spelled exactly as it appears in the source material.
@@ -780,6 +780,8 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
         res["t"] = res["t"].translate(tr)
         body = [p.translate(tr) for p in body]
     res["t"] = fix_terms(fix_zwnj(res["t"]))
+    if len(res["t"].split()) > 6:  # ಸಂಪಾದಕರ ನಿಯಮ: ಸುಮಾರು 4 ಪದದ ತಲೆಬರಹ
+        print(f"  ! ತಲೆಬರಹ ಉದ್ದ ({len(res['t'].split())} ಪದ): {res['t'][:60]}")
     body = [fix_terms(fix_zwnj(p)) for p in body]
     extra = summary_extras(res)
     try:  # ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ (ಅದೇ ಕರೆಯಿಂದ); ದೋಷವಾದರೆ ಸುದ್ದಿ ಉಳಿಯುತ್ತದೆ

@@ -53,7 +53,7 @@ WRITE_SYSTEM = """ನೀವು ಸುದ್ದಿಸಾರದ "ಸುದ್ದ�
 From the English source articles you are given (several newspapers on one story), write ONE complete Kannada explainer package that tells a reader everything important about the story in one place.
 
 Parts (all in Kannada):
-- t: headline, crisp, no full stop, no quotation marks around the whole headline.
+- t: a short headline of about 4 words (3 to 5, never more than 6), a headline phrase and not a sentence (end on a noun such as ಖಂಡನೆ, ಜಾರಿ, ಬಿಕ್ಕಟ್ಟು where you can), no colon or semicolon, no full stop, no quotation marks. Example: ಕ್ಯೂಬಾ ಮೇಲೆ ಅಮೆರಿಕ ದಾಳಿ.
 - sub: 1 or 2 sentences that sum up the story and why it matters.
 - what (ಏನಾಗಿದೆ): 2 or 3 paragraphs on what happened: who, what, where, when, key figures.
 - keys (ಮುಖ್ಯಾಂಶಗಳು): 4 to 6 short, factual points a reader must know (one sentence each).
