@@ -11,10 +11,11 @@ MID = {"ಎಚ್ಡಿಎಫ್ಸಿ": "ಎಚ್‌ಡಿಎಫ್‌ಸಿ",
        "ಇಂಟರ್ನ್ಯಾಷನಲ್": "ಇಂಟರ್‌ನ್ಯಾಷನಲ್", "ಸೂಪರ್ಫಿ": "ಸೂಪರ್‌ಫಿ", "ಆಸುಸ್ಟೆಕ್": "ಆಸುಸ್‌ಟೆಕ್", "ಆರ್ಬಿಐ": "ಆರ್‌ಬಿಐ",
        "ಡೀಪ್ಮೈಂಡ್": "ಡೀಪ್‌ಮೈಂಡ್", "ಎನ್ಡಿಆರ್ಎಫ್": "ಎನ್‌ಡಿಆರ್‌ಎಫ್", "ಎನ್ಆರ್ಇ": "ಎನ್‌ಆರ್‌ಇ", "ಪೋರ್ಟ್ಫೋಲಿಯೋ": "ಪೋರ್ಟ್‌ಫೋಲಿಯೋ",
        "ಇಂಡಸ್ಲಾ": "ಇಂಡಸ್‌ಲಾ", "ಸಿಟಿಜನ್ಶಿಪ್": "ಸಿಟಿಜನ್‌ಶಿಪ್", "ಸಾಫ್ಟ್ವೇರ್": "ಸಾಫ್ಟ್‌ವೇರ್", "ಆನ್ಶೋರ್": "ಆನ್‌ಶೋರ್",
-       "ಎನ್ಎಸ್ಎ": "ಎನ್‌ಎಸ್‌ಎ", "ಎಐಸಿಸಿ": "ಎಐಸಿಸಿ"}
+       "ಎನ್ಎಸ್ಎ": "ಎನ್‌ಎಸ್‌ಎ", "ಎಐಸಿಸಿ": "ಎಐಸಿಸಿ", "ಎನ್ಒಸಿ": "ಎನ್‌ಒಸಿ", "ಎಲ್ಆ್ಯಂಡ್ಟಿ": "ಎಲ್‌ಆ್ಯಂಡ್‌ಟಿ", "ಎಲ್ಟಿಎನ್": "ಎಲ್‌ಟಿಎನ್",
+       "ಡಿಎಸ್ಎಕ್ಸ್": "ಡಿಎಸ್‌ಎಕ್ಸ್", "ಹೈಪರ್ಲೂಪ್": "ಹೈಪರ್‌ಲೂಪ್", "ಮ್ಯಾಗ್ಲೆವ್": "ಮ್ಯಾಗ್ಲೆವ್", "ಆನ್ಲೈನ್": "ಆನ್‌ಲೈನ್", "ಪೋರ್ಟಲ್ನ": "ಪೋರ್ಟಲ್‌ನ"}
 NAMES = {"newindianexpress": "The New Indian Express", "cnn": "CNN", "thehindu": "The Hindu", "aninews": "ANI", "cnn": "CNN", "defence24": "Defence24", "theguardian": "The Guardian",
          "business-standard": "Business Standard", "timesofindia": "Times of India", "ndtv": "NDTV", "news18": "News18",
-         "deccanherald": "Deccan Herald", "indianexpress": "The Indian Express", "reuters": "Reuters"}
+         "deccanherald": "Deccan Herald", "indianexpress": "The Indian Express", "reuters": "Reuters", "economictimes": "The Economic Times", "larsentoubro": "L&T", "english": "NV"}
 DL = {"ಬೆಂಗಳೂರು": "ಬೆಂಗಳೂರು", "ಮುಂಬೈ": "ಮುಂಬೈ"}
 
 
@@ -44,7 +45,8 @@ def parse(md: str, secs: list[str], hot: set[int], stamp: str, day: str):
                 extra.append({"p": fix(x)})
             else:
                 body.append(fix(x))
-        place = re.match(r"([^:/]+?)\s*(?:/[^:]*)?:", body[0]).group(1).strip() if body else ""
+        pm = re.match(r"([^:/]+?)\s*(?:/[^:]*)?:", body[0]) if body else None
+        place = pm.group(1).strip() if pm and len(pm.group(1)) <= 25 else ""
         links = []
         for seg in [s for s in src_line.split(" | ") if "https://" in s]:
             url = re.search(r"https://\S+", seg).group(0)
