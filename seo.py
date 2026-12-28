@@ -25,7 +25,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SECS = {"karnataka": "ಕರ್ನಾಟಕ", "desha": "ದೇಶ", "videsha": "ವಿದೇಶ", "vanijya": "ವಾಣಿಜ್ಯ",
         "kride": "ಕ್ರೀಡೆ", "vijnana": "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "cinema": "ಚಿತ್ರ ಜಗಲಿ", "arogya": "ಆರೋಗ್ಯ",
         "tech": "ಟೆಕ್", "automobile": "ಆಟೋಮೊಬೈಲ್", "vishesha": "ವಿಶೇಷ", "viral": "ವೈರಲ್"}
-KEEP_FIELDS = ("id", "sec", "at", "upd", "dl", "t", "body", "pts", "src", "links", "own", "img", "gfx", "ens", "tags", "pic", "sub", "hl", "extra")
+KEEP_FIELDS = ("id", "sec", "at", "upd", "dl", "t", "body", "pts", "src", "links", "own", "img", "gfx", "ens", "tags", "pic", "sub", "hl", "extra", "embed")
 MINE = re.compile(r"-(mail|nav|somu)\d+$")
 
 e = lambda x: html.escape(str(x or ""), quote=True)
@@ -163,6 +163,9 @@ def story_page(s):
          f'<time datetime="{e(_dt(s["at"]).isoformat())}">{e(_kdate(s["at"]))}</time></div>']
     if img:
         h.append(f'<figure><img src="{e(_abs(img))}" alt="{e(s["t"])}" loading="eager"><figcaption>{e(cr)}</figcaption></figure>')
+    eu = (s.get("embed") or {}).get("u", "") if isinstance(s.get("embed"), dict) else ""
+    if re.match(r"^https://gamma\.app/embed/[\w-]+$", eu):
+        h.append(f'<div style="position:relative;aspect-ratio:14/9;margin:12px 0"><iframe src="{e(eu)}" allow="fullscreen" allowfullscreen loading="lazy" title="{e(s['t'])}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px"></iframe></div>')
     if s.get("sub"):
         h.insert(2, f'<p class="m" style="font-size:18px">{e(s["sub"])}</p>')
     hl = [x for x in (s.get("hl") or []) if isinstance(x, str)]
