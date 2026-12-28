@@ -267,6 +267,11 @@ def main() -> int:
             tts.add_audio(new)
         except Exception as e:
             print(f"  ! ಧ್ವನಿ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
+        try:
+            import tags
+            tags.fill(new, batch=3)
+        except Exception as e:
+            print("  ! ಟ್ಯಾಗ್ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
         pk = sorted(new + data["packages"], key=lambda x: x["at"], reverse=True)[:KEEP]
         u.save_json(PKG_FILE, {"updated": datetime.now(u.IST).isoformat(timespec="seconds"), "packages": pk})
     pin, pout = u.PRICES.get(u.MODEL, (0.0, 0.0))

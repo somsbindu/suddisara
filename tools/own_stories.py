@@ -57,6 +57,11 @@ except Exception as e:
 for s in [x for x in new if x.get("hot") or not x.get("img")]:  # ಮುಖ್ಯ ಸುದ್ದಿ ಮತ್ತು ಫೋಟೋ ಇಲ್ಲದವಕ್ಕೆ
     gfx.add_graphics([s], state)
 gfx.prune(news["stories"])
+try:  # ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ; ಸಂಪಾದಕರ ಪಠ್ಯ ಬದಲಾಗುವುದಿಲ್ಲ
+    import tags
+    print("ಟ್ಯಾಗ್:", tags.fill(new))
+except Exception as e:
+    print("  ! ಟ್ಯಾಗ್ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
 from datetime import datetime
 news["updated"] = datetime.now(u.IST).isoformat(timespec="seconds")
 u.save_json(u.NEWS_FILE, news)

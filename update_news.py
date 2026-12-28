@@ -551,7 +551,9 @@ Rules:
 - sec: the best section. hot: true only for major breaking news.
 - Opinion pieces and editorials are not news: set skip=true.
 - wiki: the exact English Wikipedia article title of the one person, place or organisation this story is mainly about (e.g. "A. Raja", "Belagavi", "Antonio Guterres"); empty string if none. It is used only to find a file photo. For a person, give their full name as the source names them (e.g. "Eshwar Khandre", not just "Khandre"); never a relative or namesake with the same surname. If unsure who it is, give an empty string.
-- role: if wiki is a person, their role or field as this story gives it, in English, with state or country (e.g. "Kerala IPS officer", "Karnataka minister", "Tamil film actor", "Indian cricketer"); else empty string."""
+- role: if wiki is a person, their role or field as this story gives it, in English, with state or country (e.g. "Kerala IPS officer", "Karnataka minister", "Tamil film actor", "Indian cricketer"); else empty string.
+- tags: 4 to 6 hashtags for this report, without the # sign and without spaces. Mainly English: first 3 or 4 English tags in CamelCase or their usual spelling (e.g. Karnataka, Bengaluru, ISRO, DKShivakumar, Mekedatu, Cuba, GST), most specific first (main person or organisation, place, topic); then 1 or 2 Kannada tags only where a natural Kannada tag exists (e.g. ಕರ್ನಾಟಕ, ಮೇಕೆದಾಟು, ಬೆಂಗಳೂರು). No generic tags such as News, Breaking or ಸುದ್ದಿ. English numerals only.
+- ens: a plain English summary of your report in 2 or 3 short sentences (at most 60 words), for a reader who does not read Kannada. Only facts in your report; no new facts, no opinion."""
 
 WRITE_SCHEMA = {
     "type": "object",
@@ -569,8 +571,10 @@ WRITE_SCHEMA = {
         "qa_a": {"type": "array", "items": {"type": "string"}},
         "wiki": {"type": "string"},
         "role": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "ens": {"type": "string"},
     },
-    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body", "sub", "pts", "qa_q", "qa_a", "wiki"],
+    "required": ["skip", "t", "place", "place_en", "sec", "hot", "body", "sub", "pts", "qa_q", "qa_a", "wiki", "tags", "ens"],
     "additionalProperties": False,
 }
 
@@ -778,6 +782,11 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
     res["t"] = fix_terms(fix_zwnj(res["t"]))
     body = [fix_terms(fix_zwnj(p)) for p in body]
     extra = summary_extras(res)
+    try:  # ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ (ಅದೇ ಕರೆಯಿಂದ); ದೋಷವಾದರೆ ಸುದ್ದಿ ಉಳಿಯುತ್ತದೆ
+        import tags as _tags
+        _tags.apply(extra, res)
+    except Exception:
+        pass
     place = fix_zwnj(res["place"].strip())
     now = datetime.now(IST)
     date = f"{KN_MONTH_SHORT[now.month - 1]}.{now.day}"
@@ -988,6 +997,11 @@ def main() -> int:
                 save_json(SEEN_FILE, state)  # ದಿನದ ಗ್ರಾಫಿಕ್ ಎಣಿಕೆ ಉಳಿಸಿ
         except Exception as e:
             print(f"  ! ಗ್ರಾಫಿಕ್ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
+        try:  # ಬರಹಗಾರ ಕೊಡದಿದ್ದರೆ ಮಾತ್ರ ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್/ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ ತುಂಬಿ
+            import tags as _tags
+            _tags.fill(new_stories)
+        except Exception as e:
+            print(f"  ! ಟ್ಯಾಗ್ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
         news = {"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": stories[:KEEP_STORIES]}
         try:
             import gfx

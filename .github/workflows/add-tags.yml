@@ -1,0 +1,32 @@
+name: ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ ತುಂಬಿ
+# tags ಅಥವಾ ens ಇಲ್ಲದ ಸುದ್ದಿ/ಸಮಗ್ರಗಳಿಗೆ ಮಾತ್ರ ತುಂಬುತ್ತದೆ. ಸುದ್ದಿಯ ಕನ್ನಡ ಪಠ್ಯ ಬದಲಾಗುವುದಿಲ್ಲ.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: suddi-update
+  cancel-in-progress: false
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          SUDDI_PROVIDER: openai
+          SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
+          SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
+          SUDDI_MODEL: deepseek/deepseek-v4-pro
+        run: python tags.py
+      - run: |
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/news.json docs/samagra.json
+          if git diff --cached --quiet; then echo "ಬದಲಾವಣೆ ಇಲ್ಲ"; else
+            git commit -m "ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"; git pull --rebase; git push; fi
