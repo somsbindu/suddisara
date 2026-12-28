@@ -38,8 +38,10 @@ jobs:
           SUDDI_MODEL: deepseek/deepseek-v4-pro
         run: python tools/own_stories.py
       - run: |
+          python seo.py || echo "SEO ಹಂತ ಬಿಡಲಾಗಿದೆ"
           git config user.name "suddisara-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/news.json docs/g state/seen.json docs/samagra.json
+          git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/robots.txt state/archive 2>/dev/null || true
           if git diff --cached --quiet; then echo "ಬದಲಾವಣೆ ಇಲ್ಲ"; else
             git commit -m "ಸಂಪಾದಕರ ಸುದ್ದಿ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"; git pull --rebase; git push; fi

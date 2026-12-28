@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suddisara.com/sitemap.xml
+Sitemap: https://suddisara.com/news-sitemap.xml
