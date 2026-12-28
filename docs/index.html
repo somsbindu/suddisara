@@ -323,6 +323,17 @@ header,.strip,.mast{background:var(--bg)}
 .daily .c{color:#c9d6ea;font-size:13.5px;margin-top:3px}
 @media(max-width:900px){.mastband .mast{flex-direction:column;align-items:stretch}.daily{flex:none}.mast .mleft{text-align:left}.mastband .mast .tag{justify-content:flex-start}.daily{max-width:none;grid-template-columns:1fr 1fr}.daily>.dh{grid-column:1/-1;order:3}}
 @media(max-width:520px){.daily{grid-template-columns:1fr}.mastband .mast .brand{font-size:76px}}
+
+/* Dec 29: ಶೀರ್ಷಿಕೆ ಸ್ವಲ್ಪ ಚಿಕ್ಕದು ಮತ್ತು ಕೆಳಗೆ; ವಿಭಾಗ ಪಟ್ಟಿಗೆ ಕಡುನೀಲಿ-ಕೇಸರಿ ಬಣ್ಣ */
+.mastband .mast{padding-block:22px 16px}
+.mastband .mast .brand{font-size:clamp(60px,10vw,116px);line-height:1.1;margin-top:14px}
+.mastband .mast .tag{margin-top:10px}
+#nav{background:#0d1b2a;box-shadow:0 0 0 100vmax #0d1b2a;clip-path:inset(0 -100vmax);border:0}
+#nav a{background:rgba(255,255,255,.09);color:#dbe4f1}
+#nav a:hover{color:#f5a623;background:rgba(255,255,255,.14)}
+#nav a[aria-current]{background:#f5a623;color:#0d1b2a}
+@media(max-width:900px){.mastband .mast .brand{margin-top:6px}}
+@media(max-width:520px){.mastband .mast .brand{font-size:64px}}
 </style>
 </head>
 <body>
