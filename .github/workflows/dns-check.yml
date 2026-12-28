@@ -1,0 +1,16 @@
+name: ಡಿಎನ್‌ಎಸ್ ಪರಿಶೀಲನೆ (ಓದುವುದು ಮಾತ್ರ)
+on: workflow_dispatch
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y -qq dnsutils >/dev/null 2>&1 || true
+          NS=$(dig +short NS suddisara.com @8.8.8.8 | head -1)
+          echo "NS: $(dig +short NS suddisara.com @8.8.8.8 | tr '\n' ' ')"
+          for S in 8.8.8.8 1.1.1.1 $NS; do
+            echo "== $S"
+            echo "TXT: $(dig +short TXT suddisara.com @$S | sed 's/google-site-verification=.*/google-site-verification=(ಇದೆ)/' | tr '\n' ' ')"
+            echo "A: $(dig +short A suddisara.com @$S | sort | tr '\n' ' ')"
+            echo "www: $(dig +short CNAME www.suddisara.com @$S | tr '\n' ' ')"
+          done
