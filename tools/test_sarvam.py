@@ -25,17 +25,28 @@ for k in ("x-ratelimit-limit-requests", "x-ratelimit-remaining-requests", "x-cre
 
 # 2) ಒಂದೇ ಸುದ್ದಿ, ಎರಡು ಬರಹಗಾರರು
 cands = u.fetch_candidates(u.load_json(u.FEEDS_FILE, {"feeds": []}), {})
-c = next((x for x in cands if x["source"] == "The Hindu" and "cuba" not in x["title"].lower()), cands[0])
+c = (next((x for x in cands if x["source"] == "The Hindu" and "/karnataka/" in x["link"]), None)
+     or next((x for x in cands if x["source"] == "The Hindu" and "tamil" not in x["link"] and "cuba" not in x["title"].lower()), cands[0]))
 print("STORY:", c["title"], "|", c["source"], "|", c["link"])
 _orig = u.requests.post
 def post(url, **kw):
     if "sarvam.ai" in url:
         kw["headers"] = {**(kw.get("headers") or {}), "api-subscription-key": SK}
-    return _orig(url, **kw)
+        if "/chat/completions" in url and isinstance(kw.get("json"), dict):
+            kw["json"] = {**kw["json"], "reasoning_effort": None}  # ಯೋಚನೆ ಆಫ್: ಟೋಕನ್ ಉಳಿತಾಯ
+    resp = _orig(url, **kw)
+    if "sarvam.ai" in url and "/chat/" in url:
+        try:
+            ch = resp.json()["choices"][0]
+            print("  SARVAM_RAW finish", ch.get("finish_reason"), "| content", len(ch["message"].get("content") or ""),
+                  "| reasoning", len(ch["message"].get("reasoning_content") or ""), "|", (ch["message"].get("content") or "")[:160].replace("\n", " "))
+        except Exception as e:
+            print("  SARVAM_RAW", resp.status_code, resp.text[:200])
+    return resp
 u.requests.post = post
 res = {"story": {"title": c["title"], "source": c["source"], "link": c["link"]}}
 for name, base, model, key, reas in [("deepseek", "https://api.tensorfactory.ai/v1", "deepseek/deepseek-v4-pro", TF, ""),
-                                     ("sarvam", "https://api.sarvam.ai/v1", "sarvam-105b", SK, "low")]:
+                                     ("sarvam", "https://api.sarvam.ai/v1", "sarvam-105b", SK, "")]:
     u.BASE_URL, u.MODEL, u.REASONING = base, model, reas
     os.environ["SUDDI_API_KEY"] = key
     u.usage_total = {"in": 0, "out": 0, "cache_read": 0}
