@@ -33,7 +33,8 @@
 "bengaluru police inspector caught while allegedly accepting rs 20000 bribe"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0035-mail01.jpg"
+"gfx": "g/20261229-0035-mail01.jpg",
+"ens": "A Govindarajanagar police inspector in Bengaluru was caught red-handed by Lokayukta police while accepting a ₹20,000 bribe. The bribe was allegedly demanded from a complainant for filing a case, with an initial demand of ₹25,000. An assistant sub-inspector has also been named in the case under the Prevention of Corruption Act."
 },
 {
 "id": "20261229-0035-mail02",
@@ -68,7 +69,8 @@
 "cuba strike attack us trump administration live updates"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0035-mail02.jpg"
+"gfx": "g/20261229-0035-mail02.jpg",
+"ens": "After an airstrike on a Havana naval dock, US President Donald Trump warned that the US military may go all the way against Cuba. He revealed that Secretary of State Marco Rubio will hold talks with top Cuban leaders. Cuba's president called US accusations lies, while several countries condemned the attack as violating international law."
 },
 {
 "id": "20261229-0035-mail03",
@@ -96,7 +98,8 @@
 "was 2026 the year that bitcoin ran out of hype"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0035-mail03.jpg"
+"gfx": "g/20261229-0035-mail03.jpg",
+"ens": "Bitcoin lost about half its value in 2026, falling over 60% from its October 2025 all-time high of over $125,000 to around $48,000. The cryptocurrency also failed to hold its digital gold title despite global uncertainty. Analysts at Deutsche Bank believe Bitcoin will not disappear but volatility and security issues remain challenges."
 },
 {
 "id": "20261229-0000-nav01",
@@ -141,7 +144,8 @@
 "reflection ai details beam 1 0 inference gains and serving trade offs"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0000-nav01.jpg"
+"gfx": "g/20261229-0000-nav01.jpg",
+"ens": "Reflection AI published detailed results on running its open-weight Beam 1.0 model faster on fewer GPUs. Techniques include lower-precision checkpoints, adapted kernels, and speculative decoding, reducing memory and increasing output speed. The model is a mixture-of-experts with 501.3 billion total parameters and 23.4 billion active per token."
 },
 {
 "id": "20261229-0000-nav02",
@@ -186,7 +190,8 @@
 "metas muse video 2 arrives in higgsfields creator workspace"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0000-nav02.jpg"
+"gfx": "g/20261229-0000-nav02.jpg",
+"ens": "Meta's Muse Video 2 model is now available on the AI video platform Higgsfield. It lets users create short videos with sound from text prompts or existing images, videos, and audio. Features include 4-30 second clips, editable frames, multiple aspect ratios, and reference-based editing for consistent characters or products."
 },
 {
 "id": "20261229-0000-nav03",
@@ -231,7 +236,8 @@
 "neuromorphic gadgets"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0000-nav03.jpg"
+"gfx": "g/20261229-0000-nav03.jpg",
+"ens": "Neuromorphic chips inspired by the brain are expected to enter consumer devices in 2027. They can run AI locally with very low power, enabling devices like a smart baby monitor from Jieya Design in China and a smoke detector from India's Aaroh Labs. Chips from Innatera and BrainChip are already being used in developing such products."
 },
 {
 "id": "20261229-0000-nav04",
@@ -276,7 +282,8 @@
 "2026 12 global library captures mosquito species"
 ],
 "img_tried": 1,
-"gfx": "g/20261229-0000-nav04.jpg"
+"gfx": "g/20261229-0000-nav04.jpg",
+"ens": "Hungarian scientists created an open global sound library containing 330,369 recordings of 53 mosquito species. It is meant to train AI systems that identify mosquito species from their buzzing sound, helping disease monitoring. Researchers note limitations such as species and geographic bias and call for better recording standards."
 },
 {
 "id": "20261228-2355-mail01",
@@ -3951,7 +3958,15 @@
 "sheikh hasina bangladesh return india intl hnk"
 ],
 "gfx": "g/20261228-1520-mail03.jpg",
-"ens": "Sheikh Hasina's attempt to return to Bangladesh via the Petrapol-Benapole land border on December 28, 2026, failed after Bangladeshi officials denied entry and tensions rose with stone-throwing. Hasina said they were not informed and bombs were thrown, forcing her to stay on the Indian side; she plans to try again next month. Bangladesh PM Tariq Rehman called an all-party meeting in Dhaka."
+"ens": "Sheikh Hasina's attempt to return to Bangladesh via the Petrapol-Benapole land border on December 28, 2026, failed after Bangladeshi officials denied entry and tensions rose with stone-throwing. Hasina said they were not informed and bombs were thrown, forcing her to stay on the Indian side; she plans to try again next month. Bangladesh PM Tariq Rehman called an all-party meeting in Dhaka.",
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"PetrapolBorder",
+"WestBengal",
+"TarikhRehman",
+"ಬಾಂಗ್ಲಾದೇಶ"
+]
 },
 {
 "id": "20261228-1520-mail04",
@@ -4008,7 +4023,15 @@
 "secretary hegseth details f 35 strikes on cuba"
 ],
 "gfx": "g/20261228-1520-mail04.jpg",
-"ens": "US forces, led by SOUTHCOM with F-35 jets, carried out precision airstrikes on a Cuban military base and naval yard in Havana on December 28, 2026, targeting alleged offensive drone programs. President Trump declared the strike a complete success and warned of severe retaliation if Cuba responds. Iran condemned the attack as a military aggression."
+"ens": "US forces, led by SOUTHCOM with F-35 jets, carried out precision airstrikes on a Cuban military base and naval yard in Havana on December 28, 2026, targeting alleged offensive drone programs. President Trump declared the strike a complete success and warned of severe retaliation if Cuba responds. Iran condemned the attack as a military aggression.",
+"tags": [
+"DonaldTrump",
+"F35",
+"Cuba",
+"Havana",
+"USMilitary",
+"PeteHegseth"
+]
 },
 {
 "id": "20261228-1520-mail05",
@@ -4045,7 +4068,15 @@
 ],
 "img_tried": 1,
 "gfx": "g/20261228-1520-mail05.jpg",
-"ens": "Singapore prosecutors filed two criminal cases on December 28, 2026, against cloud-computing firm Megaspeed over alleged illegal transfer of Nvidia AI chips to China. The case involves 576 servers, including 512 Dell H800 and 64 Asustek H800 servers worth about $161.8 million. Five individuals and seven companies face charges, and the hearing was adjourned to February 22."
+"ens": "Singapore prosecutors filed two criminal cases on December 28, 2026, against cloud-computing firm Megaspeed over alleged illegal transfer of Nvidia AI chips to China. The case involves 576 servers, including 512 Dell H800 and 64 Asustek H800 servers worth about $161.8 million. Five individuals and seven companies face charges, and the hearing was adjourned to February 22.",
+"tags": [
+"Nvidia",
+"AI",
+"Megaspeed",
+"Singapore",
+"ChipSmuggling",
+"China"
+]
 },
 {
 "id": "20261228-1453-e29529",
@@ -4112,7 +4143,15 @@
 "h": 720,
 "of": "Sriperumbudur"
 },
-"ens": "Two government buses collided head-on near Sriperumbudur, Kanchipuram district, Tamil Nadu, on Monday morning, killing three passengers and injuring 34. The collision occurred at Baktavatsalam Nagar junction around 10:30 am, and preliminary investigation suggests driver negligence. Injured were taken to Sriperumbudur Government Hospital."
+"ens": "Two government buses collided head-on near Sriperumbudur, Kanchipuram district, Tamil Nadu, on Monday morning, killing three passengers and injuring 34. The collision occurred at Baktavatsalam Nagar junction around 10:30 am, and preliminary investigation suggests driver negligence. Injured were taken to Sriperumbudur Government Hospital.",
+"tags": [
+"TamilNadu",
+"Sriperumbudur",
+"BusAccident",
+"Kanchipuram",
+"GovernmentBus",
+"ತಮಿಳುನಾಡು"
+]
 },
 {
 "id": "20261228-1453-1166ed",
@@ -4183,7 +4222,15 @@
 "h": 720,
 "of": "Vivo (technology company)"
 },
-"ens": "Vivo launched the Y32 5G smartphone in India with an 8,000mAh battery and Qualcomm Snapdragon 4 Gen 2 processor. It comes in Sunlight Gold and Twilight Purple, and Vivo plans to introduce the Y700 Pro Max next month. Apple may release the iPhone 18 series in India on March 10, 2027, alongside iPhone 18e and iPhone Air 2."
+"ens": "Vivo launched the Y32 5G smartphone in India with an 8,000mAh battery and Qualcomm Snapdragon 4 Gen 2 processor. It comes in Sunlight Gold and Twilight Purple, and Vivo plans to introduce the Y700 Pro Max next month. Apple may release the iPhone 18 series in India on March 10, 2027, alongside iPhone 18e and iPhone Air 2.",
+"tags": [
+"Vivo",
+"Y325G",
+"Smartphone",
+"India",
+"Snapdragon4Gen2",
+"AppleiPhone18"
+]
 },
 {
 "id": "20261228-1452-c63750",
@@ -4263,7 +4310,15 @@
 "h": 1200,
 "of": "Donald Trump"
 },
-"ens": "Taiwan on December 28, 2026, rejected reports that former US President Donald Trump said new chip export controls make a Chinese invasion of Taiwan inevitable. Trump had reportedly warned Republican lawmakers the bill could lead to World War III, but said he would let it become law without signing. Taiwan's foreign ministry called the statements false and damaging to US-Taiwan partnership."
+"ens": "Taiwan on December 28, 2026, rejected reports that former US President Donald Trump said new chip export controls make a Chinese invasion of Taiwan inevitable. Trump had reportedly warned Republican lawmakers the bill could lead to World War III, but said he would let it become law without signing. Taiwan's foreign ministry called the statements false and damaging to US-Taiwan partnership.",
+"tags": [
+"Taiwan",
+"DonaldTrump",
+"ChipExportControls",
+"China",
+"USCongress",
+"WaferSupplyChain"
+]
 },
 {
 "id": "20261228-1452-9560f1",
@@ -4315,7 +4370,15 @@
 "Kashmir snow havoc: Avalanches, houses collapse, tourists stranded"
 ],
 "img_tried": 1,
-"ens": "Heavy snowfall, rain, and avalanches have disrupted life in Jammu and Kashmir, with several people missing in Bandipora and Anantnag districts. A house collapsed in Baramulla due to snow weight, and thousands are without power. Roads are blocked, tourists are stranded in Gulmarg and Pahalgam, and rescue operations are underway."
+"ens": "Heavy snowfall, rain, and avalanches have disrupted life in Jammu and Kashmir, with several people missing in Bandipora and Anantnag districts. A house collapsed in Baramulla due to snow weight, and thousands are without power. Roads are blocked, tourists are stranded in Gulmarg and Pahalgam, and rescue operations are underway.",
+"tags": [
+"JammuKashmir",
+"Snowfall",
+"Avalanche",
+"Bandipora",
+"Anantnag",
+"Clamping"
+]
 },
 {
 "id": "20261228-1354-388877",
@@ -10148,7 +10211,15 @@
 "Serbia votes in presidential election in the wake of deadly factory blasts"
 ],
 "img_tried": 1,
-"ens": "Serbia held a presidential election on Sunday, December 27, 2026, amid the shadow of a deadly TNT factory explosion on December 12 that killed 20 and injured over 1,700. Student movement candidate Radomir Sajcik, a 65-year-old chemistry education expert, is expected to lead. The student movement previously toppled Aleksandar Vucic's 14-year government; outgoing interior minister Ivica Dacic and businessman Bogoljub Karic are also contesting."
+"ens": "Serbia held a presidential election on Sunday, December 27, 2026, amid the shadow of a deadly TNT factory explosion on December 12 that killed 20 and injured over 1,700. Student movement candidate Radomir Sajcik, a 65-year-old chemistry education expert, is expected to lead. The student movement previously toppled Aleksandar Vucic's 14-year government; outgoing interior minister Ivica Dacic and businessman Bogoljub Karic are also contesting.",
+"tags": [
+"Serbia",
+"PresidentialElection",
+"RadomirSajcik",
+"StudentMovement",
+"AleksandarVucic",
+"Belgrade"
+]
 },
 {
 "id": "20261227-1446-483c15",
@@ -10266,7 +10337,15 @@
 "h": 1206,
 "of": "Sheikh Hasina"
 },
-"ens": "Former Bangladesh prime minister Sheikh Hasina is set to return from India on Monday, December 28, 2026, via the Petrapol-Benapol land border. Chief prosecutor Mohammad Aminul Islam of the International Crimes Tribunal warned that she will be arrested immediately if she enters illegally. Security has been tightened, and all train services on Padma Bridge were cancelled until December 31."
+"ens": "Former Bangladesh prime minister Sheikh Hasina is set to return from India on Monday, December 28, 2026, via the Petrapol-Benapol land border. Chief prosecutor Mohammad Aminul Islam of the International Crimes Tribunal warned that she will be arrested immediately if she enters illegally. Security has been tightened, and all train services on Padma Bridge were cancelled until December 31.",
+"tags": [
+"SheikhHasina",
+"Bangladesh",
+"Dhaka",
+"Tribunal",
+"AwamiLeague",
+"ಬಾಂಗ್ಲಾದೇಶ"
+]
 },
 {
 "id": "20261227-1446-69ab71",
@@ -10354,7 +10433,15 @@
 "h": 1344,
 "of": "Mohammed Shami"
 },
-"ens": "Indian fast bowler Mohammad Shami joined the Rashtriya Lok Dal (RLD) party on Sunday in his native village Sahaspur Alinagar in Amroha, Uttar Pradesh. He joined in the presence of party president and Union minister Jayant Chaudhry. It is not yet disclosed which constituency he will contest from in the upcoming 2027 Uttar Pradesh assembly elections."
+"ens": "Indian fast bowler Mohammad Shami joined the Rashtriya Lok Dal (RLD) party on Sunday in his native village Sahaspur Alinagar in Amroha, Uttar Pradesh. He joined in the presence of party president and Union minister Jayant Chaudhry. It is not yet disclosed which constituency he will contest from in the upcoming 2027 Uttar Pradesh assembly elections.",
+"tags": [
+"MohammedShami",
+"RLD",
+"Amroha",
+"UttarPradesh",
+"JayantChaudhary",
+"ಕ್ರಿಕೆಟ್"
+]
 },
 {
 "id": "20261227-1349-9da848",
@@ -10414,7 +10501,15 @@
 "h": 720,
 "of": "Aluva"
 },
-"ens": "Police raided a rented house at Muttam near Aluva in Ernakulam district on Sunday morning and arrested four men for running a prostitution racket under the guise of a Christmas-New Year party. Around 50 people attended the event; women were allegedly forced into prostitution for money. No drugs were found, but four mobile phones and ₹12,500 cash were seized."
+"ens": "Police raided a rented house at Muttam near Aluva in Ernakulam district on Sunday morning and arrested four men for running a prostitution racket under the guise of a Christmas-New Year party. Around 50 people attended the event; women were allegedly forced into prostitution for money. No drugs were found, but four mobile phones and ₹12,500 cash were seized.",
+"tags": [
+"Aluva",
+"Kerala",
+"Prostitution",
+"PoliceRaid",
+"Ernakulam",
+"ಕೊಚ್ಚಿ"
+]
 },
 {
 "id": "20261227-1349-5da28c",
@@ -10480,7 +10575,15 @@
 "h": 1696,
 "of": "Rachin Ravindra"
 },
-"ens": "On the second day of the Boxing Day Test in Melbourne, Australia were all out for 228 in their first innings, with captain Pat Cummins top-scoring with 58. New Zealand finished the day at 109 for 3, with Rachin Ravindra taking four wickets. New Zealand lead the series 1-0 after winning in Adelaide."
+"ens": "On the second day of the Boxing Day Test in Melbourne, Australia were all out for 228 in their first innings, with captain Pat Cummins top-scoring with 58. New Zealand finished the day at 109 for 3, with Rachin Ravindra taking four wickets. New Zealand lead the series 1-0 after winning in Adelaide.",
+"tags": [
+"BoxingDayTest",
+"Australia",
+"NewZealand",
+"Melbourne",
+"Cricket",
+"PatCummins"
+]
 },
 {
 "id": "20261227-1349-57cb11",
@@ -10570,7 +10673,15 @@
 "h": 1198,
 "of": "Virat Kohli"
 },
-"ens": "Virat Kohli expressed anger on social media on Sunday after fans surrounded his car during a family trip in Kabini, Karnataka. Fans stopped the vehicle, hung onto it, and banged on the windows while his wife Anushka Sharma and children Vamika and Akaay were inside. Kohli said the children were scared and asked for privacy and safety for his family."
+"ens": "Virat Kohli expressed anger on social media on Sunday after fans surrounded his car during a family trip in Kabini, Karnataka. Fans stopped the vehicle, hung onto it, and banged on the windows while his wife Anushka Sharma and children Vamika and Akaay were inside. Kohli said the children were scared and asked for privacy and safety for his family.",
+"tags": [
+"ViratKohli",
+"Kabini",
+"Karnataka",
+"AnushkaSharma",
+"Privacy",
+"ಬೆಂಗಳೂರು"
+]
 },
 {
 "id": "20261227-1348-e31dc3",
@@ -10620,7 +10731,15 @@
 "Monkey fever alert in Karnataka: 54-year-old woman dies in Malenadu"
 ],
 "img_tried": 1,
-"ens": "A 54-year-old woman from Sagar in Karnataka died from suspected Kyasanur Forest Disease (monkey fever/KFD), and 26 KFD cases have been reported in Shivamogga district. The disease spreads through infected ticks and can cause severe bleeding complications. Health authorities have advised people working in forest or scrub areas to take precautions against tick bites."
+"ens": "A 54-year-old woman from Sagar in Karnataka died from suspected Kyasanur Forest Disease (monkey fever/KFD), and 26 KFD cases have been reported in Shivamogga district. The disease spreads through infected ticks and can cause severe bleeding complications. Health authorities have advised people working in forest or scrub areas to take precautions against tick bites.",
+"tags": [
+"KyasanurForestDisease",
+"MonkeyFever",
+"Shivamogga",
+"Sagar",
+"Karnataka",
+"ಶಿವಮೊಗ್ಗ"
+]
 },
 {
 "id": "20261227-1348-a777f6",
@@ -10680,7 +10799,15 @@
 "h": 1281,
 "of": "Uma Bharti"
 },
-"ens": "Three vehicles in the convoy of former Madhya Pradesh chief minister and senior BJP leader Uma Bharti collided near Barkheda in Raisen district on Saturday night, injuring three people. The injured included her personal security officer, an assistant, and a driver; they received first aid and were sent home. Bharti's own vehicle had already moved ahead safely."
+"ens": "Three vehicles in the convoy of former Madhya Pradesh chief minister and senior BJP leader Uma Bharti collided near Barkheda in Raisen district on Saturday night, injuring three people. The injured included her personal security officer, an assistant, and a driver; they received first aid and were sent home. Bharti's own vehicle had already moved ahead safely.",
+"tags": [
+"UmaBharti",
+"MadhyaPradesh",
+"BJP",
+"Raisen",
+"Accident",
+"ಭೋಪಾಲ್"
+]
 },
 {
 "id": "20261227-1348-27c116",
@@ -11374,7 +11501,16 @@
 "en": [
 "Bengal mine blast: Rescue operation enters 14th day, 20 still feared trapped"
 ],
-"img_tried": 1
+"img_tried": 1,
+"tags": [
+"ChinakuriColliery",
+"WestBengal",
+"CoalMineDisaster",
+"RescueOperation",
+"ECL",
+"ಪಶ್ಚಿಮಬರ್ಧಮಾನ್"
+],
+"ens": "Rescue operations entered the 14th day after a December 13 explosion at Chinakuri coal mine in West Bengal. 42 deaths are confirmed and about 20 workers are still feared trapped. The second pump to drain water was delayed."
 },
 {
 "id": "20261227-0957-4485f7",
