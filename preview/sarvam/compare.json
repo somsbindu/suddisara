@@ -1,0 +1,27 @@
+{
+ "story": {
+  "title": "Tamil Nadu all-party meeting, chaired by CM Vijay, adopts resolution against Mekedatu",
+  "source": "The Hindu",
+  "link": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-all-party-meeting-mekedatu-dam-cm-vijay-chennai/article71864177.ece"
+ },
+ "deepseek": {
+  "ok": false,
+  "secs": 32,
+  "usage": {
+   "in": 6454,
+   "out": 5356,
+   "cache_read": 0
+  },
+  "story": null
+ },
+ "sarvam": {
+  "ok": false,
+  "secs": 20,
+  "usage": {
+   "in": 3101,
+   "out": 8000,
+   "cache_read": 0
+  },
+  "story": null
+ }
+}
