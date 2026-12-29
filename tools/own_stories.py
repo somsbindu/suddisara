@@ -7,6 +7,41 @@ sys.path.insert(0, str(ROOT))
 import update_news as u
 import photos, gfx
 
+
+def _cf(names, of=""):
+    """ಸಂಪಾದಕರ ಪ್ಯಾಕೇಜ್‌ಗೆ ಕಾಮನ್ಸ್ ಕಡತದ ಹೆಸರಿನಿಂದ ಚಿತ್ರ; ಮುಕ್ತ ಪರವಾನಗಿ ಇದ್ದರೆ ಮಾತ್ರ."""
+    for name in ([names] if isinstance(names, str) else names or []):
+        try:
+            d = photos.get(photos.COMMONS, {"action": "query", "titles": "File:" + name, "prop": "imageinfo",
+                                            "iiprop": "url|extmetadata|mime", "iiurlwidth": 960})
+            pg = ((d.get("query") or {}).get("pages") or [{}])[0]
+            ii = (pg.get("imageinfo") or [None])[0]
+            if pg.get("missing") or not ii:
+                print("  ! ಕಾಮನ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲ:", name); continue
+            md = ii.get("extmetadata") or {}
+            lic = photos.clean((md.get("LicenseShortName") or {}).get("value", ""))
+            if not lic or not photos.OK_LIC.search(lic) or photos.BAD_LIC.search(lic):
+                print("  ! ಪರವಾನಗಿ ಸರಿಯಿಲ್ಲ:", name, lic); continue
+            by = photos.clean((md.get("Artist") or {}).get("value", "")) or photos.clean((md.get("Credit") or {}).get("value", ""))
+            print("  ಕಾಮನ್ಸ್ ಚಿತ್ರ:", name, lic)
+            return {"u": ii.get("thumburl") or ii["url"], "by": (by[:80] or "ಅಜ್ಞಾತ"), "lic": lic,
+                    "page": ii.get("descriptionurl", ""), "of": of}
+        except Exception as e:
+            print("  ! ಕಾಮನ್ಸ್ ದೋಷ:", name, type(e).__name__)
+    return None
+
+
+def _resolve_cf(s):
+    if s.get("img_cf"):
+        info = _cf(s.pop("img_cf"), s.pop("img_of", ""))
+        if info: s["img"] = info
+    for b in s.get("extra") or []:
+        if not isinstance(b, dict): continue
+        for t in [b] + [x for x in (b.get("tl") or []) + (b.get("cols") or []) if isinstance(x, dict)]:
+            if t.get("cf"):
+                info = _cf(t.pop("cf"), t.get("cap", ""))
+                if info: t["im"] = {k: info[k] for k in ("u", "by", "lic", "page")}
+
 GFX_IDS = [x for x in os.environ.get("GFX_IDS", "").split(",") if x.strip()]
 if GFX_IDS:
     # ಸಂಪಾದಕರು ಕೇಳಿದ ಸುದ್ದಿಗಳಿಗೆ ಮಾತ್ರ ಗ್ರಾಫಿಕ್ (ದಿನದ ಮಿತಿ ಮೀರಿ, ಅವರ ಒಪ್ಪಿಗೆಯಂತೆ)
@@ -60,6 +95,7 @@ for it in items:
         if slug: en.append(slug)
     s["en"] = en[:8]
     s.pop("mine", None)
+    _resolve_cf(s)
     news["stories"] = [x for x in news["stories"] if x["id"] not in it.get("replace", [])]
     for o in old: print("  - ತೆಗೆದದ್ದು:", o["id"], o["t"][:70])
     new.append(s)

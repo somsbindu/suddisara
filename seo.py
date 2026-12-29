@@ -182,8 +182,29 @@ def story_page(s):
         elif not p.startswith("!img "):
             h.append(f"<h2>{e(p[3:])}</h2>" if p.startswith("## ") else f"<p>{e(p)}</p>")
     for b in s.get("extra") or []:
-        if isinstance(b, dict) and b.get("box"):
-            h.append(f'<div class="box"><b>{e(b["box"])}</b><ul>' + "".join(f"<li>{e(x)}</li>" for x in b.get("items") or [] if isinstance(x, str)) + "</ul></div>")
+        if not isinstance(b, dict):
+            continue
+        S = lambda xs: [x for x in xs or [] if isinstance(x, str)]
+        if b.get("box"):
+            h.append(f'<div class="box"><b>{e(b["box"])}</b><ul>' + "".join(f"<li>{e(x)}</li>" for x in S(b.get("items"))) + "</ul></div>")
+        elif b.get("h"):
+            h.append(f"<h2>{e(b['h'])}</h2>")
+        elif b.get("p"):
+            h.append(f"<p>{e(b['p'])}</p>")
+        elif b.get("bx"):
+            h.append(f'<div class="box"><b>{e(b["bx"])}</b>' + "".join(f"<p>{e(x)}</p>" for x in S(b.get("p"))) + ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in S(b.get("ul"))) + "</ul>" if b.get("ul") else "") + "</div>")
+        elif b.get("stats"):
+            h.append(f'<div class="box"><b>{e(b.get("t") or "")}</b><ul>' + "".join(f"<li>{e(x[0])}: {e(x[1])}</li>" for x in b["stats"] if isinstance(x, list) and len(x) == 2) + "</ul></div>")
+        elif b.get("cols"):
+            h.append(f'<div class="box"><b>{e(b.get("t") or "")}</b>' + "".join(f"<p><b>{e(c.get('h') or '')}</b></p><ul>" + "".join(f"<li>{e(x)}</li>" for x in S(c.get("ul"))) + "</ul>" for c in b["cols"] if isinstance(c, dict)) + "</div>")
+        elif b.get("tl"):
+            h.append("<ul>" + "".join(f"<li><b>{e(x.get('y') or '')}: {e(x.get('h') or '')}</b> {e(x.get('p') or '')}</li>" for x in b["tl"] if isinstance(x, dict)) + "</ul>")
+        elif b.get("tbl"):
+            h.append("<table>" + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in b["tbl"] if isinstance(r, list)) + "</table>")
+        elif b.get("qa"):
+            h.append("".join(f"<p><b>{e(x.get('q') or '')}</b><br>{e(x.get('a') or '')}</p>" for x in b["qa"] if isinstance(x, dict)))
+        elif b.get("src"):
+            h.append(f'<p class="src">{e(b["src"])}</p>')
     pts = [p for p in (s.get("pts") or []) if isinstance(p, str)]
     if pts:
         h.append('<div class="box"><b>ಮುಖ್ಯಾಂಶಗಳು</b><ul>' + "".join(f"<li>{e(p)}</li>" for p in pts) + "</ul></div>")
