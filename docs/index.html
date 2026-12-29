@@ -413,7 +413,28 @@ header,.strip,.mast{background:var(--bg)}
 .bfig{margin:18px 0}.bfig img{display:block;width:100%;height:auto;border-radius:6px}.bfig figcaption{font-size:13px;color:#6b7280;margin-top:4px}
 .embw{position:relative;width:100%;aspect-ratio:14/9;min-height:460px;margin:14px 0;border-radius:8px;overflow:hidden;background:#0d1b2a}.embw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ph.full img{aspect-ratio:auto;height:auto;object-fit:contain}
-.embc{display:block;position:relative;margin:14px 0;border-radius:8px;overflow:hidden;background:#0d1b2a;text-decoration:none}.embc img{display:block;width:100%;height:auto}.embt{color:#fff;font-size:28px;font-weight:700;padding:80px 24px;text-align:center}.embb{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#f59e0b;color:#0d1b2a;font-weight:700;padding:10px 22px;border-radius:999px;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}.embc:hover .embb{background:#fbbf24}.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.subnav a{padding:6px 16px 4px;border-radius:99px;background:#e8edf4;color:#0d1b2a;font:700 15px var(--h);text-decoration:none}.subnav a:hover{background:#dbe4f1}.subnav a[aria-current]{background:#0d1b2a;color:#f5a623}.ecdash{border:1px dashed #9fb2cc;border-radius:10px;padding:18px 20px;margin:0 0 20px;background:#f7f9fc}.ecdash h3{margin:0 0 6px;font:700 19px var(--h);color:#0d1b2a}.ecdash p{margin:0;color:#4a5a70}</style>
+.embc{display:block;position:relative;margin:14px 0;border-radius:8px;overflow:hidden;background:#0d1b2a;text-decoration:none}.embc img{display:block;width:100%;height:auto}.embt{color:#fff;font-size:28px;font-weight:700;padding:80px 24px;text-align:center}.embb{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#f59e0b;color:#0d1b2a;font-weight:700;padding:10px 22px;border-radius:999px;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}.embc:hover .embb{background:#fbbf24}.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.subnav a{padding:6px 16px 4px;border-radius:99px;background:#e8edf4;color:#0d1b2a;font:700 15px var(--h);text-decoration:none}.subnav a:hover{background:#dbe4f1}.subnav a[aria-current]{background:#0d1b2a;color:#f5a623}.ecdash{border:1px dashed #9fb2cc;border-radius:10px;padding:18px 20px;margin:0 0 20px;background:#f7f9fc}.ecdash h3{margin:0 0 6px;font:700 19px var(--h);color:#0d1b2a}.ecdash p{margin:0;color:#4a5a70}
+.ecbox{margin:0 0 24px}
+.echd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.echd h3{margin:0;font:700 21px var(--h);color:#0d1b2a}
+.ecsel{font-size:14px;color:#4a5a70}.ecsel select{font:inherit;padding:3px 6px;border:1px solid #c5d0de;border-radius:6px}
+.ectime{margin:6px 0 2px;font-size:14px;color:#4a5a70}
+.eccau{margin:0 0 14px;font-size:14px;color:#8a4b00;background:#fff6e6;border-left:3px solid #f5a623;padding:8px 10px;border-radius:4px}
+.ectop{background:#0d1b2a;color:#fff;border-radius:10px;padding:14px 18px;margin:0 0 18px}
+.ectop h3{margin:0 0 8px;font:700 18px var(--h);color:#f5a623}.ectop ol{margin:0;padding-left:20px}.ectop li{margin:4px 0;line-height:1.5}
+.ech{margin:20px 0 8px;font:700 18px var(--h);color:#0d1b2a;border-bottom:2px solid #f5a623;padding-bottom:4px}
+.ecwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #dbe3ee;border-radius:8px}
+.ect{border-collapse:collapse;width:100%;min-width:860px;font-size:14px;background:#fff}
+.ect th,.ect td{padding:8px 10px;border-bottom:1px solid #e8eef5;text-align:right;vertical-align:top;white-space:nowrap}
+.ect thead th{background:#eef3f9;color:#0d1b2a;font-weight:700;position:sticky;top:0}
+.ect th[scope=row]{text-align:left;white-space:normal;min-width:200px;font-weight:600;color:#1b2a3d;position:sticky;left:0;background:#fff}
+.ect thead th:first-child{text-align:left;left:0;z-index:1}
+.ect small{display:block;font-size:11.5px;color:#8a97a8;font-weight:400}
+.ect td.eclow{background:#e7f6ec;color:#146c2e;font-weight:700}
+.ect td.ecna{color:#a0aab8;font-size:12.5px}
+.ect td.eclowc b{color:#146c2e}.ect td.ecsave{color:#0d1b2a;font-weight:600}
+.ecnote{font-size:13.5px;color:#4a5a70;margin:8px 0}
+</style>
 </head>
 <body>
 <header>
@@ -433,12 +454,19 @@ const SN=Object.fromEntries(SECS);
 const VAN=[["vanijya","ವಾಣಿಜ್ಯ ಸುದ್ದಿ"],["ecommerce","ಇ-ಕಾಮನ್"],["tech","ಟೆಕ್"],["automobile","ಗ್ಯಾರೇಜ್"]];const VANK=VAN.map(x=>x[0]);
 function subnav(k){return `<nav class="subnav" aria-label="ವಾಣಿಜ್ಯ ಉಪವಿಭಾಗಗಳು">${VAN.map(([v,n])=>`<a href="#${v}" ${v===k?'aria-current="page"':""}>${esc(n)}</a>`).join("")}</nav>`}
 const ecDash=()=>`<div class="ecdash"><h3>ಇ-ಕಾಮನ್ ದರ ಹೋಲಿಕೆ</h3><p>ಪ್ರಮುಖ ಇ-ಕಾಮರ್ಸ್ ವೇದಿಕೆಗಳಲ್ಲಿನ ದರಗಳ ಹೋಲಿಕೆ ಇಲ್ಲಿ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.</p></div>`;
+let ecI=0;
+function ecView(){const eds=ec.editions||[];if(!eds.length)return ecDash();const e=eds[Math.min(ecI,eds.length-1)];
+const cell=(p,st,low)=>p?`<td class="${low.s.includes(st)?"eclow":""}">${esc(p[0])}${p[1]?`<small>MRP ${esc(p[1])}</small>`:""}</td>`:`<td class="ecna">ಲಭ್ಯವಿಲ್ಲ</td>`;
+const top=`<div class="ectop"><h3>ಅತ್ಯುತ್ತಮ 5 ಉಳಿತಾಯ</h3><ol>${e.top.map(t=>{const i=t.indexOf(": ");return i>0?`<li><b>${esc(t.slice(0,i))}</b>: ${esc(t.slice(i+2))}</li>`:`<li>${esc(t)}</li>`}).join("")}</ol></div>`;
+const cats=e.cats.map(c=>`<h3 class="ech">${esc(c.h)}</h3>`+(c.rows.length?`<div class="ecwrap"><table class="ect"><thead><tr><th>ವಸ್ತು</th>${e.stores.map(x=>`<th>${esc(x)}</th>`).join("")}<th>ಅತಿ ಕಡಿಮೆ</th><th>ಉಳಿತಾಯ</th></tr></thead><tbody>${c.rows.map(r=>`<tr><th scope="row">${esc(r.n)}</th>${r.p.map((p,j)=>cell(p,e.stores[j],r.low)).join("")}<td class="eclowc"><b>${esc(r.low.v)}</b><small>${esc(r.low.s.join(", "))}</small></td><td class="ecsave">${esc(r.save)}</td></tr>`).join("")}</tbody></table></div>`:"")+(c.note?`<p class="ecnote">${esc(c.note)}</p>`:"")).join("");
+const sel=eds.length>1?`<label class="ecsel">ಹಿಂದಿನ ದಿನಗಳು: <select onchange="ecI=+this.value;render()">${eds.map((x,j)=>`<option value="${j}"${j===ecI?" selected":""}>${esc(x.label)}</option>`).join("")}</select></label>`:"";
+return `<div class="ecbox"><div class="echd"><h3>${esc(e.title)} · ${esc(e.label)}</h3>${sel}</div><p class="ectime">ದರ ಪರಿಶೀಲಿಸಿದ ಸಮಯ: ${esc(e.checked)}</p><p class="eccau">${esc(e.caution)}</p>${top}${cats}${e.notes.map(n=>`<p class="ecnote">${esc(n)}</p>`).join("")}</div>`}
 const MON=["ಜನವರಿ","ಫೆಬ್ರುವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"];
 const DAY=["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ","ಬುಧವಾರ","ಗುರುವಾರ","ಶುಕ್ರವಾರ","ಶನಿವಾರ"];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const unq=v=>String(v??"").replace(/\\+(["'])/g,"$1"); // ಮಾದರಿ ಕೆಲವೊಮ್ಮೆ \" ಎಂದು ಬರೆಯುತ್ತದೆ
-let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},ss={updated:null,editions:[]},rr={updated:null,posts:[]},cj={updated:null,editions:[]},query="";
+let data={updated:null,stories:[]},pk={updated:null,packages:[]},pod={updated:null,episodes:[]},vid={updated:null,videos:[]},ss={updated:null,editions:[]},rr={updated:null,posts:[]},ec={updated:null,editions:[]},cj={updated:null,editions:[]},query="";
 
 const ist=d=>{const p={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",weekday:"short",hourCycle:"h23"}).formatToParts(d))p[x.type]=x.value;return p};
 const WK={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
@@ -520,7 +548,7 @@ function cjEd(e,eds){const row=r=>`<article class="cjr"><div class="evd">${esc(r
 function cjEds(){return (cj.editions||[]).filter(e=>e&&Array.isArray(e.langs))}
 function cjPage(id){const eds=cjEds(),e=eds.find(x=>x.id===id)||eds[0];return listPage(esc(SN.cinema),"ಸಿನಿಮಾ ಬಿಡುಗಡೆ, ವಿಮರ್ಶೆ, ಒಟಿಟಿ",e?cjEd(e,eds):"","ಸಂಚಿಕೆ ಲಭ್ಯವಿಲ್ಲ.")}
 function section(k){const l=sorted().filter(s=>s.sec===k);const eds=k==="cinema"?cjEds():[];
-  const vt=VANK.includes(k);return listPage(vt&&k!=="vanijya"?`ವಾಣಿಜ್ಯ · ${esc(SN[k])}`:esc(SN[k]),`${l.length} ಸುದ್ದಿಗಳು`,(vt?subnav(k):"")+(k==="ecommerce"?ecDash():"")+(eds.length?cjEd(eds[0],eds)+(l.length?`<h3 class="cjmore">ಚಿತ್ರ ಜಗಲಿ ಸುದ್ದಿಗಳು</h3>`:""):"")+items(l),"ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.")}
+  const vt=VANK.includes(k);return listPage(vt&&k!=="vanijya"?`ವಾಣಿಜ್ಯ · ${esc(SN[k])}`:esc(SN[k]),`${l.length} ಸುದ್ದಿಗಳು`,(vt?subnav(k):"")+(k==="ecommerce"?ecView():"")+(eds.length?cjEd(eds[0],eds)+(l.length?`<h3 class="cjmore">ಚಿತ್ರ ಜಗಲಿ ಸುದ್ದಿಗಳು</h3>`:""):"")+items(l),"ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ಸುದ್ದಿ ಇಲ್ಲ.")}
 function twoPage(){const l=two();return listPage("ದ್ವಿನೋಟ","ವಿವಾದದ ಸುದ್ದಿಗಳಲ್ಲಿ ಎರಡೂ ಕಡೆಯ ವಾದ ಅಕ್ಕಪಕ್ಕ",grid(l),"ಸದ್ಯ ಇಂಥ ಸುದ್ದಿ ಇಲ್ಲ.")}
 function tagPage(t){const tl=t.toLowerCase();const l=sorted().filter(s=>(s.tags||[]).some(x=>x.toLowerCase()===tl));return listPage(`#${esc(t)}`,`${l.length} ಸುದ್ದಿಗಳು`,items(l),"ಈ ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್‌ನ ಸುದ್ದಿ ಸದ್ಯ ಇಲ್ಲ.")} function results(q){const ql=q.replace(/^#/,"").toLowerCase();const l=sorted().filter(s=>(s.t+" "+s.body.join(" ")+" "+s.dl+" "+(s.tags||[]).join(" ")+" "+(s.ens||"")).toLowerCase().includes(ql));return listPage(`“${esc(q)}”`,`${l.length} ಫಲಿತಾಂಶಗಳು`,items(l),"ಯಾವುದೇ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ.")}
 
@@ -660,13 +688,14 @@ function render(){
 
 function playing(){return [...document.querySelectorAll("audio,video")].some(a=>!a.paused)}
 async function loadCj(){try{const r=await fetch("chitra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===cj.updated)return false;cj=d;return true}catch(e){return false}}
+async function loadEc(){try{const r=await fetch("ecommon.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===ec.updated)return false;ec=d;return true}catch(e){return false}}
 async function loadRr(){try{const r=await fetch("railu.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===rr.updated)return false;rr=d;return true}catch(e){return false}}
 async function loadSs(){try{const r=await fetch("sanskriti.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===ss.updated)return false;ss=d;return true}catch(e){return false}}
 async function loadVid(){try{const r=await fetch("videos.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===vid.updated)return false;vid=d;return true}catch(e){return false}}
 async function loadPod(){try{const r=await fetch("podcast.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pod.updated)return false;pod=d;return true}catch(e){return false}}
 async function loadPk(){try{const r=await fetch("samagra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pk.updated)return false;pk=d;return true}catch(e){return false}}
 async function load(first){
-  const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs())|(await loadRr())|(await loadCj());
+  const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs())|(await loadRr())|(await loadCj())|(await loadEc());
   try{
     const r=await fetch("news.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
     const d=await r.json();for(const s of d.stories){s.t=unq(s.t);s.body=s.body.map(unq);if(s.keys)s.keys=s.keys.map(unq);for(const k of["lead","why","said","next"])if(s[k])s[k]=unq(s[k])}const changed=d.updated!==data.updated;
