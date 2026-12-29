@@ -72,7 +72,7 @@ def _img_of(s):
     """(url, credit) — ಫೈಲ್ ಅಳಿಸಿಹೋಗಿದ್ದರೆ ಖಾಲಿ."""
     pc = s.get("pic")  # ಸಂಪಾದಕರು ಕಳಿಸಿದ ಚಿತ್ರ ಮೊದಲು
     if isinstance(pc, dict) and str(pc.get("u", "")).startswith("p/") and (DOCS / pc["u"]).exists():
-        return pc["u"], f"ಚಿತ್ರ: {pc.get('credit', '')}".strip()
+        return pc["u"], (pc.get("cap") or f"ಚಿತ್ರ: {pc.get('credit', '')}").strip()
     im = s.get("img")
     if isinstance(im, dict) and im.get("u"):
         u = im["u"]
