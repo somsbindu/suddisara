@@ -409,7 +409,7 @@ def _words(t: str) -> set[str]:
 def already_covered(group: list[dict], stories: list[dict]) -> bool:
     """ಈ ಗುಂಪಿನ ಇಂಗ್ಲಿಷ್ ತಲೆಬರಹ ಕಳೆದ 24 ಗಂಟೆಯಲ್ಲಿ ಬರೆದ ಸುದ್ದಿಯ ಮೂಲ ತಲೆಬರಹಕ್ಕೆ ತುಂಬಾ ಹೋಲಿದರೆ True."""
     day = (datetime.now(IST) - timedelta(hours=24)).isoformat()
-    olds = [_words(t) for st in stories if st.get("at", "") >= day for t in st.get("en", [])]
+    olds = [_words(t) for st in stories if st.get("at", "") >= day for t in (st.get("en") or ([st["ens"][:200]] if st.get("ens") else []))]  # ಸಂಪಾದಕರ ಸುದ್ದಿಗೆ "en" ಇಲ್ಲ: ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶದಿಂದ ಹೋಲಿಕೆ
     for c in group:
         a = _words(c["title"])
         for b in olds:
@@ -930,7 +930,7 @@ def main() -> int:
     new_stories = []
     views_tried = 0
     if cands:
-        picks = pick_stories(cands, [s["t"] + (f" ({s['en'][0]})" if s.get("en") else "") for s in news["stories"]])
+        picks = pick_stories(cands, [s["t"] + (f" ({s['en'][0]})" if s.get("en") else (f" ({s['ens'][:140]})" if s.get("ens") else "")) for s in news["stories"]])
         if picks is None:
             note_error("ಸುದ್ದಿ ಆರಿಸುವ ಕರೆ ವಿಫಲ; ತಲೆಬರಹಗಳನ್ನು ಮುಂದಿನ ಓಟಕ್ಕೆ ಉಳಿಸಲಾಗಿದೆ.")
         print(f"ಆರಿಸಿದ ಸುದ್ದಿಗಳು: {len(picks or [])}")
