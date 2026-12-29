@@ -13,4 +13,5 @@ jobs:
             echo "TXT: $(dig +short TXT suddisara.com @$S | sed 's/google-site-verification=.*/google-site-verification=(ಇದೆ)/' | tr '\n' ' ')"
             echo "A: $(dig +short A suddisara.com @$S | sort | tr '\n' ' ')"
             echo "www: $(dig +short CNAME www.suddisara.com @$S | tr '\n' ' ')"
+            echo "jobs CNAME: $(dig +short CNAME jobs.suddisara.com @$S | tr '\n' ' ') A: $(dig +short A jobs.suddisara.com @$S | tr '\n' ' ')"
           done
