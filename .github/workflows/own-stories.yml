@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -37,11 +37,30 @@ jobs:
           SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
           SUDDI_MODEL: deepseek/deepseek-v4-pro
         run: python tools/own_stories.py
-      - run: |
-          python seo.py || echo "SEO ಹಂತ ಬಿಡಲಾಗಿದೆ"
+      - env:
+          OWN_FILE: ${{ inputs.file }}
+          GFX_IDS: ${{ inputs.gfx_ids }}
+        run: |
+          # ಓಟದ ನಡುವೆ ಬೇರೆ ಬದಲಾವಣೆ ಬಂದು push ತಿಕ್ಕಾಟವಾದರೆ: ಈ ಓಟದ ಸುದ್ದಿಗಳನ್ನು ಹೊಸ main ಮೇಲೆ ಮತ್ತೆ ಸೇರಿಸಿ 3 ಬಾರಿ ಯತ್ನಿಸುತ್ತದೆ
           git config user.name "suddisara-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/news.json docs/g state/seen.json docs/samagra.json
-          git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/robots.txt state/archive 2>/dev/null || true
-          if git diff --cached --quiet; then echo "ಬದಲಾವಣೆ ಇಲ್ಲ"; else
-            git commit -m "ಸಂಪಾದಕರ ಸುದ್ದಿ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"; git pull --rebase; git push; fi
+          stage() {
+            python seo.py || echo "SEO ಹಂತ ಬಿಡಲಾಗಿದೆ"
+            git add docs/news.json docs/g state/seen.json docs/samagra.json
+            git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/robots.txt state/archive 2>/dev/null || true
+          }
+          stage
+          if git diff --cached --quiet; then echo "ಬದಲಾವಣೆ ಇಲ್ಲ"; exit 0; fi
+          python tools/own_retry.py save
+          git commit -q -m "ಸಂಪಾದಕರ ಸುದ್ದಿ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M')"
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then exit 0; fi
+            echo "push ತಿಕ್ಕಾಟ, ಮತ್ತೆ ಯತ್ನ $i"
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            python tools/own_retry.py apply
+            stage
+            git diff --cached --quiet && exit 0
+            git commit -q -m "ಸಂಪಾದಕರ ಸುದ್ದಿ $(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M') (ಮರುಯತ್ನ)"
+          done
+          exit 1
