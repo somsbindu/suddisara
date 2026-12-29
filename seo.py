@@ -192,7 +192,7 @@ def story_page(s):
         elif b.get("p"):
             h.append(f"<p>{e(b['p'])}</p>")
         elif b.get("bx"):
-            h.append(f'<div class="box"><b>{e(b["bx"])}</b>' + "".join(f"<p>{e(x)}</p>" for x in S(b.get("p"))) + ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in S(b.get("ul"))) + "</ul>" if b.get("ul") else "") + "</div>")
+            h.append(f'<div class="box"><b>{e(b["bx"])}</b>' + "".join(f"<p>{e(x)}</p>" for x in S(b.get("ps"))) + ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in S(b.get("ul"))) + "</ul>" if b.get("ul") else "") + "</div>")
         elif b.get("stats"):
             h.append(f'<div class="box"><b>{e(b.get("t") or "")}</b><ul>' + "".join(f"<li>{e(x[0])}: {e(x[1])}</li>" for x in b["stats"] if isinstance(x, list) and len(x) == 2) + "</ul></div>")
         elif b.get("cols"):

@@ -23,6 +23,7 @@ def _cf(names, of=""):
             if not lic or not photos.OK_LIC.search(lic) or photos.BAD_LIC.search(lic):
                 print("  ! ಪರವಾನಗಿ ಸರಿಯಿಲ್ಲ:", name, lic); continue
             by = photos.clean((md.get("Artist") or {}).get("value", "")) or photos.clean((md.get("Credit") or {}).get("value", ""))
+            if re.match(r"(?i)unknown author|desconhecido|unknown", by): by = "ಅಜ್ಞಾತ"
             print("  ಕಾಮನ್ಸ್ ಚಿತ್ರ:", name, lic)
             return {"u": ii.get("thumburl") or ii["url"], "by": (by[:80] or "ಅಜ್ಞಾತ"), "lic": lic,
                     "page": ii.get("descriptionurl", ""), "of": of}

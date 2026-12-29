@@ -15608,7 +15608,7 @@
 "own": true,
 "img": {
 "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/USS_Maine_ACR-1_in_Havana_harbor_before_explosion_1898.jpg/960px-USS_Maine_ACR-1_in_Havana_harbor_before_explosion_1898.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Unknown author Unknown author",
+"by": "ಅಜ್ಞಾತ",
 "lic": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:USS_Maine_ACR-1_in_Havana_harbor_before_explosion_1898.jpg",
 "of": "ಹವಾನಾ ಬಂದರಿನಲ್ಲಿ ಅಮೆರಿಕದ ಯುದ್ಧನೌಕೆ ಯುಎಸ್‌ಎಸ್ ಮೇನ್, 1898"
@@ -15686,7 +15686,7 @@
 "cap": "ಹವಾನಾ ಬಂದರಿನಲ್ಲಿ ಯುಎಸ್‌ಎಸ್ ಮೇನ್ ಯುದ್ಧನೌಕೆಯ ಅವಶೇಷ, 1898",
 "im": {
 "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Wreck_of_the_U.S.S._Maine%2C_ca._1898_-_NARA_-_512929.jpg/960px-Wreck_of_the_U.S.S._Maine%2C_ca._1898_-_NARA_-_512929.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Unknown author Unknown author or not provided",
+"by": "ಅಜ್ಞಾತ",
 "lic": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Wreck_of_the_U.S.S._Maine,_ca._1898_-_NARA_-_512929.jpg"
 }
@@ -15710,7 +15710,7 @@
 "cap": "ಫಿಡೆಲ್ ಕ್ಯಾಸ್ಟ್ರೊ, 1959",
 "im": {
 "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Fidel_Castro%27s_entry_into_Havana%2C_1959.jpg/960px-Fidel_Castro%27s_entry_into_Havana%2C_1959.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-"by": "Desconhecido",
+"by": "ಅಜ್ಞಾತ",
 "lic": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Fidel_Castro%27s_entry_into_Havana,_1959.jpg"
 }
@@ -15784,15 +15784,15 @@
 "bx": "ಕ್ಯೂಬಾ: ಒಂದು ಕಿರು ಪರಿಚಯ",
 "lb": "ಬಾಕ್ಸ್ – 3",
 "cap": "ಕ್ಯೂಬಾ ಧ್ವಜ",
-"p": [
-"ಕ್ಯೂಬಾ ಗಣರಾಜ್ಯ: ಕೆರಿಬಿಯನ್ ಪ್ರದೇಶದ ದ್ವೀಪರಾಷ್ಟ್ರ"
-],
 "im": {
 "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Cuba.svg/960px-Flag_of_Cuba.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
 "by": "Miguel Teurbe Tolón and Narciso López",
 "lic": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg"
-}
+},
+"ps": [
+"ಕ್ಯೂಬಾ ಗಣರಾಜ್ಯ: ಕೆರಿಬಿಯನ್ ಪ್ರದೇಶದ ದ್ವೀಪರಾಷ್ಟ್ರ"
+]
 },
 {
 "tbl": [
@@ -15895,7 +15895,7 @@
 {
 "bx": "ಭಾರತದ ನಿಲುವೇನು?",
 "lb": "ಬಾಕ್ಸ್ – 5",
-"p": [
+"ps": [
 "ಅಮೆರಿಕ-ಕ್ಯೂಬಾ ನಡುವಿನ ಬೆಳವಣಿಗೆಗಳ ಬಗ್ಗೆ ಭಾರತ ತೀವ್ರ ಕಳವಳ ವ್ಯಕ್ತಪಡಿಸಿದೆ. ಪ್ರಾದೇಶಿಕ ಶಾಂತಿ ಮತ್ತು ಸ್ಥಿರತೆಯ ಮೇಲೆ ಸಂಘರ್ಷ ಗಂಭೀರ ಪರಿಣಾಮ ಬೀರಬಹುದೆಂದು ವಿದೇಶಾಂಗ ಸಚಿವಾಲಯ ತಿಳಿಸಿದೆ.",
 "ಸಂಯಮ ಪಾಲನೆ, ರಾಷ್ಟ್ರಗಳ ಸಾರ್ವಭೌಮತ್ವ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಸಮಗ್ರತೆಗೆ ಗೌರವ ಹಾಗೂ ರಾಜತಾಂತ್ರಿಕ ಮಾತುಕತೆಯ ಮೂಲಕ ಸಮಸ್ಯೆ ಪರಿಹರಿಸಿಕೊಳ್ಳುವಂತೆ ಭಾರತ ಕರೆ ನೀಡಿದೆ. ಅಮೆರಿಕದ ಸೇನಾ ಕ್ರಮವನ್ನು ಭಾರತ ನೇರವಾಗಿ ಖಂಡಿಸಿಲ್ಲ."
 ]
