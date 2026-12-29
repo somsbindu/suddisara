@@ -20,7 +20,7 @@ if GFX_IDS:
     c = state.setdefault("gfx", {})
     if c.get("date") != today:
         c.clear(); c.update({"date": today, "n": 0})
-    room = max(0, gfx.PER_DAY - c["n"])
+    room = 0 if gfx.low(state) else max(0, gfx.PER_DAY - c["n"])
     want = [s for s in news["stories"] if s["id"] in GFX_IDS and not s.get("gfx") and not s.get("pic")][:room]
     print("ಮಿತಿ:", gfx.PER_DAY, "ಬಳಸಿದ್ದು:", c["n"], "ಈಗ ಮಾಡುವುದು:", len(want))
     with ThreadPoolExecutor(max_workers=4) as ex:
@@ -33,9 +33,10 @@ if GFX_IDS:
             s["gfx"] = f"g/{s['id']}.{ext}"
             c["n"] += 1
             print("  ✓ ಗ್ರಾಫಿಕ್:", s["id"], s["t"][:50])
+    gfx.remember(state)
     u.save_json(u.NEWS_FILE, news)
     u.save_json(u.SEEN_FILE, state)
-    print("ದಿನದ ಒಟ್ಟು:", c["n"])
+    print("ದಿನದ ಒಟ್ಟು:", c["n"], "ಗಾಮಾ ಉಳಿಕೆ:", state.get("gfx_left"))
     sys.exit(0)
 items = json.loads((ROOT / os.environ["OWN_FILE"]).read_text(encoding="utf-8"))
 news = u.load_json(u.NEWS_FILE, {"stories": []})

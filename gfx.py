@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "g"
 BASE = "https://public-api.gamma.app/v1.0"
 IST = timezone(timedelta(hours=5, minutes=30))
-PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "100"))  # ಸಂಪಾದಕರು "Use Gamma credits" ಎಂದರು (ಡಿ.29 11:36): ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 100 ಕಾರ್ಡ್
+PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "100"))  # ಸಂಪಾದಕರು (ಡಿ.29 2:39): "ದಿನಕ್ಕೆ ಗಾಮಾ 300 ಕ್ರೆಡಿಟ್ ಬಳಸಿ" = ಕಾರ್ಡ್‌ಗೆ 3 ಕ್ರೆಡಿಟ್, ದಿನಕ್ಕೆ 100
+FLOOR = int(os.environ.get("SUDDI_GFX_FLOOR", "300"))  # ಉಳಿಕೆ ಇದಕ್ಕಿಂತ ಕೆಳಗೆ ಬಂದರೆ ಹೊಸ ಗ್ರಾಫಿಕ್ ನಿಲ್ಲಿಸು (ಜ.11 ನವೀಕರಣದವರೆಗೆ)
+LAST_LEFT = None
 PER_RUN = int(os.environ.get("SUDDI_GFX_PER_RUN", "4"))
 RULES = ("Use ONLY the exact Kannada text given, word for word. Do not add, translate or invent any other words: "
          "no extra headings, labels, captions, footers, taglines, emojis or icons with text. "
@@ -62,6 +64,11 @@ def make(story: dict, key: str) -> bytes | None:
         if g.get("status") in ("completed", "failed"):
             break
     print(f"  ~ ಗ್ರಾಫಿಕ್: {g.get('status')} | ಕ್ರೆಡಿಟ್ {g.get('credits')}")
+    global LAST_LEFT
+    try:
+        LAST_LEFT = int((g.get("credits") or {}).get("remaining"))
+    except Exception:
+        pass
     url = g.get("exportUrl")
     if g.get("status") != "completed" or not url:
         return None
@@ -97,6 +104,8 @@ def add_graphics(new_stories: list[dict], state: dict) -> int:
     if c.get("date") != today:
         c.clear(); c.update({"date": today, "n": 0})
     room = min(PER_RUN, PER_DAY - c["n"])
+    if low(state):
+        room = 0
     if room <= 0:
         return 0
     main = next((x for x in new_stories if x.get("hot")), new_stories[0])
@@ -116,7 +125,19 @@ def add_graphics(new_stories: list[dict], state: dict) -> int:
         n += 1
         print(f"  ✓ ಗ್ರಾಫಿಕ್ ಸೇರಿಸಲಾಗಿದೆ: {s['t'][:60]} ({len(b) // 1024} KB)")
     c["n"] += n
+    remember(state)
     return n
+
+
+def low(state: dict) -> bool:
+    """ಕೊನೆಯದಾಗಿ ತಿಳಿದ ಗಾಮಾ ಉಳಿಕೆ FLOOR ಗಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ True."""
+    left = state.get("gfx_left")
+    return isinstance(left, int) and left < FLOOR
+
+
+def remember(state: dict) -> None:
+    if LAST_LEFT is not None:
+        state["gfx_left"] = LAST_LEFT
 
 
 def _safe_make(s: dict, key: str):
