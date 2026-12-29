@@ -1,29 +1,29 @@
 {
  "date": "2026-12-29",
  "label": "29 ಡಿಸೆಂಬರ್ 2026",
- "made": "2026-12-29T02:12:47+05:30",
+ "made": "2026-12-29T15:25:10+05:30",
  "weather": {
   "city": "ಬೆಂಗಳೂರು",
   "cond": "ತುಂತುರು ಮಳೆ",
-  "max": 29,
+  "max": 28,
   "min": 19,
-  "rain": 29,
+  "rain": 57,
   "src": "Open-Meteo"
  },
  "special": {
-  "kn": "ಕುವೆಂಪು ಜಯಂತಿಯನ್ನು ಆಚರಿಸಲಾಗುತ್ತದೆ.",
-  "en": "Kuvempu Jayanti is observed."
+  "kn": "ಕರ್ನಾಟಕದಲ್ಲಿ ಕುವೆಂಪು ಜಯಂತಿ ಆಚರಿಸಲಾಗುತ್ತದೆ.",
+  "en": "Kuvempu Jayanti is observed in Karnataka."
  },
  "history": [
   {
-   "year": 1170,
-   "kn": "ಥಾಮಸ್ ಬೆಕೆಟ್ ಕ್ಯಾಂಟರ್ಬರಿ ದೇವಾಲಯದಲ್ಲಿ ಕೊಲೆಯಾದರು.",
-   "en": "Thomas Becket was murdered at Canterbury Cathedral."
+   "year": 1904,
+   "kn": "1904 ರಲ್ಲಿ ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು ಜನಿಸಿದರು.",
+   "en": "Rashtrakavi Kuvempu was born in 1904."
   },
   {
-   "year": 1904,
-   "kn": "ಕನ್ನಡ ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು ಜನಿಸಿದರು.",
-   "en": "Kannada national poet Kuvempu was born."
+   "year": 1942,
+   "kn": "1942 ರಲ್ಲಿ ನಟ ರಾಜೇಶ್ ಖನ್ನಾ ಜನಿಸಿದರು.",
+   "en": "Actor Rajesh Khanna was born in 1942."
   }
  ]
 }
