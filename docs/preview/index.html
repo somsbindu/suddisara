@@ -62,7 +62,7 @@ nav.sec a:hover,nav.sec a.on{color:var(--red);background:var(--soft)}
 .fsm{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px;align-items:start}
 .fcol{display:grid;gap:16px}
 .im{position:relative;border-radius:12px;overflow:hidden;background:#f3f4f6;aspect-ratio:4/3}
-.im img{width:100%;height:100%;object-fit:cover;display:block}
+.im img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .fbig .im{aspect-ratio:auto;min-height:250px}
 .fsm .im{aspect-ratio:1/1}
 .tagr{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
@@ -209,7 +209,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const link=s=>"../#story-"+encodeURIComponent(s.id);
 const words=s=>(s.body||[]).join(" ").split(/\s+/).filter(Boolean).length;
 const rd=s=>Math.max(1,Math.round(words(s)/150))+" ನಿಮಿಷ ಓದು";
-function dt(a){const d=new Date(a);return isNaN(d)?"":d.getDate()+" "+MON[d.getMonth()]+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function dt(a){const d=new Date(a);if(isNaN(d))return"";const i=new Date(d.getTime()+330*60000);return i.getUTCDate()+" "+MON[i.getUTCMonth()]+", "+String(i.getUTCHours()).padStart(2,"0")+":"+String(i.getUTCMinutes()).padStart(2,"0")}
 function ago(a){const m=Math.round((Date.now()-new Date(a))/60000);if(isNaN(m))return"";if(m<1)return"ಈಗಷ್ಟೇ";if(m<60)return m+" ನಿಮಿಷ ಹಿಂದೆ";const h=Math.round(m/60);if(h<24)return h+" ಗಂಟೆ ಹಿಂದೆ";return Math.round(h/24)+" ದಿನ ಹಿಂದೆ"}
 function ex(s){const b=(s.body||[]).find(p=>p&&!p.startsWith("## "))||"";return b}
 function img(s){
@@ -218,7 +218,7 @@ function img(s){
  if(typeof s.gfx==="string"&&/^g\/[\w-]+\.(jpg|png)$/.test(s.gfx))return "../"+s.gfx;
  return null}
 function pic(s,tag){const u=img(s);const t=tag?`<span class="tagr">${esc(tag)}</span>`:"";
- return u?`<div class="im">${t}<img src="${esc(u)}" alt="${esc(s.t)}" loading="lazy" decoding="async"></div>`
+ return u?`<div class="im">${t}<img src="${esc(u)}" alt="${esc(s.t)}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'hcd',textContent:this.alt}))"></div>`
  :`<div class="im">${t}<div class="hcd"><span>${esc(SN[s.sec]||"ಸುದ್ದಿ")}</span>${esc(s.t)}</div></div>`}
 function by(s,small){const own=s.own;const who=own?"ಸುದ್ದಿಸಾರ ವರದಿ":"ಸುದ್ದಿಸಾರ";
  return `<div class="by"><div class="who"><span class="av">ಸು</span><span><b${own?' style="color:var(--red)"':""}>${who}</b><small>${esc(dt(s.at))}</small></span></div><span class="ar">→</span></div>`}
