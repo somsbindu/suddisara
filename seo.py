@@ -25,7 +25,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SECS = {"karnataka": "ಕರ್ನಾಟಕ", "desha": "ದೇಶ", "videsha": "ವಿದೇಶ", "vanijya": "ವಾಣಿಜ್ಯ",
         "kride": "ಕ್ರೀಡೆ", "vijnana": "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "cinema": "ಚಿತ್ರ ಜಗಲಿ", "arogya": "ಆರೋಗ್ಯ",
         "tech": "ಟೆಕ್", "automobile": "ಗ್ಯಾರೇಜ್", "ecommerce": "ಇ-ಕಾಮನ್", "vishesha": "ವಿಶೇಷ", "viral": "ವೈರಲ್"}
-KEEP_FIELDS = ("id", "sec", "at", "upd", "dl", "t", "body", "pts", "src", "links", "own", "img", "gfx", "ens", "tags", "pic", "sub", "hl", "extra", "embed")
+KEEP_FIELDS = ("id", "sec", "at", "upd", "dl", "t", "body", "pts", "src", "links", "own", "img", "gfx", "ens", "tags", "pic", "sub", "hl", "extra", "embed", "kick")
 MINE = re.compile(r"-(mail|nav|somu)\d+$")
 
 e = lambda x: html.escape(str(x or ""), quote=True)
@@ -170,6 +170,8 @@ def story_page(s):
         h.append(f'<p style="text-align:center;margin:14px 0"><a href="{e(vu)}" target="_blank" rel="noopener" style="display:inline-block;background:#f59e0b;color:#0d1b2a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none">ಪ್ರಸ್ತುತಿ ನೋಡಿ ↗</a></p>')
     if s.get("sub"):
         h.insert(2, f'<p class="m" style="font-size:18px">{e(s["sub"])}</p>')
+    if s.get("kick"):  # ಸಂಪಾದಕರ ಶೀರ್ಷಿಕೆ ಮೇಲಿನ ಸಾಲು
+        h.insert(1, f'<p class="m" style="color:#e8740c;font-weight:700;margin:6px 0 0">{e(s["kick"])}</p>')
     hl = [x for x in (s.get("hl") or []) if isinstance(x, str)]
     if hl:
         h.append('<p class="m">' + " | ".join(e(x) for x in hl) + "</p>")
