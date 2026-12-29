@@ -1,5 +1,5 @@
 """ಮುಖ್ಯ ಸುದ್ದಿಗೆ ಗಾಮಾ ಎಪಿಐಯಿಂದ ಒಂದು ಕನ್ನಡ ಗ್ರಾಫಿಕ್ (1x1, ಚಿತ್ರಗಳಿಲ್ಲ, ಕೇಸರಿ-ಕಡುನೀಲಿ).
-ಕೀ: GAMMA_KEY (GitHub ರಹಸ್ಯ SWARAS). ದಿನಕ್ಕೆ ಗರಿಷ್ಠ SUDDI_GFX_PER_DAY (ಮೂಲ 60), ಓಟಕ್ಕೆ SUDDI_GFX_PER_RUN (ಮೂಲ 4).
+ಕೀ: GAMMA_KEY (GitHub ರಹಸ್ಯ SWARAS). ದಿನಕ್ಕೆ ಗರಿಷ್ಠ SUDDI_GFX_PER_DAY (ಮೂಲ 100), ಓಟಕ್ಕೆ SUDDI_GFX_PER_RUN (ಮೂಲ 4).
 ಕಾರ್ಡ್‌ನಲ್ಲಿ ಸುದ್ದಿಯ ತಲೆಬರಹ ಮತ್ತು 3 ಮುಖ್ಯಾಂಶಗಳು ಮಾತ್ರ. ದೋಷವಾದರೆ ಸುದ್ದಿ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ."""
 import io, os, time, zipfile
 from datetime import datetime, timedelta, timezone
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "g"
 BASE = "https://public-api.gamma.app/v1.0"
 IST = timezone(timedelta(hours=5, minutes=30))
-PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "60"))  # ಸಂಪಾದಕರು "60ಕ್ಕೆ ಏರಿಸಿ" ಎಂದರು (ಡಿ.29): ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 60 ಕಾರ್ಡ್ = 180 ಕ್ರೆಡಿಟ್
+PER_DAY = int(os.environ.get("SUDDI_GFX_PER_DAY", "100"))  # ಸಂಪಾದಕರು "Use Gamma credits" ಎಂದರು (ಡಿ.29 11:36): ದಿನಕ್ಕೆ ಗರಿಷ್ಠ 100 ಕಾರ್ಡ್
 PER_RUN = int(os.environ.get("SUDDI_GFX_PER_RUN", "4"))
 RULES = ("Use ONLY the exact Kannada text given, word for word. Do not add, translate or invent any other words: "
          "no extra headings, labels, captions, footers, taglines, emojis or icons with text. "
