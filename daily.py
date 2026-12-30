@@ -97,6 +97,9 @@ def main():
     now = datetime.now(IST)
     today = now.date()
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    if os.environ.get("SUDDI_DAILY_IF_MISSING") and old.get("date") == today.isoformat():
+        print("ಇಂದಿನ ಫಲಕ ಆಗಲೇ ಇದೆ, ಏನೂ ಮಾಡುವುದಿಲ್ಲ.")
+        return
     out = {"date": today.isoformat(), "label": f"{today.day} {MON_KN[today.month - 1]} {today.year}",
            "made": now.isoformat(timespec="seconds")}
     try:

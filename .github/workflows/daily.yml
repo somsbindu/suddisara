@@ -1,8 +1,10 @@
 name: ದಿನದ ಫಲಕ (ದಿನ ವಿಶೇಷ, ಇತಿಹಾಸ, ಹವಾಮಾನ)
 # ದಿನಕ್ಕೊಮ್ಮೆ ಬೆಳಗ್ಗೆ 8 (IST) ಕ್ಕೆ. ಗ್ರಾಕ್‌ಗೆ ಒಂದೇ ಕರೆ.
+# ಬೆಳಗ್ಗೆ 10ರ ಪರಿಶೀಲನೆ: 8ರ ಓಟ ತಪ್ಪಿದ್ದರೆ ಮಾತ್ರ ಫಲಕ ಮಾಡುತ್ತದೆ.
 on:
   schedule:
     - cron: "30 2 * * *"
+    - cron: "30 4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,6 +25,7 @@ jobs:
       - env:
           SUDDI_DAILY_KEY: ${{ secrets.SAMITE }}
           SUDDI_DAILY_MODEL: grok-4.5
+          SUDDI_DAILY_IF_MISSING: ${{ github.event.schedule == '30 4 * * *' && '1' || '' }}
         run: python daily.py
       - run: |
           git config user.name "suddisara-bot"
