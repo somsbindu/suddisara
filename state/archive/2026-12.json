@@ -19458,6 +19458,38 @@
 "BSE"
 ]
 },
+"20261230-1047-grok01": {
+"id": "20261230-1047-grok01",
+"sec": "videsha",
+"at": "2026-12-30T10:47:00+05:30",
+"dl": "ಲೆವರ್‌ಕೂಸನ್, ಡಿ.30",
+"t": "ಜರ್ಮನಿಯಲ್ಲಿ ಕಟ್ಟಡ ಕುಸಿತ: ಇಬ್ಬರ ಸಾವು",
+"body": [
+"ಜರ್ಮನಿಯ ಪಶ್ಚಿಮ ಭಾಗದ ಲೆವರ್‌ಕೂಸನ್ ನಗರದಲ್ಲಿ ನಾಲ್ಕು ಅಂತಸ್ತಿನ ವಸತಿ ಕಟ್ಟಡವೊಂದು ಸೋಮವಾರ (ಡಿ.28) ನಸುಕಿನ 3:30ರ ವೇಳೆಗೆ ಕುಸಿದು ಕನಿಷ್ಠ ಇಬ್ಬರು ಮೃತಪಟ್ಟಿದ್ದಾರೆ. ಹಲವರು ನಾಪತ್ತೆಯಾಗಿದ್ದಾರೆ ಎಂದು ಯೂರೋನ್ಯೂಸ್ ವರದಿ ಮಾಡಿದೆ. ಕಟ್ಟಡದಲ್ಲಿ ಸುಮಾರು 15 ಮಂದಿ ವಾಸಿಸುತ್ತಿದ್ದರು ಎಂದು ಜರ್ಮನ್ ಮಾಧ್ಯಮಗಳು ತಿಳಿಸಿವೆ.",
+"ಅವಶೇಷಗಳಡಿಯಿಂದ ನಾಲ್ವರು ಪಾರಾಗಿದ್ದಾರೆ. ಒಬ್ಬರು ತಾವೇ ಹೊರಬಂದರೆ, ಮೂವರನ್ನು ರಕ್ಷಣಾ ಸಿಬ್ಬಂದಿ ಹೊರತೆಗೆದು ಆಸ್ಪತ್ರೆಗೆ ದಾಖಲಿಸಿದ್ದಾರೆ. ಸುಮಾರು 300 ಸಿಬ್ಬಂದಿ ಶ್ವಾನದಳ ಮತ್ತು ಡ್ರೋನ್ ನೆರವಿನೊಂದಿಗೆ ನಡೆಸುತ್ತಿದ್ದ ಶೋಧ ಕಾರ್ಯ ಸುಮಾರು 24 ಗಂಟೆಗಳ ಬಳಿಕವೂ ಮುಂದುವರಿದಿತ್ತು.",
+"ಕುಸಿತಕ್ಕೆ ಕಾರಣ ಇನ್ನೂ ತಿಳಿದುಬಂದಿಲ್ಲ. ಈಗಲೇ ಊಹೆ ಮಾಡುವುದು ಸರಿಯಲ್ಲ ಎಂದು ನಾರ್ತ್ ರೈನ್–ವೆಸ್ಟ್‌ಫಾಲಿಯಾ ರಾಜ್ಯದ ಗೃಹ ಸಚಿವ ಹರ್ಬರ್ಟ್ ರೋಯಿಲ್ ಹೇಳಿದ್ದಾರೆ. ಸ್ಫೋಟದ ಸದ್ದು ಕೇಳಿಸಿತ್ತು ಎಂದು ಸುತ್ತಮುತ್ತಲಿನ ನಿವಾಸಿಗಳು ತಿಳಿಸಿರುವುದಾಗಿ ಜರ್ಮನಿಯ ಬಿಲ್ಡ್ ಪತ್ರಿಕೆ ವರದಿ ಮಾಡಿದೆ."
+],
+"src": [
+"ಯೂರೋನ್ಯೂಸ್"
+],
+"links": [
+{
+"n": "Euronews",
+"u": "https://euronews.com/2026/12/28/leverkusen-apartment-building-collapse-leaves-at-least-two-dead",
+"t": ""
+}
+],
+"gfx": "g/20261230-1047-grok01.jpg",
+"ens": "A four-storey residential building collapsed in Leverkusen, western Germany, early Monday at around 3:30 a.m., killing at least two people. About 15 people lived in the building; four were rescued, and several remain missing. Around 300 personnel with dogs and drones continued the search after 24 hours, while the cause of the collapse is still unknown.",
+"tags": [
+"Leverkusen",
+"Germany",
+"BuildingCollapse",
+"Rescue",
+"Deaths",
+"ಜರ್ಮನಿ"
+]
+},
 "20261230-1056-148e5f": {
 "id": "20261230-1056-148e5f",
 "sec": "karnataka",
