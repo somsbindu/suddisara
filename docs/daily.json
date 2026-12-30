@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
  "label": "30 ಡಿಸೆಂಬರ್ 2026",
- "made": "2026-12-30T12:47:21+05:30",
+ "made": "2026-12-30T15:15:35+05:30",
  "weather": {
   "city": "ಬೆಂಗಳೂರು",
   "cond": "ಮೋಡ ಕವಿದ ವಾತಾವರಣ",
@@ -13,13 +13,13 @@
  "history": [
   {
    "year": 1922,
-   "kn": "ಸೋವಿಯತ್ ಒಕ್ಕೂಟ ಅಧಿಕೃತವಾಗಿ ರಚನೆಗೊಂಡಿತು.",
-   "en": "The Soviet Union was officially formed."
+   "kn": "ಸೋವಿಯತ್ ಒಕ್ಕೂಟವು 1922 ರಲ್ಲಿ ಸ್ಥಾಪಿತವಾಯಿತು.",
+   "en": "The Soviet Union was established in 1922."
   },
   {
    "year": 2006,
-   "kn": "ಇರಾಕಿನ ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಸದ್ದಾಮ್ ಹುಸೇನ್ ಗಲ್ಲಿಗೇರಿಸಲ್ಪಟ್ಟರು.",
-   "en": "Former Iraqi president Saddam Hussein was executed."
+   "kn": "ಸದ್ದಾಮ್ ಹುಸೇನ್ ಅವರನ್ನು 2006 ರಲ್ಲಿ ಗಲ್ಲಿಗೇರಿಸಲಾಯಿತು.",
+   "en": "Saddam Hussein was executed in 2006."
   }
  ]
 }
