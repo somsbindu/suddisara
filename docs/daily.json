@@ -1,29 +1,25 @@
 {
- "date": "2026-12-29",
- "label": "29 ಡಿಸೆಂಬರ್ 2026",
- "made": "2026-12-29T15:25:10+05:30",
+ "date": "2026-12-30",
+ "label": "30 ಡಿಸೆಂಬರ್ 2026",
+ "made": "2026-12-30T12:47:21+05:30",
  "weather": {
   "city": "ಬೆಂಗಳೂರು",
-  "cond": "ತುಂತುರು ಮಳೆ",
-  "max": 28,
-  "min": 19,
-  "rain": 57,
+  "cond": "ಮೋಡ ಕವಿದ ವಾತಾವರಣ",
+  "max": 29,
+  "min": 20,
+  "rain": 8,
   "src": "Open-Meteo"
- },
- "special": {
-  "kn": "ಕರ್ನಾಟಕದಲ್ಲಿ ಕುವೆಂಪು ಜಯಂತಿ ಆಚರಿಸಲಾಗುತ್ತದೆ.",
-  "en": "Kuvempu Jayanti is observed in Karnataka."
  },
  "history": [
   {
-   "year": 1904,
-   "kn": "1904 ರಲ್ಲಿ ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು ಜನಿಸಿದರು.",
-   "en": "Rashtrakavi Kuvempu was born in 1904."
+   "year": 1922,
+   "kn": "ಸೋವಿಯತ್ ಒಕ್ಕೂಟ ಅಧಿಕೃತವಾಗಿ ರಚನೆಗೊಂಡಿತು.",
+   "en": "The Soviet Union was officially formed."
   },
   {
-   "year": 1942,
-   "kn": "1942 ರಲ್ಲಿ ನಟ ರಾಜೇಶ್ ಖನ್ನಾ ಜನಿಸಿದರು.",
-   "en": "Actor Rajesh Khanna was born in 1942."
+   "year": 2006,
+   "kn": "ಇರಾಕಿನ ಮಾಜಿ ಅಧ್ಯಕ್ಷ ಸದ್ದಾಮ್ ಹುಸೇನ್ ಗಲ್ಲಿಗೇರಿಸಲ್ಪಟ್ಟರು.",
+   "en": "Former Iraqi president Saddam Hussein was executed."
   }
  ]
 }
