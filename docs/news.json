@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30T12:28:33+05:30",
+"updated": "2026-12-30T12:29:43+05:30",
 "stories": [
 {
 "id": "20261230-1157-6186e6",
@@ -1747,6 +1747,63 @@
 "of": "Volodymyr Zelenskyy"
 },
 "gfx": "g/20261230-0801-dd36c7.jpg"
+},
+{
+"id": "20261230-0510-mail01",
+"sec": "videsha",
+"at": "2026-12-30T05:10:00+05:30",
+"dl": "ವಾಷಿಂಗ್ಟನ್, ಡಿ.30",
+"t": "ಕ್ಯೂಬಾ ಡ್ರೋನ್ ಬೆದರಿಕೆ ಕುರಿತು ಟ್ರಂಪ್‌ಗೆ ಇಸ್ರೇಲಿ ಗುಪ್ತಚರ ಮಾಹಿತಿ: ಅಮೆರಿಕದ ಗುಪ್ತಚರ ಇಲಾಖೆ ಅದನ್ನು ದೃಢಪಡಿಸಿರಲಿಲ್ಲ!",
+"body": [
+"ಹವಾನಾದ ಸೇನಾ ನೆಲೆಗಳ ಮೇಲೆ ವೈಮಾನಿಕ ದಾಳಿ ನಡೆಸುವುದಕ್ಕೂ ಮುನ್ನ, ಕ್ಯೂಬಾದಿಂದ ಡ್ರೋನ್ ಬೆದರಿಕೆಯಿದೆ ಎಂಬ ಇಸ್ರೇಲಿ ಗುಪ್ತಚರ ಮಾಹಿತಿಯನ್ನು ಅಮೆರಿಕ ಅಧ್ಯಕ್ಷ ಡೊನಾಲ್ಡ್ ಟ್ರಂಪ್ ಅವರಿಗೆ ವಿವರಿಸಲಾಗಿತ್ತು ಎಂದು ರಾಯಿಟರ್ಸ್ ಮೂಲಗಳನ್ನು ಉಲ್ಲೇಖಿಸಿ ದಿ ಹಿಂದೂ ಬುಧವಾರ ಬೆಳಗಿನ ಜಾವ 4:49ಕ್ಕೆ ಸ್ಫೋಟಕ ವರದಿ ಪ್ರಕಟಿಸಿದೆ.",
+"ಆದರೆ ಅತ್ಯಂತ ಮಹತ್ವದ ಸಂಗತಿಯೆಂದರೆ, ಕಳೆದ ಒಂದು ವರ್ಷದಲ್ಲಿ ಅಮೆರಿಕದ ಸ್ವಂತ ಗುಪ್ತಚರ ವರದಿಗಳು ಮೂಲ ಇಸ್ರೇಲಿ ವರದಿಯನ್ನು ದೃಢಪಡಿಸಿರಲಿಲ್ಲ (not corroborated) ಎಂದು ಮೂಲಗಳು ತಿಳಿಸಿವೆ. ಇದರೊಂದಿಗೆ, 1961ರ ನಂತರ ಕ್ಯೂಬಾ ಮೇಲೆ ಅಮೆರಿಕ ನಡೆಸಿದ ಮೊದಲ ಸೇನಾ ದಾಳಿಯ ಹಿಂದಿನ ಗುಪ್ತಚರ ಆಧಾರದ ಬಗ್ಗೆಯೇ ಈಗ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಮಟ್ಟದಲ್ಲಿ ಗಂಭೀರ ಪ್ರಶ್ನೆಗಳು ಎದ್ದಿವೆ.",
+"ಈಗಾಗಲೇ ವಿಶ್ವಸಂಸ್ಥೆಯ ಭದ್ರತಾ ಮಂಡಳಿಯಲ್ಲಿ ಬಹುತೇಕ ರಾಷ್ಟ್ರಗಳಿಂದ ಟೀಕೆಗೆ ಗುರಿಯಾಗಿರುವ ಟ್ರಂಪ್ ಆಡಳಿತಕ್ಕೆ ಈ ರಾಯಿಟರ್ಸ್ ವರದಿಯು ರಾಜಕೀಯ ಮತ್ತು ರಾಜತಾಂತ್ರಿಕವಾಗಿ ತೀವ್ರ ಮುಜುಗರವನ್ನುಂಟುಮಾಡುವ ಸಾಧ್ಯತೆಯಿದೆ."
+],
+"src": [
+"ಸುದ್ದಿಸಾರ"
+],
+"links": [],
+"own": true,
+"en": [],
+"img_tried": 1,
+"gfx": "g/20261230-0510-mail01.jpg",
+"tags": [
+"DonaldTrump",
+"Cuba",
+"Israel",
+"Intelligence",
+"Reuters"
+],
+"ens": "Reuters reported on Wednesday that Israel's unverified intelligence about a drone threat from Cuba was passed to US President Donald Trump before airstrikes on Havana military bases. US intelligence did not corroborate the Israeli report over the past year. The report has raised serious questions about the intelligence basis for America's first military strike on Cuba since 1961."
+},
+{
+"id": "20261230-0510-mail02",
+"sec": "desha",
+"at": "2026-12-30T05:10:00+05:30",
+"dl": "ಹೈದರಾಬಾದ್, ಡಿ.30",
+"t": "ತೆಲಂಗಾಣ ಮಹಿಳಾ ಸಮಾಖ್ಯ ಸಮಾವೇಶದಲ್ಲಿ 19 ನಿರ್ಣಯಗಳ ಅಂಗೀಕಾರ; 2027–28ರ ಬಜೆಟ್ ಸಿದ್ಧತೆ ಆರಂಭ",
+"body": [
+"ತೆಲಂಗಾಣದ ಖಮ್ಮಂನಲ್ಲಿ ಮಂಗಳವಾರ ಮುಕ್ತಾಯಗೊಂಡ ಮೂರು ದಿನಗಳ ತೆಲಂಗಾಣ ರಾಜ್ಯ ಮಹಿಳಾ ಸಮಾಖ್ಯದ ಮೂರನೇ ರಾಜ್ಯ ಸಮಾವೇಶವು 19 ಪ್ರಮುಖ ನಿರ್ಣಯಗಳನ್ನು ಅಂಗೀಕರಿಸಿದೆ ಎಂದು ದಿ ಹಿಂದೂ ಬುಧವಾರ ಬೆಳಗಿನ ಜಾವ ವರದಿ ಮಾಡಿದೆ. ಎಲ್-ನಿನೋ ಪ್ರೇರಿತ ಬರಗಾಲದ ಪರಿಸ್ಥಿತಿಯಿಂದ ಉದ್ಯೋಗ ಕಳೆದುಕೊಂಡಿರುವ ಮಹಿಳಾ ಕೃಷಿ ಕಾರ್ಮಿಕರಿಗೆ ತಕ್ಷಣದ ಬರ ಪರಿಹಾರ ನೀಡಬೇಕೆಂದು ಸಮಾವೇಶ ಆಗ್ರಹಿಸಿದೆ.",
+"ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆಯ (delimitation) ಷರತ್ತಿಲ್ಲದೆಯೇ ಮಹಿಳಾ ಮೀಸಲಾತಿ ಜಾರಿ, ಸಮಾನ ಕೆಲಸಕ್ಕೆ ಸಮಾನ ವೇತನ ಹಾಗೂ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಉತ್ತಮ ಚಿಕಿತ್ಸೆ ಮತ್ತು ಔಷಧ ಲಭ್ಯತೆಗಾಗಿ ನಿರ್ಣಯಗಳು ಒತ್ತಾಯಿಸಿವೆ. ಸಮಾವೇಶದಲ್ಲಿ ಛಾಯಾದೇವಿ ಅಧ್ಯಕ್ಷರಾಗಿ ಹಾಗೂ ಇ. ಲತಾದೇವಿ ಪ್ರಧಾನ ಕಾರ್ಯದರ್ಶಿಯಾಗಿ ಆಯ್ಕೆಯಾದರು.",
+"ಇನ್ನೊಂದೆಡೆ, ನೆರೆಯ ತೆಲಂಗಾಣ ರಾಜ್ಯದಲ್ಲಿ 2027–28ನೇ ಸಾಲಿನ ರಾಜ್ಯ ಬಜೆಟ್ ಸಿದ್ಧತಾ ಪ್ರಕ್ರಿಯೆಗೆ ಅಧಿಕೃತವಾಗಿ ಚಾಲನೆ ನೀಡಲಾಗಿದೆ ಎಂದು ದಿ ಹಿಂದೂ ವರದಿ ಮಾಡಿದೆ."
+],
+"src": [
+"ಸುದ್ದಿಸಾರ"
+],
+"links": [],
+"own": true,
+"en": [],
+"img_tried": 1,
+"gfx": "g/20261230-0510-mail02.jpg",
+"tags": [
+"Telangana",
+"Khammam",
+"WomensRights",
+"Bajet",
+"Reservation",
+"ಬರಪರಿಹಾರ"
+],
+"ens": "The Telangana State Mahila Samakhya's third state conference concluded in Khammam on Tuesday, adopting 19 resolutions, including demand for immediate drought relief for women agricultural labourers. Resolutions also sought women's reservation without delimitation condition, equal pay for equal work, and better treatment and medicine in government hospitals. The preparatory process for the state's 2027-28 budget has officially begun."
 },
 {
 "id": "20261230-0355-mail01",
