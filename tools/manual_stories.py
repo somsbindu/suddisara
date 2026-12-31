@@ -34,7 +34,7 @@ if new:
         print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
     stories = sorted(new + news["stories"], key=lambda s: s["at"], reverse=True)
     u.save_json(u.NEWS_FILE, {"updated": datetime.now(u.IST).isoformat(timespec="seconds"),
-                              "stories": stories[:u.KEEP_STORIES]})
+                              "stories": u.keep_stories(stories)})
 pin, pout = u.PRICES.get(u.MODEL, (0.0, 0.0))
 t = u.usage_total
 print(f"ಹೊಸ ಸುದ್ದಿ: {len(new)} | ಖರ್ಚು: ${(t['in'] * pin + t['cache_read'] * pin * 0.1 + t['out'] * pout) / 1e6:.3f}")

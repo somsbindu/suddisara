@@ -53,6 +53,12 @@ MAX_AGE_HOURS = float(os.environ.get("SUDDI_MAX_AGE_HOURS", "12"))
 # ಫೀಡ್‌ನ ದಿನಾಂಕ ಹೊಸದಾಗಿದ್ದರೂ ಲೇಖನದ ಪುಟದಲ್ಲಿರುವ ಮೂಲ ಪ್ರಕಟಣೆ ದಿನಾಂಕ ಇದಕ್ಕಿಂತ ಹಳೆಯದಾದರೆ ಬಿಡಿ
 ARTICLE_MAX_AGE_HOURS = float(os.environ.get("SUDDI_ARTICLE_MAX_AGE_HOURS", "36"))
 KEEP_STORIES = int(os.environ.get("SUDDI_KEEP", "150"))
+KEEP_SECS = {"vishesha"}  # ಈ ವಿಭಾಗಗಳ ಸುದ್ದಿಗಳು 150 ಮಿತಿ ಮೀರಿದರೂ ಸೈಟಿನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ
+
+
+def keep_stories(stories: list) -> list:
+    """ಮೊದಲ KEEP_STORIES ಸುದ್ದಿಗಳು ಮತ್ತು ಅದರಾಚೆಗಿನ ವಿಶೇಷ ವಿಭಾಗದ ಸುದ್ದಿಗಳು."""
+    return stories[:KEEP_STORIES] + [x for x in stories[KEEP_STORIES:] if x.get("sec") in KEEP_SECS]
 MAX_CANDIDATES = 90
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -1004,7 +1010,7 @@ def main() -> int:
             _tags.fill(new_stories)
         except Exception as e:
             print(f"  ! ಟ್ಯಾಗ್ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
-        news = {"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": stories[:KEEP_STORIES]}
+        news = {"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": keep_stories(stories)}
         try:
             import gfx
             gfx.prune(news["stories"])

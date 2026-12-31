@@ -310,7 +310,8 @@ def build():
     pk = json.loads((DOCS / "samagra.json").read_text(encoding="utf-8")).get("packages", []) if (DOCS / "samagra.json").exists() else []
     arch = _load_archive()
     cur_ids = {s["id"] for s in cur}
-    oldest = min((_dt(s["at"]) for s in cur), default=datetime.now(IST))
+    # ವಿಶೇಷ ವಿಭಾಗದ ಹಳೆಯ ಸುದ್ದಿಗಳು 150 ಮಿತಿ ಮೀರಿ ಉಳಿಯುತ್ತವೆ; ಅವುಗಳ ದಿನಾಂಕದಿಂದ ಆರ್ಕೈವ್ ಸುದ್ದಿಗಳು ತೆಗೆದದ್ದೆಂದು ಎಣಿಸಬಾರದು
+    oldest = min((_dt(s["at"]) for s in cur if s.get("sec") != "vishesha"), default=datetime.now(IST))
     gone = [sid for sid, s in arch.items() if sid not in cur_ids and _dt(s["at"]) >= oldest]
     for sid in gone:  # ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ತೆಗೆದ ಸುದ್ದಿ
         arch.pop(sid, None)
