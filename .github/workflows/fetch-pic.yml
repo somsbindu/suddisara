@@ -1,0 +1,53 @@
+name: ಸರ್ಕಾರಿ ಚಿತ್ರ ತರಿಸಿ
+# ಪಿಐಬಿ/ಪಿಎಂಒ ಚಿತ್ರವನ್ನು docs/p/ ಗೆ ಉಳಿಸುತ್ತದೆ (ಮೂಲ ಹೆಸರಿನೊಂದಿಗೆ ಬಳಸಬಹುದಾದ ಸರ್ಕಾರಿ ಚಿತ್ರಗಳು ಮಾತ್ರ)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "ಚಿತ್ರದ https ವಿಳಾಸ (static.pib.gov.in ಅಥವಾ pmindia.gov.in)"
+        required: true
+      name:
+        description: "ಉಳಿಸುವ ಹೆಸರು (ಸುದ್ದಿ id)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: suddi-update
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - env:
+          PIC_URL: ${{ inputs.url }}
+          PIC_NAME: ${{ inputs.name }}
+        run: |
+          python - <<'PY'
+          import os, re, io, sys, urllib.request
+          from urllib.parse import urlparse
+          from PIL import Image
+          url, name = os.environ["PIC_URL"].strip(), os.environ["PIC_NAME"].strip()
+          p = urlparse(url)
+          if p.scheme != "https" or p.hostname not in ("static.pib.gov.in", "www.pmindia.gov.in", "pmindia.gov.in"):
+              sys.exit("ಅನುಮತಿ ಇಲ್ಲದ ತಾಣ: %s" % p.hostname)
+          if not re.fullmatch(r"[\w-]{6,60}", name):
+              sys.exit("ಹೆಸರು ಸರಿಯಿಲ್ಲ")
+          b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90).read(20_000_000)
+          im = Image.open(io.BytesIO(b)).convert("RGB")
+          im.thumbnail((1400, 1400))
+          os.makedirs("docs/p", exist_ok=True)
+          im.save(f"docs/p/{name}.jpg", "JPEG", quality=85, optimize=True)
+          print("ಉಳಿಸಿದೆ:", f"docs/p/{name}.jpg", im.size)
+          PY
+          git config user.name "suddisara-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/p
+          git diff --cached --quiet && exit 0
+          git commit -q -m "ಚಿತ್ರ: ${{ inputs.name }}"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
