@@ -1,25 +1,25 @@
 {
- "date": "2026-12-30",
- "label": "30 ಡಿಸೆಂಬರ್ 2026",
- "made": "2026-12-30T15:15:35+05:30",
+ "date": "2026-12-31",
+ "label": "31 ಡಿಸೆಂಬರ್ 2026",
+ "made": "2026-12-31T15:17:18+05:30",
  "weather": {
   "city": "ಬೆಂಗಳೂರು",
   "cond": "ಮೋಡ ಕವಿದ ವಾತಾವರಣ",
   "max": 29,
-  "min": 20,
-  "rain": 8,
+  "min": 18,
+  "rain": 0,
   "src": "Open-Meteo"
  },
  "history": [
   {
-   "year": 1922,
-   "kn": "ಸೋವಿಯತ್ ಒಕ್ಕೂಟವು 1922 ರಲ್ಲಿ ಸ್ಥಾಪಿತವಾಯಿತು.",
-   "en": "The Soviet Union was established in 1922."
+   "year": 1600,
+   "kn": "1600ರಲ್ಲಿ ಬ್ರಿಟಿಷ್ ಈಸ್ಟ್ ಇಂಡಿಯಾ ಕಂಪನಿಗೆ ರಾಯಲ್ ಚಾರ್ಟರ್ ದೊರಕಿತು.",
+   "en": "British East India Company received its royal charter in 1600."
   },
   {
-   "year": 2006,
-   "kn": "ಸದ್ದಾಮ್ ಹುಸೇನ್ ಅವರನ್ನು 2006 ರಲ್ಲಿ ಗಲ್ಲಿಗೇರಿಸಲಾಯಿತು.",
-   "en": "Saddam Hussein was executed in 2006."
+   "year": 1929,
+   "kn": "1929ರಲ್ಲಿ ಲಾಹೋರ್‌ನಲ್ಲಿ ಕಾಂಗ್ರೆಸ್ ಪೂರ್ಣ ಸ್ವರಾಜ್ ಘೋಷಿಸಿತು.",
+   "en": "Congress declared Purna Swaraj at Lahore in 1929."
   }
  ]
 }
