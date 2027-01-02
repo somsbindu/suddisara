@@ -369,6 +369,11 @@ def fetch_candidates(cfg: dict, seen: dict) -> list[dict]:
             })
             n += 1
         print(f"  + {f['name']}: {n} ಹೊಸ ಐಟಂ")
+    try:  # AllNewsAPI: ನಾಲ್ಕು ಹೆಚ್ಚುವರಿ ಪತ್ರಿಕೆಗಳು (ಓಟಕ್ಕೆ 2 ಕರೆ); ವಿಫಲವಾದರೂ ಫೀಡ್‌ಗಳು ಮುಂದುವರಿಯುತ್ತವೆ
+        import allnews
+        out += allnews.candidates(seen, keys, cutoff, link_key, clean)
+    except Exception as e:
+        print(f"  - AllNewsAPI ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
     out.sort(key=lambda c: c["time"], reverse=True)
     return out[:MAX_CANDIDATES]
 
@@ -737,6 +742,8 @@ def write_story(group: list[dict], pick: dict) -> dict | None:
     parts = []
     for i, c in enumerate(group[:3]):
         text, published = article_page(c["link"]) if i < 2 else ("", None)
+        if not text and c.get("text") and i < 2:  # AllNewsAPI ಕೊಟ್ಟ ಪೂರ್ಣ ಪಠ್ಯ (ಪುಟ ತೆರೆಯದಿದ್ದಾಗ)
+            text = c["text"]
         if i == 0 and is_stale(published):
             # ಫೀಡ್‌ನಲ್ಲಿ ಹೊಸ ದಿನಾಂಕ ಇದ್ದರೂ ಲೇಖನ ಹಳೆಯದು (ಉದಾ: ಪತ್ರಿಕೆ ಹಳೆಯ ಲೇಖನವನ್ನು ಮತ್ತೆ ಫೀಡ್‌ಗೆ ಹಾಕಿದಾಗ)
             print(f"  ! ಹಳೆಯ ಲೇಖನ (ಮೂಲ ದಿನಾಂಕ {published:%Y-%m-%d}); ಬಿಡಲಾಗಿದೆ: {c['title'][:60]}")
