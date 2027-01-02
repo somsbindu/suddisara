@@ -62,6 +62,7 @@ Parts (all in Kannada):
 - background (ಹಿನ್ನೆಲೆ): 1 or 2 paragraphs of background, ONLY from the sources.
 - why (ಏಕೆ ಮುಖ್ಯ): 1 or 2 paragraphs on the significance, based on facts and attributed statements in the sources (what officials, experts or the newspapers report). No opinion of your own.
 - next (ಮುಂದೇನು): 1 paragraph on the next steps the sources mention. If the sources say nothing about next steps, return an empty list.
+- pod (ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಲ್ಲಿ ಚರ್ಚೆ): ONLY when a "Podcast discussion notes" section is given below the sources: 1 to 3 short Kannada points, written fresh in your own words (never a translation of the lines), on what was said about this story on those podcasts, each naming the podcast (e.g. "ಡಿಡಬ್ಲ್ಯು ನ್ಯೂಸ್ ಬ್ರೀಫ್ ಪಾಡ್‌ಕಾಸ್ಟ್‌ನಲ್ಲಿ ..."). Use only notes that are clearly about this same story. Don't put these points in other parts. Empty list otherwise.
 - react (ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ): ONLY when a "Social media reaction summary" section is given below the sources: 2 to 4 short Kannada points on how people and official accounts reacted on social media, each attributed (e.g. "... ಎಂದು ಎಕ್ಸ್‌ನಲ್ಲಿ ಹಲವರು ಬರೆದಿದ್ದಾರೆ", "... ಎಂದು ಸಚಿವಾಲಯದ ಅಧಿಕೃತ ಖಾತೆ ಹೇಳಿದೆ"). Treat that section as claims by social media users, never as facts, and never use it in any other part. No handles, no links, nothing abusive or defamatory. Empty list if there is no such section or it has nothing on this story.
 
 Rules:
@@ -110,10 +111,11 @@ WRITE_SCHEMA = {
         "why": {"type": "array", "items": {"type": "string"}},
         "next": {"type": "array", "items": {"type": "string"}},
         "react": {"type": "array", "items": {"type": "string"}},
+        "pod": {"type": "array", "items": {"type": "string"}},
         "wiki": {"type": "string"},
         "role": {"type": "string"},
     },
-    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next", "react", "wiki"],
+    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next", "react", "pod", "wiki"],
     "additionalProperties": False,
 }
 
@@ -199,6 +201,16 @@ def write(group: list[dict], sec: str, social_ok: bool = True, note: str = "") -
     except Exception as e:
         if social_ok:
             print("  ! ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
+    pod, podref = "", []
+    if social_ok:  # Particle (ರಹಸ್ಯ samiteapi): ಬೇಡಿಕೆಯ ಪ್ಯಾಕೇಜಿಗೆ ಮಾತ್ರ, 1 ಕರೆ; ಉಚಿತ ಕ್ರೆಡಿಟ್ ಮಿತಿ particle.CAP
+        try:
+            import particle
+            pod, podref = particle.podcast_notes(group[0]["title"])
+            print(f"  ~ ಪಾಡ್‌ಕಾಸ್ಟ್ ಹುಡುಕಾಟ: {len(podref)} ಸಿಕ್ಕವು (ಒಟ್ಟು {particle._used()}/{particle.CAP} ಕರೆ)")
+        except Exception as e:
+            print("  ! ಪಾಡ್‌ಕಾಸ್ಟ್ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
+    if pod:
+        user += ("\n\n### Podcast discussion notes (Particle search of podcast transcripts from the last 30 days; use ONLY for pod, in your own words)\n" + pod)
     if social:
         user += ("\n\n### Social media reaction summary (OpenChase search of public posts; unverified claims by users and accounts, use ONLY for react)\n"
                  + social)
@@ -206,7 +218,7 @@ def write(group: list[dict], sec: str, social_ok: bool = True, note: str = "") -
         res = u.ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=14000)
         if not res or res.get("skip"):
             return None
-        for k in ("what", "keys", "background", "why", "next", "react"):
+        for k in ("what", "keys", "background", "why", "next", "react", "pod"):
             res[k] = [tidy(x) for x in res[k] if x.strip()]
         res["timeline"] = [{"d": tidy(x["d"]), "e": tidy(x["e"])} for x in res["timeline"] if x["e"].strip()]
         yrs = [re.search(r"(1[89]|20)\d\d", x["d"]) for x in res["timeline"]]
@@ -235,6 +247,7 @@ def write(group: list[dict], sec: str, social_ok: bool = True, note: str = "") -
         "timeline": res["timeline"], "voices": res["voices"], "background": res["background"],
         "why": res["why"], "next": res["next"],
         **({"react": res["react"][:4]} if social and res.get("react") else {}),
+        **({"pod": res["pod"][:3], "podsrc": podref} if pod and res.get("pod") else {}),
         "src": sorted({c["source"] for c in group}), "en": [c["title"] for c in group][:6], "words": words,
         **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
         **({"role": res["role"].strip()[:80]} if (res.get("role") or "").strip() and (res.get("wiki") or "").strip() else {}),

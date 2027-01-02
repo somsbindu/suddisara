@@ -37,27 +37,33 @@ def _count():
     USE.write_text(json.dumps({"calls": _used() + 1, "cap": CAP}) + "\n")
 
 
-def podcast_notes(topic_en: str) -> str:
+def podcast_notes(topic_en: str):
     """ಇಂಗ್ಲಿಷ್ ಸಾರ: ಪಾಡ್‌ಕಾಸ್ಟ್ ಹೆಸರು, ಸಂಚಿಕೆ, ದಿನಾಂಕ, ಮಾತಾಡಿದವರು, ಅವರು ಹೇಳಿದ್ದರ ತುಣುಕು. ಖಾಲಿಯಾದರೆ ಏನೂ ಸೇರುವುದಿಲ್ಲ."""
     if not key():
-        return ""
+        return "", []
     if _used() >= CAP:
         print(f"  ~ Particle ಮಿತಿ ({CAP} ಕರೆ) ಮುಗಿದಿದೆ; ಬಿಡಲಾಗಿದೆ")
-        return ""
-    d = _get("/v1/podcasts/episodes/search", semantic_search=topic_en[:200], limit=5)
+        return "", []
+    from datetime import datetime, timedelta, timezone
+    since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    d = _get("/v1/podcasts/episodes/search", semantic_search=topic_en[:200], since=since, limit=5)
     _count()
-    items = (d or {}).get("data") or (d or {}).get("results") or []
-    out = []
+    items = (d or {}).get("data") or []
+    out, refs = [], []
     for x in items[:5]:
+        if ((x.get("match") or {}).get("relevance_score") or 0) < 0.5:
+            continue
         ep = x.get("episode") or {}
-        pod = ep.get("podcast") or {}
-        show = pod.get("title") or pod.get("name") or ""
+        show = (ep.get("podcast") or {}).get("title") or ""
         title = ep.get("title") or ""
         date = str(ep.get("published_at") or "")[:10]
         seg = x.get("segment") or {}
-        text = seg.get("text") if isinstance(seg, dict) else str(seg)
-        sp = x.get("speakers") or []
-        who = ", ".join(s.get("name", "") for s in sp if isinstance(s, dict) and s.get("name"))[:120]
-        if show and title and text:
-            out.append(f"- Podcast: {show} | Episode: {title} | Date: {date} | Speakers: {who or 'unknown'}\n  Said: {str(text)[:600]}")
-    return "\n".join(out)[:3500]
+        lines = [l.get("text", "") for w in (x.get("windows") or []) for l in (w.get("lines") or [])]
+        roles = sorted({l.get("role", "") for w in (x.get("windows") or []) for l in (w.get("lines") or []) if l.get("role")})
+        said = " ".join(lines)[:700] or (seg.get("summary") or "")[:500]
+        if show and title and said:
+            link = ep.get("web_url") or ""
+            refs.append({"show": show[:80], "ep": title[:120], "date": date,
+                         **({"u": link} if link.startswith("https://radar.particle.pro/") else {})})
+            out.append(f"- Podcast: {show} | Episode: {title} | Date: {date} | Segment: {seg.get('title', '')} | Speaker roles: {', '.join(roles) or 'unknown'}\n  Said: {said}")
+    return "\n".join(out)[:3500], refs[:3]

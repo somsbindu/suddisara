@@ -690,7 +690,7 @@ function pkgText(p){if(p.blocks)return [p.t,"",p.sub,"",...p.keys.map(k=>"• "+
   if(p.keys.length)L.push("","ಮುಖ್ಯಾಂಶಗಳು",...p.keys.map(k=>"• "+k));
   if(p.timeline.length)L.push("","ಘಟನಾವಳಿ",...p.timeline.map(x=>`${x.d}: ${x.e}`));
   if(p.voices.length)L.push("","ಯಾರು ಏನು ಹೇಳಿದರು",...p.voices.map(x=>`${x.who}: ${x.said}`));
-  if((p.react||[]).length)L.push("","ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ",...p.react.map(k=>"• "+k));
+  if((p.pod||[]).length)L.push("","ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಲ್ಲಿ ಚರ್ಚೆ",...p.pod.map(k=>"• "+k));  if((p.react||[]).length)L.push("","ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ",...p.react.map(k=>"• "+k));
   if(p.background.length)L.push("","ಹಿನ್ನೆಲೆ",p.background.join("\n\n"));
   if(p.why.length)L.push("","ಏಕೆ ಮುಖ್ಯ",p.why.join("\n\n"));
   if(p.next.length)L.push("","ಮುಂದೇನು",p.next.join("\n\n"));
@@ -709,6 +709,7 @@ function pkgView(id){const p=pk.packages.find(x=>x.id===id);if(!p)return W(`<p c
   ${sec("ಮುಖ್ಯಾಂಶಗಳು",p.keys.length?`<ul class="keys">${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`:"")}
   ${sec("ಘಟನಾವಳಿ",p.timeline.length?`<ol class="tl">${p.timeline.map(x=>`<li><b>${esc(x.d)}</b>${esc(x.e)}</li>`).join("")}</ol>`:"")}
   ${sec("ಯಾರು ಏನು ಹೇಳಿದರು",p.voices.map(x=>`<div class="vc"><b>${esc(x.who)}</b>${esc(x.said)}</div>`).join(""))}
+  ${(p.pod||[]).length?sec("ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಲ್ಲಿ ಚರ್ಚೆ",p.pod.map(x=>`<p>${esc(x)}</p>`).join("")+`<p class="srcl">ಮೂಲ: ${(p.podsrc||[]).map(r=>r.u&&/^https:\/\/radar\.particle\.pro\//.test(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener nofollow">${esc(r.show)}: ${esc(r.ep)}</a>`:`${esc(r.show)}: ${esc(r.ep)}`).join(", ")} (Particle ಮೂಲಕ)</p>`):""}
   ${(p.react||[]).length?sec("ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ",p.react.map(x=>`<p>${esc(x)}</p>`).join("")+`<p class="srcl">ಸಾಮಾಜಿಕ ಜಾಲತಾಣಗಳ ಪೋಸ್ಟ್‌ಗಳ ಸಾರ; ಇವು ಬಳಕೆದಾರರ ಹೇಳಿಕೆಗಳು, ಪರಿಶೀಲಿತ ಸುದ್ದಿಯಲ್ಲ.</p>`):""}
   ${sec("ಹಿನ್ನೆಲೆ",p.background.length?`<div class="body">${paras(p.background)}</div>`:"")}
   ${sec("ಏಕೆ ಮುಖ್ಯ",p.why.length?`<div class="body">${paras(p.why)}</div>`:"")}

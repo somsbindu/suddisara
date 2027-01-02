@@ -257,6 +257,9 @@ def pkg_page(p):
         h.append("<h2>ಘಟನಾವಳಿ</h2><ul>" + "".join(f"<li><b>{e(x.get('d'))}</b> {e(x.get('e'))}</li>" for x in p["timeline"] if isinstance(x, dict)) + "</ul>")
     if p.get("voices"):
         h.append("<h2>ಯಾರು ಏನು ಹೇಳಿದರು</h2>" + "".join(f"<p><b>{e(x.get('who'))}:</b> {e(x.get('said'))}</p>" for x in p["voices"] if isinstance(x, dict)))
+    if p.get("pod"):
+        h.append("<h2>ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಲ್ಲಿ ಚರ್ಚೆ</h2>" + "".join(f"<p>{e(x)}</p>" for x in p["pod"] if isinstance(x, str))
+                 + "<p class=src>ಮೂಲ: " + ", ".join((f'<a href="{e(r["u"])}" rel="nofollow noopener" target="_blank">{e(r["show"])}: {e(r["ep"])}</a>' if r.get("u") else f'{e(r.get("show"))}: {e(r.get("ep"))}') for r in (p.get("podsrc") or []) if isinstance(r, dict)) + " (Particle ಮೂಲಕ)</p>")
     if p.get("react"):
         h.append("<h2>ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ</h2>" + "".join(f"<p>{e(x)}</p>" for x in p["react"] if isinstance(x, str))
                  + "<p><small>ಸಾಮಾಜಿಕ ಜಾಲತಾಣಗಳ ಪೋಸ್ಟ್‌ಗಳ ಸಾರ; ಇವು ಬಳಕೆದಾರರ ಹೇಳಿಕೆಗಳು, ಪರಿಶೀಲಿತ ಸುದ್ದಿಯಲ್ಲ.</small></p>")

@@ -9,4 +9,4 @@ def trim(x, d=0):
     if isinstance(x, str): return x[:160]
     return x
 print(json.dumps(trim(r), ensure_ascii=False, indent=1)[:4000])
-print("usage", particle._get("/v1/me/usage"))
+
