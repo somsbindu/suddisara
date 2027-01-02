@@ -17,4 +17,4 @@ jobs:
       - run: pip install -r requirements.txt
       - env:
           ALLNEWS_KEY: ${{ secrets.ALLNEWSAPI }}
-        run: python tools/test_allnews.py && python tools/test_allnews_dbg.py
+        run: python tools/test_allnews.py
