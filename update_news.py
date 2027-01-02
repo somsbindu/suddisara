@@ -374,6 +374,11 @@ def fetch_candidates(cfg: dict, seen: dict) -> list[dict]:
         out += allnews.candidates(seen, keys, cutoff, link_key, clean)
     except Exception as e:
         print(f"  - AllNewsAPI ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
+    try:  # FreeNewsAPI: ಕರ್ನಾಟಕ ಸುದ್ದಿ (ಓಟಕ್ಕೆ ಗರಿಷ್ಠ 8 ಕರೆ)
+        import freenews
+        out += freenews.candidates(seen, keys, cutoff, link_key, clean)
+    except Exception as e:
+        print(f"  - FreeNewsAPI ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
     out.sort(key=lambda c: c["time"], reverse=True)
     return out[:MAX_CANDIDATES]
 

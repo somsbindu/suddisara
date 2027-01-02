@@ -1,18 +1,9 @@
-"""FreeNewsAPI ಪರೀಕ್ಷೆ: details ರಚನೆ. ಓದುವುದು ಮಾತ್ರ. ಕೀ ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ."""
-import json, os, sys, time
-import requests
-KEY = os.environ.get("FREENEWS_KEY", "").strip()
-B = "https://api.freenewsapi.io/v1"
-def get(path, **p):
-    r = requests.get(B + path, params=p, headers={"x-api-key": KEY}, timeout=40)
-    print(path, r.status_code)
-    return r.json() if r.ok else None
-d = get("/news", in_title="Karnataka", country="in")
-print(json.dumps((d or {}).get("meta"), ensure_ascii=False)[:500])
-it = (d or {}).get("data") or []
-print(json.dumps(it[:2], ensure_ascii=False)[:900])
-time.sleep(1)
-if it:
-    x = get("/details", uuid=it[0]["uuid"])
-    s = json.dumps(x, ensure_ascii=False)
-    print(s[:1500].replace(KEY, "***"))
+"""FreeNewsAPI ಪರೀಕ್ಷೆ: ಗಂಟೆಯ ಓಟಕ್ಕೆ ಸಿಗುವ ಅಭ್ಯರ್ಥಿಗಳು. ಓದುವುದು ಮಾತ್ರ; ಸೈಟ್ ಬದಲಾಗುವುದಿಲ್ಲ. ಕೀ ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ."""
+import sys
+from datetime import datetime, timedelta, timezone
+sys.path.insert(0, ".")
+import freenews, update_news as u
+if not freenews.key():
+    print("swaranews ರಹಸ್ಯ ಇಲ್ಲ"); sys.exit(1)
+for x in freenews.candidates({}, set(), datetime.now(timezone.utc) - timedelta(hours=u.MAX_AGE_HOURS), u.link_key, u.clean):
+    print("-", x["time"][:16], x["source"], "|", x["title"][:90], "| text", len(x["text"]), "|", x["link"][:70])
