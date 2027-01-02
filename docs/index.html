@@ -440,7 +440,7 @@ header,.strip,.mast{background:var(--bg)}
 <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@100,400;100,500;100,700;100,800&family=Anek+Latin:wght@400;700&display=swap" rel="stylesheet">
 <style id="anek-font">:root{--h:"Anek Kannada","Anek Latin",sans-serif!important}body{font-family:"Anek Kannada","Anek Latin",system-ui,sans-serif!important;font-weight:400}h1,h2,h3,h4,.logo,.brand{font-family:"Anek Kannada","Anek Latin",sans-serif!important;font-weight:700}.en,.ens h4,.ens p{font-family:"Anek Latin","Anek Kannada",system-ui,sans-serif!important}</style>
 <style id="home3">
-.h3g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.8fr);gap:26px;padding:18px 0 34px}
+.h3g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.8fr);gap:26px;padding-top:18px;padding-bottom:34px}
 .h3g>div{min-width:0}.h3c2,.h3c3{border-left:1px solid var(--line);padding-left:22px}
 .h3lab{display:inline-block;background:var(--brand);color:#fff;font:700 17px/1.3 var(--h);padding:3px 12px 2px;margin:0 0 10px;border-left:5px solid var(--acc)}
 .h3st{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}.h3st a{color:inherit;text-decoration:none}
@@ -560,7 +560,7 @@ function home3(){
   <div class="h3c2">${vbox}${P.length?`<div class="h3lab">ಪಾಡ್‌ಕಾಸ್ಟ್</div><ul class="h3ag">${P.map(tile).join("")}</ul>`:""}
   <div class="h3lab">ಕ್ಷಣ ಕ್ಷಣದ ಸುದ್ದಿ</div><div class="h3fil">${flash.map(s=>`<a style="${scol(s)}" href="#story-${esc(s.id)}"><small>${esc(SN[s.sec]||"")}</small><b>${esc(s.t)}</b></a>`).join("")}</div></div>
   <div class="h3c3"><h3>ವಿಭಾಗಗಳು</h3><ul class="h3cat">${cnt.map(([k,n,c])=>`<li><a href="#${k}"><span>${esc(n)}</span><i>${c}</i></a></li>`).join("")}</ul>
-  ${pkg?`<a class="h3fb" href="#pkg-${esc(pkg.id)}"><div class="k">ನ್ಯೂಸ್+ · ಸುದ್ದಿ ಸಮಗ್ರ</div><h4>${esc(pkg.t)}</h4><p>${esc(String(pkg.sub||"").slice(0,150))}</p></a>`:""}
+  ${pkg?`<a class="h3fb" href="#pkg-${esc(pkg.id)}"><div class="k">ನ್ಯೂಸ್+ · ಸುದ್ದಿ ಸಮಗ್ರ</div><h4>${esc(pkg.t)}</h4><p>${esc((String(pkg.sub||"").match(/^.*?[.!?](\s|$)/)||[String(pkg.sub||"").slice(0,120)])[0].trim())}</p></a>`:""}
   ${rl?`<a class="h3fb" href="#railu"><div class="k">ರೈಲು ರಡಾರ್</div><h4>${esc(rl.t)}</h4><p>${esc(String((rl.sum||[])[0]||"").slice(0,140))}</p></a>`:""}
   ${vir?`<a class="h3fb" href="#story-${esc(vir.id)}"><div class="k">ವೈರಲ್</div><h4>${esc(vir.t)}</h4><p>${esc(String(psub(vir)).slice(0,130))}</p></a>`:""}
   ${two().length?`<a class="h3fb" href="#eradu-nota"><div class="k">ದ್ವಿನೋಟ</div><h4>${esc(two()[0].t)}</h4><p>ಎರಡೂ ಕಡೆಯ ವಾದ, ತೀರ್ಮಾನ ನಿಮ್ಮದು</p></a>`:""}</div></div>
