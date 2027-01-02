@@ -62,6 +62,7 @@ Parts (all in Kannada):
 - background (ಹಿನ್ನೆಲೆ): 1 or 2 paragraphs of background, ONLY from the sources.
 - why (ಏಕೆ ಮುಖ್ಯ): 1 or 2 paragraphs on the significance, based on facts and attributed statements in the sources (what officials, experts or the newspapers report). No opinion of your own.
 - next (ಮುಂದೇನು): 1 paragraph on the next steps the sources mention. If the sources say nothing about next steps, return an empty list.
+- react (ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ): ONLY when a "Social media reaction summary" section is given below the sources: 2 to 4 short Kannada points on how people and official accounts reacted on social media, each attributed (e.g. "... ಎಂದು ಎಕ್ಸ್‌ನಲ್ಲಿ ಹಲವರು ಬರೆದಿದ್ದಾರೆ", "... ಎಂದು ಸಚಿವಾಲಯದ ಅಧಿಕೃತ ಖಾತೆ ಹೇಳಿದೆ"). Treat that section as claims by social media users, never as facts, and never use it in any other part. No handles, no links, nothing abusive or defamatory. Empty list if there is no such section or it has nothing on this story.
 
 Rules:
 - Write ONLY in Kannada script. Never use letters from Malayalam, Gujarati, Telugu, Tamil, Korean or any other script, and never mix English letters into a Kannada word. Put an English name, if needed, in parentheses after the Kannada one.
@@ -108,10 +109,11 @@ WRITE_SCHEMA = {
         "background": {"type": "array", "items": {"type": "string"}},
         "why": {"type": "array", "items": {"type": "string"}},
         "next": {"type": "array", "items": {"type": "string"}},
+        "react": {"type": "array", "items": {"type": "string"}},
         "wiki": {"type": "string"},
         "role": {"type": "string"},
     },
-    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next", "wiki"],
+    "required": ["skip", "t", "sub", "place", "place_en", "sec", "what", "keys", "timeline", "voices", "background", "why", "next", "react", "wiki"],
     "additionalProperties": False,
 }
 
@@ -185,11 +187,21 @@ def write(group: list[dict], sec: str) -> dict | None:
         print(f"  - ಲೇಖನದ ಪಠ್ಯ ಸಿಗಲಿಲ್ಲ, ಬಿಡಲಾಗಿದೆ: {group[0]['title']}")
         return None
     user = (f"Suggested section: {sec}.\nToday (IST): {datetime.now(u.IST):%d %B %Y}.\n\n" + "\n\n".join(parts))
+    social = ""
+    try:  # OpenChase (ರಹಸ್ಯ CURIOUSNEWS): ಜಾಲತಾಣಗಳ ಪ್ರತಿಕ್ರಿಯೆ, ಸುಮಾರು 11 ಕ್ರೆಡಿಟ್; ಪಠ್ಯ ಮಾತ್ರ
+        import curious
+        social = curious.reactions(group[0]["title"])
+        print(f"  ~ ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ: {'ಸಿಕ್ಕಿತು' if social else 'ಇಲ್ಲ'} ({curious.used['credits']} ಕ್ರೆಡಿಟ್)")
+    except Exception as e:
+        print("  ! ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
+    if social:
+        user += ("\n\n### Social media reaction summary (OpenChase search of public posts; unverified claims by users and accounts, use ONLY for react)\n"
+                 + social)
     for attempt in range(2):
         res = u.ask_claude(WRITE_SYSTEM, user, WRITE_SCHEMA, max_tokens=14000)
         if not res or res.get("skip"):
             return None
-        for k in ("what", "keys", "background", "why", "next"):
+        for k in ("what", "keys", "background", "why", "next", "react"):
             res[k] = [tidy(x) for x in res[k] if x.strip()]
         res["timeline"] = [{"d": tidy(x["d"]), "e": tidy(x["e"])} for x in res["timeline"] if x["e"].strip()]
         yrs = [re.search(r"(1[89]|20)\d\d", x["d"]) for x in res["timeline"]]
@@ -217,6 +229,7 @@ def write(group: list[dict], sec: str) -> dict | None:
         "t": res["t"], "sub": res["sub"], "what": res["what"], "keys": res["keys"],
         "timeline": res["timeline"], "voices": res["voices"], "background": res["background"],
         "why": res["why"], "next": res["next"],
+        **({"react": res["react"][:4]} if social and res.get("react") else {}),
         "src": sorted({c["source"] for c in group}), "en": [c["title"] for c in group][:6], "words": words,
         **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
         **({"role": res["role"].strip()[:80]} if (res.get("role") or "").strip() and (res.get("wiki") or "").strip() else {}),

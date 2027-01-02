@@ -42,6 +42,7 @@ jobs:
           SUDDI_PROVIDER: openai
           SUDDI_BASE_URL: https://api.tensorfactory.ai/v1
           SUDDI_API_KEY: ${{ secrets.TENSORFACTORY_API_KEY }}
+          CURIOUS_KEY: ${{ secrets.CURIOUSNEWS }}
           SUDDI_MODEL: deepseek/deepseek-v4-pro
           SAMAGRA_COUNT: ${{ inputs.count || '1' }}
           SAMAGRA_TOPIC: ${{ inputs.topic }}

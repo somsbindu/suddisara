@@ -257,6 +257,9 @@ def pkg_page(p):
         h.append("<h2>ಘಟನಾವಳಿ</h2><ul>" + "".join(f"<li><b>{e(x.get('d'))}</b> {e(x.get('e'))}</li>" for x in p["timeline"] if isinstance(x, dict)) + "</ul>")
     if p.get("voices"):
         h.append("<h2>ಯಾರು ಏನು ಹೇಳಿದರು</h2>" + "".join(f"<p><b>{e(x.get('who'))}:</b> {e(x.get('said'))}</p>" for x in p["voices"] if isinstance(x, dict)))
+    if p.get("react"):
+        h.append("<h2>ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರತಿಕ್ರಿಯೆ</h2>" + "".join(f"<p>{e(x)}</p>" for x in p["react"] if isinstance(x, str))
+                 + "<p><small>ಸಾಮಾಜಿಕ ಜಾಲತಾಣಗಳ ಪೋಸ್ಟ್‌ಗಳ ಸಾರ; ಇವು ಬಳಕೆದಾರರ ಹೇಳಿಕೆಗಳು, ಪರಿಶೀಲಿತ ಸುದ್ದಿಯಲ್ಲ.</small></p>")
     if p.get("ens"):
         h.append(f'<div class="en" lang="en"><b>In English</b>{e(p["ens"])}</div>')
     tags = [t for t in (p.get("tags") or []) if isinstance(t, str)]

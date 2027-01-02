@@ -93,7 +93,7 @@ VIRAL_SIGNAL = ("an unusual, quirky, surprising or heartwarming human-interest s
 
 def viral_candidates(max_stories: int = 3) -> list[dict]:
     """ಭಾರತದಲ್ಲಿ ಹರಿದಾಡುತ್ತಿರುವ ಕಥೆಗಳು; ಪ್ರತಿ ಕಥೆಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಪತ್ರಿಕೆಯ ವರದಿ ಕೊಂಡಿ ಇದ್ದರೆ ಮಾತ್ರ."""
-    d = search(VIRAL_Q, signal=VIRAL_SIGNAL)
+    d = search(VIRAL_Q, signal=VIRAL_SIGNAL, platforms=["publications"], limit=60)
     if not d:
         return []
     res = [r for r in d.get("results", []) if (r.get("signals") or {}).get("match", True) is not False]
@@ -131,3 +131,39 @@ def reactions(topic_en: str) -> str:
         if det:
             lines.append(f"- {lab}: {det}" + (f" ({plats})" if plats else ""))
     return "\n".join(lines)[:3000]
+
+
+def viral_step(state: dict, stories: list[dict], write_story, already_covered, link_key, max_new: int = 2) -> list[dict]:
+    """ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ (ಮಧ್ಯಾಹ್ನ 1 ಮತ್ತು ಸಂಜೆ 7ರ ನಂತರದ ಮೊದಲ ಓಟ) ವೈರಲ್ ವಿಭಾಗಕ್ಕೆ 1-2 ಸುದ್ದಿ.
+    ವಿಶ್ವಾಸಾರ್ಹ ಪತ್ರಿಕೆಯ ಲೇಖನದಿಂದಲೇ ಬರೆಯುತ್ತದೆ; ಮೂಲದ ಸಾಲು ಪತ್ರಿಕೆಯ ಹೆಸರು. ಸುಮಾರು 4 ಕ್ರೆಡಿಟ್."""
+    from datetime import datetime, timedelta, timezone
+    if not key():
+        return []
+    ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    slot = "13" if 13 <= ist.hour < 19 else ("19" if 19 <= ist.hour < 22 else None)
+    if not slot:
+        return []
+    tag = f"{ist:%Y-%m-%d}-{slot}"
+    if state.get("curious_last") == tag:
+        return []
+    state["curious_last"] = tag
+    seen = state.get("seen", {})
+    out = []
+    for c in viral_candidates(max_stories=6):
+        if len(out) >= max_new:
+            break
+        group = [{"key": link_key(x["url"]), "source": x["source"], "link": x["url"], "title": x["title"],
+                  "time": x.get("published") or "", "summary": "", "sec_hint": "viral", "category": ""}
+                 for x in c["items"]]
+        group = [g for g in group if g["key"] not in seen]
+        if not group or already_covered(group, stories + out):
+            continue
+        st = write_story(group, {"sec": "viral", "hot": False})
+        for g in group:
+            seen[g["key"]] = datetime.now(timezone.utc).isoformat()
+        if st:
+            st["sec"] = "viral"
+            out.append(st)
+            print(f"  ✓ [viral/OpenChase] {st['t']}")
+    print(f"  ~ OpenChase: {used['credits']} ಕ್ರೆಡಿಟ್ ಬಳಕೆ")
+    return out

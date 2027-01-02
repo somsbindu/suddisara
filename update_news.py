@@ -982,6 +982,14 @@ def main() -> int:
                 seen[k] = now_iso
                 fails.pop(k, None)
 
+    try:  # OpenChase ವೈರಲ್ (ದಿನಕ್ಕೆ 2 ಬಾರಿ); ವಿಫಲವಾದರೂ ಉಳಿದ ಸುದ್ದಿ ಉಳಿಯುತ್ತವೆ
+        import curious
+        state["seen"] = seen
+        new_stories += curious.viral_step(state, news["stories"] + new_stories, write_story, already_covered, link_key)
+        seen = state["seen"]
+    except Exception as e:
+        note_error(f"  ! OpenChase ವೈರಲ್ ಹಂತ ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
+
     # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
     old = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
     state["seen"] = {k: v for k, v in seen.items() if v >= old}
