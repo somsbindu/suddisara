@@ -1,14 +1,12 @@
 {
-"at": "2027-01-02T14:52:21+05:30",
+"at": "2027-01-02T15:49:50+05:30",
 "provider": "openai",
 "model": "deepseek/deepseek-v4-pro",
 "headlines": 90,
-"new_stories": 6,
-"two_sided": 2,
-"tokens_in": 38899,
-"tokens_out": 28226,
-"cost_usd_estimate": 0.1203,
-"errors": [
-"! ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು; ಬಿಡಲಾಗಿದೆ."
-]
+"new_stories": 5,
+"two_sided": 0,
+"tokens_in": 30085,
+"tokens_out": 13737,
+"cost_usd_estimate": 0.0677,
+"errors": []
 }
