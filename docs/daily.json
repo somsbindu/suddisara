@@ -1,25 +1,25 @@
 {
- "date": "2027-01-01",
- "label": "1 ಜನವರಿ 2027",
- "made": "2027-01-01T15:35:38+05:30",
+ "date": "2027-01-02",
+ "label": "2 ಜನವರಿ 2027",
+ "made": "2027-01-02T15:00:54+05:30",
  "weather": {
   "city": "ಬೆಂಗಳೂರು",
-  "cond": "ಮೋಡ ಕವಿದ ವಾತಾವರಣ",
+  "cond": "ಬಹುತೇಕ ಶುಭ್ರ",
   "max": 28,
-  "min": 17,
+  "min": 16,
   "rain": 0,
   "src": "Open-Meteo"
  },
  "history": [
   {
-   "year": 1804,
-   "kn": "ಹೈಟಿ ಫ್ರಾನ್ಸ್‌ನಿಂದ ಸ್ವಾತಂತ್ರ್ಯ ಪಡೆಯಿತು.",
-   "en": "Haiti gained independence from France."
+   "year": 1492,
+   "kn": "1492 ರಲ್ಲಿ ಗ್ರನಾಡಾ ಕ್ಯಾಥೊಲಿಕ್ ದೊರೆಗಳಿಗೆ ಶರಣಾಯಿತು.",
+   "en": "Granada surrendered to the Catholic monarchs in 1492."
   },
   {
-   "year": 1877,
-   "kn": "ದೆಹಲಿ ದರ್ಬಾರ್‌ನಲ್ಲಿ ರಾಣಿ ವಿಕ್ಟೋರಿಯಾ ಭಾರತದ ಚಕ್ರವರ್ತಿನಿ ಎಂದು ಘೋಷಿಸಲಾಯಿತು.",
-   "en": "Queen Victoria was proclaimed Empress of India at the Delhi Durbar."
+   "year": 1920,
+   "kn": "1920 ರಲ್ಲಿ ಬರಹಗಾರ ಐಸಾಕ್ ಅಸಿಮೊವ್ ಜನಿಸಿದರು.",
+   "en": "Writer Isaac Asimov was born in 1920."
   }
  ]
 }
