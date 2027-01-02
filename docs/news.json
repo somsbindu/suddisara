@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-02T21:15:37+05:30",
+"updated": "2027-01-02T21:16:26+05:30",
 "stories": [
 {
 "id": "20270102-2043-96eaec",
@@ -1283,6 +1283,85 @@
 "img_tried": 1,
 "gfx": "g/20270102-1825-mail02.jpg",
 "ens": "Swiss scientists found a nautilus pearl and tested DNA from its layers, revealing a Nautilus pompilius. It is the first definitive scientific evidence that nautilus can form pearls. The study was published in Current Biology on Dec 21."
+},
+{
+"id": "20270102-1815-grok01",
+"sec": "tech",
+"at": "2027-01-02T18:15:00+05:30",
+"dl": "ಹೊಸದಿಲ್ಲಿ, ಜ.2",
+"t": "ಗ್ರಾಕ್ 5 ಬೀಟಾ ಬಿಡುಗಡೆ",
+"body": [
+"ಎಲಾನ್ ಮಸ್ಕ್ ಅವರ ಎಐ ಸಂಸ್ಥೆ ಸ್ಪೇಸ್‌ಎಕ್ಸ್ ಸೂಪರ್ ಇಂಟೆಲಿಜೆನ್ಸ್ (ಹಿಂದಿನ ಎಕ್ಸ್‌ಎಐ) ತನ್ನ ಹೊಸ ಮಾದರಿ ಗ್ರಾಕ್ 5 ಅನ್ನು ಬೀಟಾ ರೂಪದಲ್ಲಿ ಬಿಡುಗಡೆ ಮಾಡಿದೆ. ಕೋಡಿಂಗ್, ಎಂಜಿನಿಯರಿಂಗ್ ಮತ್ತು ಜ್ಞಾನಾಧಾರಿತ ಕೆಲಸಗಳಿಗಾಗಿ ರೂಪಿಸಿದ ಮಾದರಿ ಇದು ಎಂದು ಸಂಸ್ಥೆ ಹೇಳಿದೆ.",
+"1.8 ಟ್ರಿಲಿಯನ್ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳ ಈ ಮಾದರಿ 'ಲೂಪ್ಡ್ ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್' ವಿನ್ಯಾಸದಲ್ಲಿದೆ. ಒಂದೇ ಪದರಗಳ ಗುಂಪನ್ನು ಹಲವು ಬಾರಿ ಬಳಸಿ, ಪ್ಯಾರಾಮೀಟರ್ ಹೆಚ್ಚಿಸದೆಯೇ ಆಳವಾದ ಲೆಕ್ಕಾಚಾರ ನಡೆಸುವುದು ಇದರ ವಿಶೇಷ. 2,20,000 ಎನ್‌ವಿಡಿಯಾ ಜಿಪಿಯುಗಳಲ್ಲಿ 11 ದಿನಗಳ ಕಾಲ 100 ಟ್ರಿಲಿಯನ್ ಟೋಕನ್‌ಗಳ ಮೇಲೆ ಇದಕ್ಕೆ ತರಬೇತಿ ನೀಡಲಾಗಿದೆ ಎಂದು ಸಿಲಿಕಾನ್‌ಆ್ಯಂಗಲ್ ವರದಿ ಮಾಡಿದೆ.",
+"ಆರ್ಟಿಫಿಶಿಯಲ್ ಅನಾಲಿಸಿಸ್ ಸಂಸ್ಥೆಯ ಇಂಟೆಲಿಜೆನ್ಸ್ ಸೂಚ್ಯಂಕದಲ್ಲಿ ಗ್ರಾಕ್ 5 60 ಅಂಕ ಪಡೆದಿದ್ದು, ಹಿಂದಿನ ಗ್ರಾಕ್ 4.7ಗಿಂತ 25 ಅಂಕ ಹೆಚ್ಚು. ಈ ಸೂಚ್ಯಂಕದಲ್ಲಿ ಆ್ಯಂಥ್ರೋಪಿಕ್‌ನ ಕ್ಲಾಡ್ ಓಪಸ್ 5.6 (65), ಕ್ಲಾಡ್ ಫೇಬಲ್ 5.2 (62) ಮತ್ತು ಓಪನ್‌ಎಐನ ಜಿಪಿಟಿ-6.3 ಆಸ್ಟ್ರಾ (61) ಮಾತ್ರ ಇದಕ್ಕಿಂತ ಮುಂದಿವೆ. ಟೆಸ್ಲಾ ಮತ್ತು ಸ್ಪೇಸ್‌ಎಕ್ಸ್‌ನ ಎಂಜಿನಿಯರಿಂಗ್ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ ಗ್ರಾಕ್ 5 ಮೊದಲ ಸ್ಥಾನದಲ್ಲಿದೆ ಎಂದು ಸಂಸ್ಥೆ ಹೇಳಿಕೊಂಡಿದೆ. ಆದರೆ ಆ ಪರೀಕ್ಷೆಗಳನ್ನು ಸಂಸ್ಥೆಯೇ ರೂಪಿಸಿದೆ.",
+"ಎಪಿಐ ದರ ಒಂದು ಮಿಲಿಯನ್ ಇನ್‌ಪುಟ್ ಟೋಕನ್‌ಗೆ 2 ಡಾಲರ್ ಹಾಗೂ ಔಟ್‌ಪುಟ್ ಟೋಕನ್‌ಗೆ 6 ಡಾಲರ್. ಬೀಟಾ ಅವಧಿಯಲ್ಲಿ ಎರಡೂ ದರಗಳಿಗೆ ಶೇ 50 ರಿಯಾಯಿತಿ ಇದೆ. ಗ್ರಾಕ್ ತಾಣದ ಮೂಲಕ ಯಾರು ಬೇಕಾದರೂ ಬೀಟಾಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು. ತಿಂಗಳಿಗೆ 200 ಡಾಲರ್‌ನ ಅಲ್ಟ್ರಾ ಚಂದಾದಾರರಿಗೆ ಈಗಾಗಲೇ ಲಭ್ಯವಿದೆ."
+],
+"src": [
+"SiliconANGLE"
+],
+"links": [
+{
+"n": "SiliconANGLE",
+"u": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/",
+"t": "SpaceXSI opens Grok 5 beta claiming top results on SpaceX and Tesla engineering tests"
+}
+],
+"en": [
+"spacexsi opens grok 5 beta claiming top results on spacex and tesla engineering tests"
+],
+"img_tried": 1,
+"gfx": "g/20270102-1815-grok01.jpg",
+"tags": [
+"Grok5",
+"SpaceXSuperIntelligence",
+"ElonMusk",
+"AI",
+"OpenAI"
+],
+"ens": "Elon Musk's SpaceX Super Intelligence (formerly XAI) has released its new Grok 5 model in beta. It is designed for coding, engineering, and knowledge work, with 1.8 trillion parameters using a looped transformer design. Grok 5 scored 60 on the Artificial Analysis Intelligence Index and is available now to Ultra subscribers for $200 a month."
+},
+{
+"id": "20270102-1815-grok02",
+"sec": "tech",
+"at": "2027-01-02T18:15:00+05:30",
+"dl": "ಹೊಸದಿಲ್ಲಿ, ಜ.2",
+"t": "ನಾಲ್ವರ ತಂಡದ ದೈತ್ಯ ಎಐ",
+"body": [
+"ಎಕ್ಸ್‌ಎಐ ಸಹ-ಸಂಸ್ಥಾಪಕ ಇಗೊರ್ ಬಬುಷ್ಕಿನ್ ನೇತೃತ್ವದ ರಿವರ್ ಎಐ ಸಂಸ್ಥೆ 'ರಿವರ್-1-ಬೇಸ್' ಎಂಬ ಬೃಹತ್ ಎಐ ಮಾದರಿಯನ್ನು ಓಪನ್-ವೇಟ್ ರೂಪದಲ್ಲಿ ಬಿಡುಗಡೆ ಮಾಡಿದೆ. ಯಾರು ಬೇಕಾದರೂ ಇದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಬಳಸಬಹುದು.",
+"ಒಟ್ಟು 2.66 ಟ್ರಿಲಿಯನ್ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳ ಈ ಮಾದರಿಯಲ್ಲಿ ಪ್ರತಿ ಟೋಕನ್‌ಗೆ 52.8 ಬಿಲಿಯನ್ ಪ್ಯಾರಾಮೀಟರ್ ಮಾತ್ರ ಸಕ್ರಿಯವಾಗುತ್ತವೆ. ಒಮ್ಮೆಗೆ 10 ಲಕ್ಷ ಟೋಕನ್‌ಗಳಷ್ಟು ಸಂದರ್ಭವನ್ನು ನಿಭಾಯಿಸಬಲ್ಲದು. ಇದು ಚಾಟ್‌ಗಾಗಿ ಸಿದ್ಧಪಡಿಸದ ಮೂಲ (ಬೇಸ್) ಮಾದರಿ.",
+"ಕೇವಲ ನಾಲ್ವರ ತಂಡ ಸುಮಾರು 60 ದಿನಗಳಲ್ಲಿ 2,304 ಎನ್‌ವಿಡಿಯಾ ಜಿಬಿ300 ಜಿಪಿಯುಗಳಲ್ಲಿ 15.42 ಟ್ರಿಲಿಯನ್ ಟೋಕನ್‌ಗಳ ಮೇಲೆ ಇದಕ್ಕೆ ತರಬೇತಿ ನೀಡಿದೆ. ಲೆಕ್ಕಾಚಾರದ ವೆಚ್ಚ ಸುಮಾರು 7.5 ಮಿಲಿಯನ್ ಡಾಲರ್ ಎಂಬುದು ಸಂಸ್ಥೆಯ ಅಂದಾಜು. ಇನ್ನೂ ಹೆಚ್ಚು ಲೆಕ್ಕಾಚಾರ ಬಳಸಿದ ಮಾದರಿಗಳನ್ನೂ ಇದು ಮೀರಿಸುತ್ತದೆ ಎಂದು ಸಂಸ್ಥೆ ಹೇಳಿಕೊಂಡಿದ್ದರೂ, ಅದು ಸ್ವತಂತ್ರವಾಗಿ ಪರಿಶೀಲನೆಯಾಗಿಲ್ಲ.",
+"ಮಾದರಿ ಹಗ್ಗಿಂಗ್ ಫೇಸ್ ತಾಣದಲ್ಲಿ ಲಭ್ಯವಿದೆ. ಇದನ್ನು ಆಧರಿಸಿ ರೂಪಿಸುವ ಮಾದರಿಗಳ ಹೆಸರಿನಲ್ಲಿ 'ರಿವರ್' ಪದ ಉಳಿಸಿಕೊಳ್ಳಬೇಕು ಎಂಬ ಷರತ್ತು ಪರವಾನಗಿಯಲ್ಲಿದೆ. ರಿವರ್ ಎಐ ಕಳೆದ ಆಗಸ್ಟ್‌ನಲ್ಲಿ 1.1 ಬಿಲಿಯನ್ ಡಾಲರ್ ಬಂಡವಾಳ ಸಂಗ್ರಹಿಸಿತ್ತು."
+],
+"src": [
+"Lets Data Science",
+"The Next Web"
+],
+"links": [
+{
+"n": "Lets Data Science",
+"u": "https://letsdatascience.com/news/river-ai-releases-266t-parameter-open-weight-model-river-1-b-4b1eef1c",
+"t": "River AI Releases 2.66T-Parameter Open-Weight Model River-1-Base"
+},
+{
+"n": "The Next Web",
+"u": "https://thenextweb.com/news/river-ai-1-1-billion-babuschkin-general-catalyst-open-weights",
+"t": "River AI raised $1.1bn to let companies train and keep their own models"
+}
+],
+"en": [
+"river ai releases 266t parameter open weight model river 1 b 4b1eef1c",
+"river ai 1 1 billion babuschkin general catalyst open weights"
+],
+"img_tried": 1,
+"gfx": "g/20270102-1815-grok02.jpg",
+"tags": [
+"RiverAI",
+"River1Base",
+"IgorBabushkin",
+"AI",
+"OpenWeights"
+],
+"ens": "River AI, led by XAI co-founder Igor Babushkin, has released a 2.66 trillion parameter open-weights AI model called River-1-Base. Trained on 15.42 trillion tokens using 2,304 Nvidia GB300 GPUs at an estimated cost of $7.5 million by a four-person team in about 60 days. The model is available on Hugging Face with a license requiring the word 'River' in derivative model names."
 },
 {
 "id": "20270102-1754-mail01",
