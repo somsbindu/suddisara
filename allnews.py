@@ -96,6 +96,8 @@ def firstpost_explainers(link_key, clean) -> list[dict]:
             continue
         if "/explainers/" not in link and "explain" not in title.lower():
             continue
+        if title.lower().startswith("this week in explainers"):  # ವಾರದ ಸಂಕಲನ: ಒಂದೇ ವಿಷಯದ ಪ್ಯಾಕೇಜ್‌ಗೆ ಹೊಂದುವುದಿಲ್ಲ
+            continue
         if any(j in (link.lower() + " " + title.lower()) for j in JUNK):
             continue
         out.append({"key": link_key(link), "source": "Firstpost", "link": link, "title": title,
