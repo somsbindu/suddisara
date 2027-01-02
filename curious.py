@@ -96,7 +96,12 @@ def viral_candidates(max_stories: int = 3) -> list[dict]:
     d = search(VIRAL_Q, signal=VIRAL_SIGNAL, platforms=["publications"], limit=60)
     if not d:
         return []
-    res = [r for r in d.get("results", []) if (r.get("signals") or {}).get("match", True) is not False]
+    def ok(r):  # ವರ್ಗೀಕರಣದಲ್ಲಿ "ಕುತೂಹಲದ ಕಥೆ" ಎಂದು ಖಚಿತವಾದವು ಮಾತ್ರ; ಯುದ್ಧ, ಅಪರಾಧ, ಸಾವು, ಫ್ಯಾಕ್ಟ್ ಚೆಕ್ ಬೇಡ
+        sig = (r.get("signals") or {}).get("signal") or {}
+        t = (r.get("title") or "").lower()
+        bad = ("fact check", "killed", "dead", "death", "murder", "strike", "attack", "war ", "rape", "suicide", "accident")
+        return sig.get("match") is True and not sig.get("inconclusive") and not any(b in t for b in bad)
+    res = [r for r in d.get("results", []) if ok(r)]
     counts = {s.get("story"): s.get("count", 0) for s in d.get("stories", []) if s.get("story") is not None}
     pubs = [r for r in res if r.get("platform") == "publications"]
     linked = {x.get("id"): x for x in fetch([r["id"] for r in pubs])}
@@ -127,7 +132,8 @@ def reactions(topic_en: str) -> str:
     lines = [a["answer"].strip()]
     for p in (a.get("points") or [])[:6]:
         lab, det = (p.get("label") or "").strip(), (p.get("detail") or "").strip()
-        plats = ", ".join(p.get("platforms") or [])
+        pl = p.get("platforms") or []
+        plats = pl if isinstance(pl, str) else ", ".join(pl)
         if det:
             lines.append(f"- {lab}: {det}" + (f" ({plats})" if plats else ""))
     return "\n".join(lines)[:3000]
