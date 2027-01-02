@@ -369,7 +369,7 @@ def fetch_candidates(cfg: dict, seen: dict) -> list[dict]:
             })
             n += 1
         print(f"  + {f['name']}: {n} ಹೊಸ ಐಟಂ")
-    try:  # AllNewsAPI: ನಾಲ್ಕು ಹೆಚ್ಚುವರಿ ಪತ್ರಿಕೆಗಳು (ಓಟಕ್ಕೆ 2 ಕರೆ); ವಿಫಲವಾದರೂ ಫೀಡ್‌ಗಳು ಮುಂದುವರಿಯುತ್ತವೆ
+    try:  # AllNewsAPI: ನಾಲ್ಕು ಹೆಚ್ಚುವರಿ ಪತ್ರಿಕೆಗಳು (ಓಟಕ್ಕೆ 5 ಕರೆ); ವಿಫಲವಾದರೂ ಫೀಡ್‌ಗಳು ಮುಂದುವರಿಯುತ್ತವೆ
         import allnews
         out += allnews.candidates(seen, keys, cutoff, link_key, clean)
     except Exception as e:

@@ -1,5 +1,5 @@
 """AllNewsAPI (ರಹಸ್ಯ ALLNEWSAPI, ಸಂಪಾದಕರ ಸ್ಟಾರ್ಟರ್ ಯೋಜನೆ: ದಿನಕ್ಕೆ 5,000 ಕರೆ, ಕರೆಗೆ 20 ಸುದ್ದಿ).
-ಗಂಟೆಯ ಓಟಕ್ಕೆ ನಾಲ್ಕು ಹೊಸ ಪತ್ರಿಕೆಗಳ ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಸುದ್ದಿ: ಓಟಕ್ಕೆ 2 ಕರೆ (ದಿನಕ್ಕೆ ಸುಮಾರು 30).
+ಗಂಟೆಯ ಓಟಕ್ಕೆ ನಾಲ್ಕು ಹೊಸ ಪತ್ರಿಕೆಗಳ ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಸುದ್ದಿ: ಓಟಕ್ಕೆ 5 ಕರೆ (ದಿನಕ್ಕೆ ಸುಮಾರು 75).
 ಕೀ ಎಂದೂ ಮುದ್ರಣವಾಗುವುದಿಲ್ಲ. ಲೇಖನದ ಚಿತ್ರ ಬಳಸುವುದಿಲ್ಲ."""
 import os
 from datetime import datetime, timezone
@@ -47,17 +47,22 @@ def _host(url: str) -> str:
 def candidates(seen: dict, keys: set, cutoff: datetime, link_key, clean) -> list[dict]:
     if not key():
         return []
-    pubs = ",".join(PUBLISHERS)
     arts = []
-    for path, extra in (("/headlines", {"country": "in"}), ("/search", {"q": "Karnataka OR Bengaluru"})):
-        d = _get(path, publisher=pubs, max=20, content="true", sortby="publishedAt", **extra)
+    # ಪ್ರತಿ ಪತ್ರಿಕೆಗೆ ಒಂದು ಕರೆ (ಹಿಂದೂಸ್ತಾನ್ ಟೈಮ್ಸ್ ಒಂದೇ ಎಲ್ಲ ಜಾಗ ತುಂಬದಂತೆ) ಮತ್ತು ಕರ್ನಾಟಕಕ್ಕೆ ಒಂದು: ಓಟಕ್ಕೆ 5 ಕರೆ.
+    # /headlines ಹಳೆಯ ಸುದ್ದಿ ಕೊಡುತ್ತದೆ, ಹಾಗಾಗಿ /search (ಹೊಸದು ಮೊದಲು) ಮಾತ್ರ.
+    for pub in PUBLISHERS:
+        d = _get("/search", publisher=pub, country="in", max=10, content="true", sortby="publishedAt")
         arts += (d or {}).get("articles") or []
+    d = _get("/search", publisher=",".join(PUBLISHERS), q="Karnataka OR Bengaluru", max=10, content="true", sortby="publishedAt")
+    arts += (d or {}).get("articles") or []
     out = []
     for a in arts:
         link, title = a.get("url") or "", clean(a.get("title") or "")
         host = _host(link)
         name = next((n for dom, n in PUBLISHERS.items() if host == dom or host.endswith("." + dom)), None)
         if not name or not title or any(j in (link.lower() + " " + title.lower()) for j in JUNK):
+            continue
+        if "/cities/" in link and "bengaluru" not in link:  # ಬೇರೆ ರಾಜ್ಯಗಳ ನಗರ ಸುದ್ದಿ ಬೇಡ
             continue
         try:
             t = datetime.fromisoformat((a.get("publishedAt") or "").replace("Z", "+00:00"))
