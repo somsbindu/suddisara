@@ -1,25 +1,29 @@
 {
- "date": "2027-01-02",
- "label": "2 ಜನವರಿ 2027",
- "made": "2027-01-02T15:00:54+05:30",
+ "date": "2027-01-03",
+ "label": "3 ಜನವರಿ 2027",
+ "made": "2027-01-03T01:04:26+05:30",
  "weather": {
   "city": "ಬೆಂಗಳೂರು",
-  "cond": "ಬಹುತೇಕ ಶುಭ್ರ",
+  "cond": "ಮೋಡ ಕವಿದ ವಾತಾವರಣ",
   "max": 28,
   "min": 16,
   "rain": 0,
   "src": "Open-Meteo"
  },
+ "special": {
+  "kn": "ಸಾವಿತ್ರಿಬಾಯಿ ಫುಲೆ ಜಯಂತಿಯನ್ನು ಆಚರಿಸಲಾಗುತ್ತದೆ.",
+  "en": "Savitribai Phule Jayanti is observed."
+ },
  "history": [
   {
-   "year": 1492,
-   "kn": "1492 ರಲ್ಲಿ ಗ್ರನಾಡಾ ಕ್ಯಾಥೊಲಿಕ್ ದೊರೆಗಳಿಗೆ ಶರಣಾಯಿತು.",
-   "en": "Granada surrendered to the Catholic monarchs in 1492."
+   "year": 1892,
+   "kn": "ಜೆ.ಆರ್.ಆರ್. ಟಾಲ್ಕೀನ್ 1892ರಲ್ಲಿ ಜನಿಸಿದರು.",
+   "en": "J.R.R. Tolkien was born in 1892."
   },
   {
-   "year": 1920,
-   "kn": "1920 ರಲ್ಲಿ ಬರಹಗಾರ ಐಸಾಕ್ ಅಸಿಮೊವ್ ಜನಿಸಿದರು.",
-   "en": "Writer Isaac Asimov was born in 1920."
+   "year": 1959,
+   "kn": "ಅಲಾಸ್ಕಾ ಅಮೆರಿಕದ 49ನೇ ರಾಜ್ಯವಾಯಿತು.",
+   "en": "Alaska became the 49th U.S. state."
   }
  ]
 }
