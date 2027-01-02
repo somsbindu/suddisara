@@ -564,7 +564,8 @@ function home3(){
   ${rl?`<a class="h3fb" href="#railu"><div class="k">ರೈಲು ರಡಾರ್</div><h4>${esc(rl.t)}</h4><p>${esc(String((rl.sum||[])[0]||"").slice(0,140))}</p></a>`:""}
   ${vir?`<a class="h3fb" href="#story-${esc(vir.id)}"><div class="k">ವೈರಲ್</div><h4>${esc(vir.t)}</h4><p>${esc(String(psub(vir)).slice(0,130))}</p></a>`:""}
   ${two().length?`<a class="h3fb" href="#eradu-nota"><div class="k">ದ್ವಿನೋಟ</div><h4>${esc(two()[0].t)}</h4><p>ಎರಡೂ ಕಡೆಯ ವಾದ, ತೀರ್ಮಾನ ನಿಮ್ಮದು</p></a>`:""}</div></div>
-  ${duoBand()}${pkgBlock()}`;
+  ${duoBand()}${pkgBlock()}<div class="wrap" style="padding-bottom:50px"><div class="h3lab" style="margin-top:22px">ಹಿಂದಿನ ಸುದ್ದಿ · ಕಳೆದ 7 ದಿನ</div>${SECS.map(([k,n])=>{const sk=new Set([...main,...flash]);const l=all.filter(s=>s.sec===k&&!sk.has(s));const c=all.filter(s=>s.sec===k).length;
+    return l.length?`<section class="lane"><h2>${esc(n)}<a href="#${k}">ಎಲ್ಲವೂ (${c})</a></h2><div class="pgrid">${l.slice(0,4).map(s=>scard(s,true)).join("")}</div></section>`:""}).join("")}</div>`;
 }
 function homeOld(){
   const all=sorted();if(!all.length)return W(`<p class="empty">ಸುದ್ದಿಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</p>`);
@@ -749,12 +750,15 @@ async function loadSs(){try{const r=await fetch("sanskriti.json?t="+Date.now(),{
 async function loadVid(){try{const r=await fetch("videos.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===vid.updated)return false;vid=d;return true}catch(e){return false}}
 async function loadPod(){try{const r=await fetch("podcast.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pod.updated)return false;pod=d;return true}catch(e){return false}}
 async function loadPk(){try{const r=await fetch("samagra.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return false;const d=await r.json();if(d.updated===pk.updated)return false;pk=d;return true}catch(e){return false}}
+let olderS=[],olderAt=0;
+function mergeOld(){if(!olderS.length)return;const have=new Set(data.stories.map(x=>x.id));data.stories=data.stories.concat(olderS.filter(x=>!have.has(x.id)))}
+async function loadOlder(){if(Date.now()-olderAt<3600e3)return;olderAt=Date.now();try{const r=await fetch("older.json?h="+Math.floor(Date.now()/3600e3));if(!r.ok)return;const d=await r.json();olderS=(d.stories||[]).filter(x=>x&&x.id&&x.t&&Array.isArray(x.body));for(const x of olderS){x.t=unq(x.t);x.body=x.body.map(unq)}mergeOld();if(!playing())render()}catch(e){}}
 async function load(first){
   const pc=(await loadPk())|(await loadPod())|(await loadVid())|(await loadSs())|(await loadRr())|(await loadCj())|(await loadEc());
   try{
     const r=await fetch("news.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
     const d=await r.json();for(const s of d.stories){s.t=unq(s.t);s.body=s.body.map(unq);if(s.keys)s.keys=s.keys.map(unq);for(const k of["lead","why","said","next"])if(s[k])s[k]=unq(s[k])}const changed=d.updated!==data.updated;
-    if(changed){const old=new Set(data.stories.map(s=>s.id));const n=d.stories.filter(s=>!old.has(s.id)).length;data=d;if(!playing())render();if(!first&&n)toast(`${n} ಹೊಸ ಸುದ್ದಿಗಳು ಸೇರಿವೆ`)}
+    if(changed){const old=new Set(data.stories.map(s=>s.id));const n=d.stories.filter(s=>!old.has(s.id)).length;data=d;mergeOld();if(!playing())render();if(!first&&n)toast(`${n} ಹೊಸ ಸುದ್ದಿಗಳು ಸೇರಿವೆ`)}
     else if(first||(pc&&!playing()))render();
   }catch(e){if(first)$("#app").innerHTML='<p class="wrap pad">ಸುದ್ದಿಗಳನ್ನು ತರಲು ಆಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</p>'}
 }
@@ -763,7 +767,7 @@ $("#find").addEventListener("submit",e=>{e.preventDefault();query=$("#q").value.
 $("#q").addEventListener("input",e=>{if(!e.target.value.trim()&&query){query="";render()}});
 addEventListener("hashchange",()=>{query="";$("#q").value="";render();window.scrollTo(0,0)});
 tickClock();setInterval(tickClock,30000);
-load(true);setInterval(()=>load(false),5*60000);
+load(true).then(()=>setTimeout(loadOlder,1500));setInterval(()=>{load(false);loadOlder()},5*60000);
 setInterval(()=>{if(!location.hash.startsWith("#story-")&&!location.hash.startsWith("#pkg-")&&!query&&!playing())render()},120000);
 }
 </script>

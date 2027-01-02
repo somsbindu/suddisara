@@ -57,7 +57,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in docs/samagra.json state/samagra_run.json; do [ -f "$f" ] && git add "$f"; done
           git add -A docs/a 2>/dev/null || true
-          git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/robots.txt state/archive 2>/dev/null || true
+          git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/older.json docs/robots.txt state/archive 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ಬದಲಾವಣೆ ಇಲ್ಲ"
           else

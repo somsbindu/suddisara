@@ -321,6 +321,10 @@ def build():
     for s in cur:
         arch[s["id"]] = {k: s[k] for k in KEEP_FIELDS if k in s}
     _save_archive(arch)
+    # ಜ.3 ಅವರ ಕೋರಿಕೆ ("ಕನಿಷ್ಠ ಒಂದು ವಾರವಾದರೂ ಇರಲಿ"): news.json ನಿಂದ ಹೊರಬಿದ್ದ ಕಳೆದ 7 ದಿನಗಳ ಸುದ್ದಿ docs/older.json ನಲ್ಲಿ; ಮುಖಪುಟ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ತರಿಸುತ್ತದೆ
+    wk = datetime.now(IST) - timedelta(days=7)
+    older = sorted((s for sid, s in arch.items() if sid not in cur_ids and _dt(s["at"]) >= wk), key=lambda s: _dt(s["at"]), reverse=True)
+    _write(DOCS / "older.json", json.dumps({"updated": datetime.now(IST).isoformat(timespec="seconds"), "stories": older}, ensure_ascii=False, separators=(",", ":")) + "\n")
 
     stories = sorted(arch.values(), key=lambda s: _dt(s["at"]), reverse=True)
     n_new = 0

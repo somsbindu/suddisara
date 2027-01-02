@@ -47,7 +47,7 @@ jobs:
           stage() {
             python seo.py || echo "SEO ಹಂತ ಬಿಡಲಾಗಿದೆ"
             git add docs/news.json docs/g state/seen.json docs/samagra.json
-            git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/robots.txt state/archive 2>/dev/null || true
+            git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/older.json docs/robots.txt state/archive 2>/dev/null || true
           }
           stage
           if git diff --cached --quiet; then echo "ಬದಲಾವಣೆ ಇಲ್ಲ"; exit 0; fi
