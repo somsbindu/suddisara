@@ -11,3 +11,6 @@ c = allnews.candidates({}, set(), datetime.now(timezone.utc) - timedelta(hours=u
 for x in c:
     print("-", x["time"][:16], x["source"], "|", x["title"][:100], "| text", len(x["text"]))
 print("usage after:", json.dumps(us()))
+fp = allnews.firstpost_explainers(u.link_key, u.clean)
+for x in fp:
+    print("FP", x["time"][:10], "|", x["title"][:100], "| text", len(x["text"]), "|", x["link"][:80])

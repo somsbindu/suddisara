@@ -83,3 +83,23 @@ def candidates(seen: dict, keys: set, cutoff: datetime, link_key, clean) -> list
         })
     print(f"  + AllNewsAPI (HT, Federal, Firstpost, Tribune): {len(out)} ಹೊಸ ಐಟಂ")
     return out
+
+
+def firstpost_explainers(link_key, clean) -> list[dict]:
+    """ಫಸ್ಟ್‌ಪೋಸ್ಟ್‌ನ ಎಕ್ಸ್‌ಪ್ಲೈನರ್‌ಗಳು (ಹೊಸದು ಮೊದಲು, ವಯಸ್ಸಿನ ಮಿತಿ ಇಲ್ಲ). ಒಂದು ಕರೆ."""
+    d = _get("/search", publisher="firstpost.com", q="explained OR explainer OR explainers", max=20,
+             content="true", sortby="publishedAt")
+    out = []
+    for a in (d or {}).get("articles") or []:
+        link, title = a.get("url") or "", clean(a.get("title") or "")
+        if _host(link) not in ("firstpost.com", "m.firstpost.com") or not title:
+            continue
+        if "/explainers/" not in link and "explain" not in title.lower():
+            continue
+        if any(j in (link.lower() + " " + title.lower()) for j in JUNK):
+            continue
+        out.append({"key": link_key(link), "source": "Firstpost", "link": link, "title": title,
+                    "summary": clean(a.get("description") or "")[:400], "time": a.get("publishedAt") or "",
+                    "text": (a.get("content") or "")[:7000]})
+    print(f"  + Firstpost ಎಕ್ಸ್‌ಪ್ಲೈನರ್: {len(out)}")
+    return out

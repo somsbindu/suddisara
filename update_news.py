@@ -997,6 +997,12 @@ def main() -> int:
     except Exception as e:
         note_error(f"  ! OpenChase ವೈರಲ್ ಹಂತ ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
 
+    try:  # ಫಸ್ಟ್‌ಪೋಸ್ಟ್ ಎಕ್ಸ್‌ಪ್ಲೈನರ್ → ನ್ಯೂಸ್+ (ದಿನಕ್ಕೆ 2)
+        import samagra
+        samagra.firstpost_step(state)
+    except Exception as e:
+        note_error(f"  ! ಫಸ್ಟ್‌ಪೋಸ್ಟ್ ನ್ಯೂಸ್+ ಹಂತ ಬಿಡಲಾಗಿದೆ ({type(e).__name__})")
+
     # 3 ದಿನಕ್ಕಿಂತ ಹಳೆಯ 'ನೋಡಿದ' ಗುರುತುಗಳನ್ನು ತೆಗೆಯಿರಿ
     old = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
     state["seen"] = {k: v for k, v in seen.items() if v >= old}

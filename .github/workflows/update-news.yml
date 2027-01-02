@@ -71,6 +71,7 @@ jobs:
           git config user.name "suddisara-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/news.json state/seen.json state/last_run.json
+          if [ -f docs/samagra.json ]; then git add docs/samagra.json; fi
           git add -A docs/g 2>/dev/null || true
           git add -A docs/s docs/k docs/t docs/sec docs/sitemap.xml docs/news-sitemap.xml docs/robots.txt state/archive 2>/dev/null || true
           if git diff --cached --quiet; then

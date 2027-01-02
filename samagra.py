@@ -175,10 +175,12 @@ def pick(cands: list[dict], done: list[str]) -> list[dict] | None:
     return [p for p in (res.get("picks") or [])[:COUNT] if p["items"] and all(0 <= i < len(cands) for i in p["items"])]
 
 
-def write(group: list[dict], sec: str) -> dict | None:
+def write(group: list[dict], sec: str, social_ok: bool = True, note: str = "") -> dict | None:
     parts, with_text = [], 0
     for i, c in enumerate(group[:5]):
         text = u.article_text(c["link"]) if i < 4 else ""
+        if not text and i < 4:
+            text = c.get("text", "")  # AllNewsAPI ಕೊಟ್ಟ ಪಠ್ಯ
         if text:
             with_text += 1
         parts.append(f"### Source {i + 1}: {c['source']}\nHeadline: {c['title']}\nPublished: {c['time']}\n"
@@ -186,14 +188,17 @@ def write(group: list[dict], sec: str) -> dict | None:
     if with_text == 0:
         print(f"  - ಲೇಖನದ ಪಠ್ಯ ಸಿಗಲಿಲ್ಲ, ಬಿಡಲಾಗಿದೆ: {group[0]['title']}")
         return None
-    user = (f"Suggested section: {sec}.\nToday (IST): {datetime.now(u.IST):%d %B %Y}.\n\n" + "\n\n".join(parts))
+    user = (note + f"Suggested section: {sec}.\nToday (IST): {datetime.now(u.IST):%d %B %Y}.\n\n" + "\n\n".join(parts))
     social = ""
-    try:  # OpenChase (ರಹಸ್ಯ CURIOUSNEWS): ಜಾಲತಾಣಗಳ ಪ್ರತಿಕ್ರಿಯೆ, ಸುಮಾರು 11 ಕ್ರೆಡಿಟ್; ಪಠ್ಯ ಮಾತ್ರ
+    try:
+        if not social_ok:
+            raise RuntimeError("skip")  # OpenChase (ರಹಸ್ಯ CURIOUSNEWS): ಜಾಲತಾಣಗಳ ಪ್ರತಿಕ್ರಿಯೆ, ಸುಮಾರು 11 ಕ್ರೆಡಿಟ್; ಪಠ್ಯ ಮಾತ್ರ
         import curious
         social = curious.reactions(group[0]["title"])
         print(f"  ~ ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ: {'ಸಿಕ್ಕಿತು' if social else 'ಇಲ್ಲ'} ({curious.used['credits']} ಕ್ರೆಡಿಟ್)")
     except Exception as e:
-        print("  ! ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
+        if social_ok:
+            print("  ! ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
     if social:
         user += ("\n\n### Social media reaction summary (OpenChase search of public posts; unverified claims by users and accounts, use ONLY for react)\n"
                  + social)
@@ -234,6 +239,59 @@ def write(group: list[dict], sec: str) -> dict | None:
         **({"wiki": res["wiki"].strip()[:80]} if (res.get("wiki") or "").strip() else {}),
         **({"role": res["role"].strip()[:80]} if (res.get("role") or "").strip() and (res.get("wiki") or "").strip() else {}),
     }
+
+
+FP_PER_DAY = int(os.environ.get("SUDDI_FIRSTPOST_PER_DAY", "2"))  # ಸಂಪಾದಕರು ಬದಲಿಸಬಹುದು
+
+
+def firstpost_step(state: dict) -> int:
+    """ಫಸ್ಟ್‌ಪೋಸ್ಟ್ ಎಕ್ಸ್‌ಪ್ಲೈನರ್‌ನಿಂದ ನ್ಯೂಸ್+ ಪ್ಯಾಕೇಜ್ (ಸಂಪಾದಕರ ಬಯಕೆ: ಹಳೆಯದಾದರೂ ಸರಿ). ದಿನಕ್ಕೆ FP_PER_DAY,
+    ಬೆಳಗ್ಗೆ 11ರ ನಂತರ ಒಂದು ಮತ್ತು ಸಂಜೆ 5ರ ನಂತರ ಒಂದು. ಧ್ವನಿ ಮತ್ತು ಜಾಲತಾಣ ಪ್ರತಿಕ್ರಿಯೆ ಇಲ್ಲ (ಖರ್ಚು ಉಳಿಸಲು)."""
+    import allnews
+    if not allnews.key() or FP_PER_DAY <= 0:
+        return 0
+    now = datetime.now(u.IST)
+    slots = ["11", "17"][:FP_PER_DAY]
+    slot = next((x for x in reversed(slots) if now.hour >= int(x)), None)
+    if not slot or now.hour >= 22:
+        return 0
+    tag = f"{now:%Y-%m-%d}-{slot}"
+    if state.get("fp_last") == tag:
+        return 0
+    state["fp_last"] = tag
+    done = state.setdefault("fp_done", [])
+    data = u.load_json(PKG_FILE, {"updated": None, "packages": []})
+    old_en = [u._words(t) for p in data["packages"] for t in (p.get("en") or [])]
+    for c in allnews.firstpost_explainers(u.link_key, u.clean):
+        if c["key"] in done:
+            continue
+        a = u._words(c["title"])
+        if any(len(a & b) >= 4 and len(a & b) / max(1, min(len(a), len(b))) >= 0.6 for b in old_en):
+            done.append(c["key"])
+            continue
+        done.append(c["key"])
+        note = (f"This is an explainer first published on {c['time'][:10]}; it may be older than today. "
+                "Keep every date and time reference as the source states it, and never present old events as happening today.\n")
+        pkg = write([c], "vishesha", social_ok=False, note=note)
+        if not pkg:
+            continue
+        try:
+            import photos
+            photos.add_photos([pkg])
+        except Exception as e:
+            print(f"  ! ಚಿತ್ರ ಹಂತ ಬಿಡಲಾಗಿದೆ: {e}")
+        try:
+            import tags
+            tags.fill([pkg], batch=3)
+        except Exception as e:
+            print("  ! ಟ್ಯಾಗ್ ಹಂತ ಬಿಡಲಾಗಿದೆ", type(e).__name__)
+        pk = sorted([pkg] + data["packages"], key=lambda x: x["at"], reverse=True)[:KEEP]
+        u.save_json(PKG_FILE, {"updated": datetime.now(u.IST).isoformat(timespec="seconds"), "packages": pk})
+        print(f"  ✓ [ನ್ಯೂಸ್+/Firstpost] {pkg['t']}")
+        state["fp_done"] = done[-300:]
+        return 1
+    state["fp_done"] = done[-300:]
+    return 0
 
 
 def main() -> int:
