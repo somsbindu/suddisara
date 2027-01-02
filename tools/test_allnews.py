@@ -35,10 +35,10 @@ def show(label, d, n=12):
 
 u = get("/usage")
 print("usage:", json.dumps({k: v for k, v in (u or {}).items() if k not in ("workspaceId", "workspaceName")}))
-show("lang=kn (ಕನ್ನಡ)", get("/search", lang="kn", max=30))
-show("q=ಬೆಂಗಳೂರು", get("/search", q="ಬೆಂಗಳೂರು", max=30))
-show("headlines country=in", get("/headlines", country="in", max=40), n=20)
-show("q=Karnataka country=in", get("/search", q="Karnataka", country="in", max=40), n=15)
+show("lang=hi country=in", get("/headlines", lang="hi", country="in", max=20), n=6)
+show("q=ಬೆಂಗಳೂರು", get("/search", q="ಬೆಂಗಳೂರು", max=20))
+show("headlines country=in", get("/headlines", country="in", max=20), n=20)
+show("q=Karnataka country=in", get("/search", q="Karnataka", country="in", max=20), n=15)
 d = get("/search", q="Karnataka", country="in", max=3, content="true")
 arts = (d or {}).get("articles") or []
 if arts:
